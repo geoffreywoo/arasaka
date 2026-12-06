@@ -1,98 +1,90 @@
 {
-  "relic": {
-    "width": 1672,
-    "height": 941
+  "hero-monolith": {
+    "width": 1376,
+    "height": 768
   },
-  "headquarters": {
-    "width": 1672,
-    "height": 941
+  "tokyo-concourse": {
+    "width": 1376,
+    "height": 768
   },
-  "mikoshi": {
-    "width": 1672,
-    "height": 941
+  "night-city-tower": {
+    "width": 1376,
+    "height": 768
   },
-  "shingen": {
-    "width": 1672,
-    "height": 941
+  "chairman-sanctum": {
+    "width": 1376,
+    "height": 768
   },
-  "yukimura": {
-    "width": 1672,
-    "height": 941
+  "banking-vault": {
+    "width": 1376,
+    "height": 768
   },
-  "security": {
-    "width": 1672,
-    "height": 941
+  "security-ops": {
+    "width": 1376,
+    "height": 768
   },
-  "night-city": {
-    "width": 1672,
-    "height": 941
+  "relic-hero": {
+    "width": 1376,
+    "height": 768
   },
-  "transport": {
-    "width": 1672,
-    "height": 941
+  "relic-macro": {
+    "width": 1376,
+    "height": 768
   },
-  "manufacturing": {
-    "width": 1672,
-    "height": 941
+  "relic-custody": {
+    "width": 1376,
+    "height": 768
   },
-  "consultation": {
-    "width": 1672,
-    "height": 941
+  "mikoshi-vault": {
+    "width": 1376,
+    "height": 768
   },
-  "review-terminal": {
-    "width": 1672,
-    "height": 941
+  "mikoshi-threshold": {
+    "width": 1376,
+    "height": 768
   },
-  "banking": {
-    "width": 1672,
-    "height": 941
+  "mantis-blades": {
+    "width": 1376,
+    "height": 768
   },
-  "imperial-headquarters": {
-    "width": 1672,
-    "height": 941
+  "cyberdeck-mk5": {
+    "width": 1376,
+    "height": 768
   },
-  "tokyo-atrium": {
-    "width": 1672,
-    "height": 941
-  },
-  "night-city-annex": {
-    "width": 1672,
-    "height": 941
-  },
-  "succession-office": {
-    "width": 1672,
-    "height": 941
-  },
-  "mikoshi-overview": {
-    "width": 1672,
-    "height": 941
-  },
-  "mikoshi-detail": {
-    "width": 1672,
-    "height": 941
-  },
-  "relic-detail": {
-    "width": 1672,
-    "height": 941
-  },
-  "relic-context": {
-    "width": 1672,
-    "height": 941
+  "shingen-dark": {
+    "width": 1376,
+    "height": 768
   },
   "shingen-detail": {
-    "width": 1672,
-    "height": 941
+    "width": 1376,
+    "height": 768
   },
-  "shingen-context": {
-    "width": 1672,
-    "height": 941
+  "yukimura-dark": {
+    "width": 1376,
+    "height": 768
   },
-  "yukimura-detail": {
-    "width": 1672,
-    "height": 941
+  "masamune-dark": {
+    "width": 1376,
+    "height": 768
   },
-  "yukimura-context": {
-    "width": 1672,
-    "height": 941
+  "kenshin-dark": {
+    "width": 1376,
+    "height": 768
+  },
+  "kujira-carrier": {
+    "width": 1376,
+    "height": 768
+  },
+  "orbital-campus": {
+    "width": 1376,
+    "height": 768
+  },
+  "continuity-room": {
+    "width": 1376,
+    "height": 768
+  },
+  "counterintel-office": {
+    "width": 1376,
+    "height": 768
   }
 }

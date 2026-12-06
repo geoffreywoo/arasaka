@@ -442,26 +442,6 @@
       "permanent": true
     },
     {
-      "source": "/operations",
-      "destination": "/company/",
-      "permanent": true
-    },
-    {
-      "source": "/operations/",
-      "destination": "/company/",
-      "permanent": true
-    },
-    {
-      "source": "/operations/:path((?!tokyo(?:/|$)|night-city(?:/|$)).*)/",
-      "destination": "/company/",
-      "permanent": true
-    },
-    {
-      "source": "/operations/:path((?!tokyo(?:/|$)|night-city(?:/|$)).*)",
-      "destination": "/company/",
-      "permanent": true
-    },
-    {
       "source": "/governance",
       "destination": "/company/",
       "permanent": true
@@ -614,6 +594,56 @@
     {
       "source": "/ja/products/soulkiller/:path*",
       "destination": "/ja/research/engram-technology/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/:path*",
+      "destination": "/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/contact",
+      "destination": "/ja/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/contact/",
+      "destination": "/ja/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/contact/:path*",
+      "destination": "/ja/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/operations/:path((?!tokyo(?:/|$)|night-city(?:/|$)|orbital(?:/|$)).+)",
+      "destination": "/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/operations/:path((?!tokyo(?:/|$)|night-city(?:/|$)|orbital(?:/|$)).+)/",
+      "destination": "/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/operations/:path((?!tokyo(?:/|$)|night-city(?:/|$)|orbital(?:/|$)).+)",
+      "destination": "/ja/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/operations/:path((?!tokyo(?:/|$)|night-city(?:/|$)|orbital(?:/|$)).+)/",
+      "destination": "/ja/operations/",
       "permanent": true
     }
   ],

@@ -1,98 +1,48 @@
-# Arasaka: Imperial Network
+# Arasaka Corporation — Restoration Year 1 (`arasaka.com` v6)
 
-**Security. Capital. Continuity.**
+**Order Endures. Security. Capital. Continuity.**
 
-An open-source, English/Japanese corporate design-fiction website imagining Arasaka after 2077 under Saburo's restored leadership.
+An open-source, bilingual English/Japanese design-fiction flagship imagining Arasaka Corporation after 2077 under Chairman Saburo Arasaka's restored leadership (`Restoration Year 1 / 再興元年`).
 
-[Live website](https://www.arasaka.com/) · [Japanese website](https://www.arasaka.com/ja/) · [Relic](https://www.arasaka.com/products/relic/) · [Engram architecture](https://www.arasaka.com/research/engram-technology/)
+[Live Website](https://www.arasaka.com/) · [日本語版](https://www.arasaka.com/ja/) · [Relic 2.0](https://www.arasaka.com/products/relic/) · [Secure Your Soul](https://www.arasaka.com/research/engram-technology/) · [Records Office Archive](https://www.arasaka.com/archive/)
 
-[Continuity archive](https://www.arasaka.com/archive/) · [Begin case NC-0417](https://www.arasaka.com/archive/client-intake/) · [日本語アーカイブ](https://www.arasaka.com/ja/archive/)
+## Two-Voice Architecture
 
-![Arasaka homepage on desktop](docs/screenshots/desktop.jpg)
+- **Public Corporate Voice (`/` through `/operations/*`):** Sovereign, gleaming corporate prose in both English and natural Japanese business *keigo* (`荒坂`, `神輿`, `信玄`, `幸村`, `正宗`, `謙信`, `鯨`). Public pages showcase **Secure Your Soul**, Chairman Saburo Arasaka's Restoration Year 1 address, imperial dispatches, investor balance figures (`€$`), global operations, and eight core hardware/neural platforms without out-of-universe interruptions inside `<main>`.
+- **Subterranean Archive Voice (`/archive/*`):** Three independent case chronologies rendered on warm archival paper (`#ECEAE4`) with crimson *hanko* seals (`荒坂文書管理室`) and `稟議` (*ringi*) approval chains:
+  - **NC-0417 / The Cost of Continuity** (`Day +0` to `+44`): A family asks to bring a preserved personality home.
+  - **NC-1102 / The Regional Transition** (`Day +0` to `+7`): Cargo bays proclaim transition complete while a maintenance crew leaves its cabinet key at the turnstile.
+  - **NC-1189 / Post-Restoration Loyalty Review** (`Day +0` to `+11`): Pre-dawn badge deactivation and executive reallocation without severance.
+- **Honest Provenance:** Unofficial attribution, franchise rights notices, and Geoff Woo credit ([X / @geoffwoo](https://x.com/geoffwoo)) live strictly in the persistent `<footer>`, structured JSON-LD, repository documentation, and the dedicated [/about/](/about/) colophon page.
 
-## Purpose & Mission
+## Information Architecture (72 Canonical URLs)
 
-What would Arasaka publish if its restored leadership were preparing the next chapter of a global empire?
+Thirty-six localized pages are built cleanly in English and Japanese (`/` and `/ja/`):
 
-This project approaches that question as a working corporate website, not a lore encyclopedia. Security and defense, banking and capital, and advanced technology form one conglomerate. Products are tangible; information is organized around the business that uses it. The tone is confident, specific, and restrained.
-
-The mission is to make a fictional institution feel coherent through its products, organization, language, and visual identity, while keeping its provenance honest. Mobile visitors and Japanese readers receive the same complete experience as desktop English readers.
-
-**Imperial Network** connects the public corporation to the institution beneath it. Architecture establishes scale; products make its work tangible; internal records reveal the difference between a completed instruction and a resolved human situation. The homepage follows the user-selected architectural design, with products immediately below.
-
-Two cases offer a second reading. **NC-0417 / The Cost of Continuity** follows a family's request to bring a stored personality home. **NC-1102 / The Regional Transition** follows an asset transfer from a Tokyo financial counter to a maintenance team waiting outside a Night City entrance. The financial instruction is complete. Their return to work is not established.
-
-Discover the records through product, research, division, and regional links. There are no passwords, timers, fake access-denied screens, clearance systems, or mandatory puzzles. Every story remains readable without JavaScript.
-
-![Continuity archive](docs/screenshots/archive.jpg)
-
-**A Geoff Woo project.** [X / @geoffwoo](https://x.com/geoffwoo)
-
-## Lore & Speculation
-
-Arasaka, Relic, Mikoshi, Soulkiller, TKI-20 Shingen, and HJKE-11 Yukimura are referenced from the Cyberpunk setting. Their names, broad classifications, and technology relationships inform this design. Weapon profiles intentionally omit numeric statistics that vary across game editions and builds.
-
-Saburo's restoration is the narrative premise selected for this project, informed by one branch of Cyberpunk 2077's ending. It is **not** a declaration of the franchise's canonical future. The post-2077 corporate strategy, division organization, regional directory, commercial language, and depicted buildings and equipment are speculative additions or visual reconstructions. Banking service categories are creative extrapolations, not a verified in-game service catalogue.
-
-The site is unofficial and unaffiliated with CD PROJEKT RED, CD PROJEKT, or R. Talsorian Games. It is not a real bank, security provider, weapons seller, or neural-technology company. There are no product purchases, fictional email destinations, inquiry forms, recruitment offers, or financial claims.
-
-See [content sources](docs/CONTENT-SOURCES.md) and [asset attribution](assets/ATTRIBUTION.md) for precise boundaries.
-
-Cases NC-0417 and NC-1102, their participants, correspondence, relative day sequences, regional annex, recurring offices, and custody/succession policies are original fiction. They are not recovered game shards, official Arasaka contracts, or a claim about the canonical sequel. Classification labels are narrative styling, not real access controls. No exact future year is asserted. The [world bible](docs/WORLD-BIBLE.md) defines recurring places, roles, vocabulary, and continuity boundaries.
-
-## Information Architecture
-
-Twenty-six pages are generated in each language: **52 canonical URLs**.
-
-| Area | English routes | Japanese equivalent |
-| --- | --- | --- |
-| Home | `/` | `/ja/` |
-| Businesses | `/businesses/`, `/businesses/security/`, `/businesses/banking/`, `/businesses/technology/` | Prefix each with `/ja` |
-| Products | `/products/`, `/products/relic/`, `/products/mikoshi/`, `/products/shingen/`, `/products/yukimura/` | Prefix each with `/ja` |
-| Research | `/research/`, `/research/engram-technology/` | Prefix each with `/ja` |
-| Company | `/company/`, `/company/organization/` | Prefix each with `/ja` |
-| Global Operations | `/contact/`, `/operations/tokyo/`, `/operations/night-city/` | Prefix each with `/ja` |
-| Archive | `/archive/`, plus `client-intake/`, `access-review/`, `identity-assessment/`, `succession-directive/`, `case-disposition/`, `asset-succession/`, `territorial-access/`, `institutional-review/` | Prefix each with `/ja` |
-
-English and Japanese are rendered in HTML, with normal language links, reciprocal `hreflang`, and self-canonicals. Nothing redirects based on browser language. Retired invented brands redirect to the nearest business or technology brief; Mikoshi remains a standalone active page.
-
-## Design & Imagery
-
-Twenty-four active image families include twelve new reconstructions: an architectural homepage, a Tokyo atrium, a Night City annex, a financial handover office, two Mikoshi infrastructure views, and detail/context views for Relic, Shingen, and Yukimura. The three handheld products each have overview, detail, and context views; Mikoshi has two infrastructure views. Responsive WebP/JPEG derivatives, dedicated mobile headquarters/Relic compositions, and 52 localized social cards are generated from documented originals. Supplied identity artwork remains separate and unchanged.
-
-![Arasaka mobile homepage](docs/screenshots/mobile.jpg)
-
-Graphite, concrete white, arterial red, squared industrial display type, and a desktop/mobile division rail define the public interface. Product inspection uses accessible keyboard tabs; without JavaScript all views are visible. A native search dialog covers all localized pages and document references using build-time indexes, with no search service or tracking. Ordinary navigation remains the foundation; short letter-lock labels respect reduced motion.
-
-## Static Architecture
-
-There is no runtime framework, external font service, analytics dependency, or backend.
-
-| File | Responsibility |
+| Section | English Routes (Japanese prefixed with `/ja`) |
 | --- | --- |
-| `scripts/site-content.mjs` | Shared page definitions, bilingual content, image mapping, product profiles, retired routes |
-| `scripts/archive-content.mjs` | Bilingual case documents, relative chronology, annotations, and public-page narrative connections |
-| `scripts/network-content.mjs` | NC-1102, offices, regional profiles, inspection views, and typed entity relationships |
-| `scripts/build-site.mjs` | HTML templates, metadata, localized navigation, sitemap, redirects |
-| `scripts/page-manifest.json` | Generated verification registry, content hashes, stable modification dates |
-| `styles.css`, `app.js` | Responsive presentation and optional progressive enhancements |
-| `scripts/prepare-images.mjs` | Responsive image derivatives, social cards, vendored Lucide icons |
-| `assets/search-{en,ja}.json` | Generated 26-page localized search indexes |
-| `assets/institutional-relationships.json` | Generated page, office, facility, and case relationships with real destinations |
-| `scripts/verify_site.py` | Dependency-free structural checks across all 52 pages |
-| `scripts/verify-narrative.mjs` | Case identity, chronology, bilingual completeness, discovery, and fiction-boundary checks |
-| `scripts/verify-browser.mjs` | Playwright viewport, image, keyboard, no-JS, and reduced-motion checks |
-| `scripts/verify-live.mjs` | Deployed HTML/asset hashes and real HTTP redirect checks |
-| `vercel.json` | Existing Vercel project's cache/security headers and permanent redirects |
+| Home | `/` |
+| Divisions | `/businesses/`, `/businesses/security/`, `/businesses/banking/`, `/businesses/technology/` |
+| Platforms & Arms | `/products/`, plus `relic/`, `mikoshi/`, `cyberdeck/`, `mantis-blades/`, `shingen/`, `yukimura/`, `masamune/`, `kenshin/` |
+| Bio-Neural Research | `/research/`, `/research/engram-technology/` |
+| Company & Dispatches | `/company/`, `/company/organization/`, `/company/newsroom/` |
+| Global Operations | `/operations/`, `/operations/tokyo/`, `/operations/night-city/`, `/operations/orbital/` |
+| Classified Archive | `/archive/`, plus 11 dossiers spanning `NC-0417`, `NC-1102`, and `NC-1189` |
+| Colophon | `/about/` |
 
-Generated HTML is committed so Vercel can serve the checkout directly. The builder preserves a page's `lastmod` when its rendered content is unchanged; dates are UTC, not arbitrary refresh dates.
+## Visual System & Progressive Modules
+
+- **Obsidian Imperial Design System:** Consolidated dark-first architecture (`styles.css`), self-hosted WOFF2 typography (`Chakra Petch`, `IBM Plex Sans`, `IBM Plex Mono`, and targeted `Shippori Mincho`), crimson focus/selection signals, vertical kanji stamps, and warm archival paper dossiers.
+- **22 Cohesive `v6` Photographic Masters:** Stored in `assets/source/*-v6.png` with responsive WebP/JPEG derivatives (`480`, `960`, `1600`), dedicated mobile crops, vendored `assets/icons.svg`, and 72 localized EN/JA social cards generated by `scripts/prepare_images.py`.
+- **Zero-Dependency Progressive Enhancement (`app.js`):** Live Tokyo JST / Night City PST telemetry ribbon, viewport-triggered katakana/hex decode, dark `⌘K` Net-Index search over content-hashed JSON (`assets/search-{en,ja}.<hash>.json`), Hardware Inspection Bays with SVG schematic callouts, Side-by-Side Catalog Comparison, Engram Continuity SVG Pipeline, Global Operations SVG Command Map, Night City Day `+0 / +1 / +7` Regional Bulletin, and Tokyo Authority Directory. Every view remains completely readable with JavaScript disabled and honors `prefers-reduced-motion`.
 
 ## Develop & Verify
 
-Use Node.js 24+ and Python 3. No install is needed for the ordinary content build.
+Uses Node.js 24+ and Python 3 (with Pillow for image/social-card generation):
 
 ```bash
 node scripts/build-site.mjs
+python3 scripts/prepare_images.py
 python3 scripts/verify_site.py
 node scripts/verify-narrative.mjs
 node --check app.js
@@ -100,28 +50,6 @@ git diff --check
 python3 -m http.server 4187
 ```
 
-Open `http://127.0.0.1:4187/` or `/ja/`. Direct `index.html` viewing also works with progressive JavaScript enhancements. Python's server does not implement Vercel redirects; test those on a deployment.
+## Rights & Attribution
 
-Optional image and browser tooling uses `sharp`, `lucide`, and `playwright`. Install these outside the repository if preferred and expose them through `NODE_PATH`, or install locally without a lockfile:
-
-```bash
-npm install --no-save --package-lock=false sharp lucide playwright
-node scripts/prepare-images.mjs
-node scripts/build-site.mjs
-npx playwright install chromium
-node scripts/verify-browser.mjs
-```
-
-Set `CHROME_PATH` to use an existing Chrome installation. Set `SITE_URL` to verify a deployment instead of localhost. Test artifacts live in ignored `test-results/`. The GitHub Actions template in `docs/ci-verify.yml.example` checks the static build, manifest, links, metadata, and generated-file consistency. It is not activated: the current GitHub OAuth authorization does not have workflow-write scope. A repository administrator can install the template as `.github/workflows/verify.yml` using appropriately authorized access.
-
-## Release & Discovery
-
-Deploy to the **existing** `arasaka` Vercel project, verify a preview, then release and reopen the custom domain. Keep the prior deployment available for rollback. [Release verification](docs/RELEASE.md) records the checks and deployment receipt.
-
-[Search setup and measurement](docs/SEARCH.md) contains Search Console verification, sitemap instructions, and a baseline worksheet. [Outreach drafts](docs/OUTREACH.md) contains an X thread, two technical community drafts, eight rule-checked targets, and a personal-site mention. Nothing in that kit is automatically published or submitted. Search visibility and editorial inclusion are not guaranteed; no backlinks are purchased.
-
-## Open Source & Rights
-
-Original code and documentation are MIT licensed. That license does not grant rights to Cyberpunk names, concepts, trademarks, the supplied identity artwork, game screenshots, or generated/composite media. Lucide icons retain their included license; the self-hosted Orbitron display font retains its SIL Open Font License.
-
-Read [LICENSE](LICENSE), [asset attribution](assets/ATTRIBUTION.md), and [CONTRIBUTING.md](CONTRIBUTING.md) before reusing or extending the project.
+Code and original prose are MIT licensed (see [LICENSE](LICENSE)). This project is unofficial and unaffiliated with CD PROJEKT RED or R. Talsorian Games. See [CONTENT-SOURCES.md](docs/CONTENT-SOURCES.md), [WORLD-BIBLE.md](docs/WORLD-BIBLE.md), and [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md) for provenance boundaries.

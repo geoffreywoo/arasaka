@@ -1,104 +1,51 @@
-# Imperial Network: World Bible
+# Arasaka Corporation: World Bible (Restoration Year 1 / 再興元年)
 
-## Premise And Boundaries
+## Premise And Two-Voice Architecture
 
-A public interface built by an empire that controls security, capital, and identity. The homepage is corporate; the archive is optional. Discoveries change the interpretation of an earlier statement rather than revealing a hidden game.
+A public corporate portal published by Arasaka Corporation following Chairman Saburo Arasaka's restoration in a post-2077 era. The experience operates on two strictly separated registers:
 
-**Referenced setting:** Arasaka; Saburo Arasaka; Tokyo; Night City; Relic, Mikoshi, Soulkiller, TKI-20 Shingen, HJKE-11 Yukimura; the broad roles of security, banking, and technology. See [primary-source boundaries](CONTENT-SOURCES.md).
+1. **Public Corporate Layer (`<main>` across all public routes):** Confident, sovereign, polished corporate language worthy of a global Japanese *zaibatsu*. It promises order, protection, sovereign capital, and human continuity without self-contradiction, never prints black-project names such as "Soulkiller," and contains zero out-of-universe disclaimers.
+2. **Subterranean Institutional Layer (`/archive/*`):** Cold, exact internal records marked `社外秘` (*Confidential / Internal Circulation*) with formal Japanese `稟議` (*ringi*) review metadata. Records do not yell or moralize; they simply record the precise boundary of departmental authority and reveal what the public statement omitted.
+3. **Honest Attribution Boundary:** Out-of-universe project disclosure, franchise attribution, and creator credit reside exclusively in the global `<footer>`, page metadata / JSON-LD `CreativeWork`, `README.md`, `docs/`, and the dedicated `/about/` (`/ja/about/`) colophon page.
 
-**Chosen branch, not canonical future:** Saburo's restored leadership after 2077. No fixed subsequent year, universal ending, revenue, workforce count, or real-world service is asserted.
+**Referenced setting:** Arasaka Corporation (`荒坂株式会社`); Chairman Saburo Arasaka (`荒坂三郎会長`); Tokyo HQ; Night City Waterfront / Arasaka Tower; Orbital Research Campus (LEO Node-01); *Kujira* Pacific Carrier Group; **Secure Your Soul** (`魂の継承`), **Relic 2.0**, **Mikoshi** (`神輿`); **TKI-20 Shingen** (`信玄`), **HJKE-11 Yukimura** (`幸村`), **HJSH-18 Masamune** (`正宗`), **JKE-X2 Kenshin** (`謙信`), **Arasaka Mk.5 Shadow Cyberdeck**, and **Arasaka Mantis Blades**; plus legacy register entries (**Minami 10**, **Neo Guardian**, **Shin DaiOni**).
 
-**Original additions:** all offices and reporting relationships below, depicted facilities, public commercial copy, internal procedures, case participants, policies, and correspondence. Reconstructed images are not official depictions.
+**House Era & Scale Convention:** Dates follow the post-restoration corporate calendar (**Restoration Year 1 / 再興元年**) without asserting an external canonical calendar year. In-universe financial and operational figures use Eurodollars (`€$`) strictly as narrative corporate framing.
 
-## Recurring Offices
+## Recurring Offices (Authoritative Roles)
 
-| Office / role | Responsibility | Voice / limit |
-| --- | --- | --- |
-| Group Secretariat / executive reviewer | Records the scope of closure and assigns institutional responsibility | Brief, final, exact about what is and is not concluded |
-| Regional Counsel / reviewing counsel | Preserves the difference between an instruction and a legal entitlement | Careful about wording; cannot turn technical recognition into permission |
-| Financial Relationships / receiving officer | Receives asset schedules, accepts records, passes exceptions onward | Assets, acknowledgments, exclusions; not a gate authority |
-| Regional Security / gate supervisor | Applies the current movement instruction at an entrance | Observations, appointments, exceptions; familiarity is not authorization |
-| Archive Operations / custodian | Retains constructs and the authorization record | Custody is not ownership of a person |
-| Research / assessing specialist | Describes what a technical observation supports | Recognition is not proof of subjective survival |
-| Receiving administrator | Accepts responsibility for the regional annex | An original role, not a named canonical character |
-| Contractor representative / maintenance team | Supplies the roster; asks which entrance to use | Concrete working-day consequences, never omniscient exposition |
-
-These are offices and recurring staff roles, not fabricated biographies or live contacts. Their public destination is [Organization & authority](https://www.arasaka.com/company/organization/).
-
-## Places And Physical Language
-
-| Place | Status | Recurrence |
-| --- | --- | --- |
-| Tokyo | Established setting location | Corporate direction and selected leadership premise |
-| Headquarters exterior / concourse | Original reconstructed facility | Graphite tower, pale concrete fins, suspended decks, black business clothing |
-| Tokyo atrium | Original interior of that architectural family | Service counter, separate staff routes and records corridors |
-| Financial handover office | Original recurring facility scene | Closed folder, controlled counter, received correspondence |
-| Night City | Established setting location | Protective operations and Japanese-product distribution |
-| Regional annex | Original NC-1102 facility | Loading hall and pedestrian entrance under different instructions; gray maintenance workwear |
-| Mikoshi containment hall | Reconstructed infrastructure, not an official floor plan | Opaque columns, white optical channels, controlled threshold; no visible humanoid souls |
-
-Red marks a selection, authority, or restriction. It is not random neon. Signage is supplied through real page labels and documented references, not generated pseudo-writing. The site does not claim live facility status.
-
-## Products And Relationships
-
-| Entity | Referenced role | Project addition / limit |
-| --- | --- | --- |
-| Soulkiller | Production of a personality construct | Diagram is conceptual, not an implementation procedure |
-| Mikoshi | Construct retention and management infrastructure | Depicted vaults and access practices are reconstruction |
-| Relic | Neural biochip interface for a stored construct | Commercial interaction differs from experimental host transfer |
-| TKI-20 Shingen | Smart submachine-gun classification | Reconstructed external imagery; no edition-dependent numeric performance |
-| HJKE-11 Yukimura | Smart-pistol classification | Same material family, distinct form; no operation or fabrication guide |
-
-Represent, retain, and interface are distinct functions. Custody, access, succession, and personal identity must not collapse into one term.
-
-## Thread 1: Continuity / NC-0417
-
-Relative to enrollment, not a calendar shared with NC-1102:
-
-| Day | Record | Change in interpretation |
-| --- | --- | --- |
-| 0 | Client Intake / CI / 0417 / 01 | A family asks to bring a familiar personality home |
-| 18 | Access Review | Custody permissions and the family's relationship differ |
-| 26 | Identity Assessment | Recognition is observable; subjective continuity is not settled |
-| 31 | Succession Directive | Executive authority defines the permitted decision |
-| 44 | Case Disposition | Administrative finality leaves the family's central question unresolved |
-
-The railway memory, family, and all five records are original fiction. Do not reveal the person as a canonical character or promise routine host restoration.
-
-## Threads 2 And 3: Territory And Capital / NC-1102
-
-Relative to transfer. There is no fixed future year and no implied chronological ordering against NC-0417.
-
-| Day | Reference | Action | What remains |
+| Office ID | English Title | Japanese Title | Scope & Limit |
 | --- | --- | --- | --- |
-| 0 | AS / 1102 / 01, revision 02 | Financial Relationships accepts the asset schedule and retained records | Contractor appointments sit outside the asset transfer; handwritten roster correction retained |
-| 1 | TA / 1102 / 02, revision 01 | Cargo entrance resumes under the retained movement instruction | Maintenance team waits outside; no current gate instruction; cabinet key returned without a request |
-| 7 | IR / 1102 / 03, revision 03 | Group review closes and responsibility is assigned | Return to work is not confirmed; correspondence and pedestrian exception remain |
+| `office-secretariat` | Group Secretariat | グループ秘書室 | Issues executive directives, sets Restoration Year 1 mandates, and closes institutional reviews without resolving human questions beyond its scope |
+| `office-counsel` | Regional Counsel | 北米法務部 / 法務室 | Preserves the legal boundary between a client expectation, a technical finding, and an enforceable authorization |
+| `office-asset-custody` | Asset & Client Custody (Arasaka Bank) | 資産管理部（荒坂銀行） | Accepts asset schedules, continuity trusts, and verified correspondent records; cannot authorize physical gates or construct export |
+| `office-security` | Regional Security & Perimeter Command | 地域保安部 | Enforces current gate instructions and cargo schedules; familiarity or old badges are never authorization |
+| `office-archive` | Archive Operations (Mikoshi Custody) | 神輿保管運用室 | Retains engram references and physical vault seals; retention is not client ownership |
+| `office-counterintel` | Counterintelligence & Internal Records | 防諜部・文書管理室 | Conducts post-restoration loyalty vetting and retains sealed correspondence, key receipts, and unconfirmed dispositions |
 
-**Public account:** "Regional transition complete." This means the institution controls the transferred facility and distribution has resumed. It does not mean everyone's access has been renewed.
+## Case Chronologies (Three Independent Clocks)
 
-**Discovery:** A gate report narrows that completion statement. An executive closure then narrows it again: a responsible office has been named, but the people are still not accounted for as returned. No record proves a threat, fraud, guilt, or deliberate punishment.
+### Case NC-0417 / The Cost of Continuity (Day +0 to +44 from enrollment)
+- **Day +0 (`CI / 0417 / 01`):** Client Services accepts a private Secure Your Soul enrollment with a mother and daughter. *"The daughter asked whether the appointment would still belong to her mother. The question was entered under scheduling."*
+- **Day +18 (`AR / 0417 / 02`):** Construct Access Review classifies the daughter's request to *"bring her home"* as an unauthorized *"external release."*
+- **Day +26 (`IA / 0417 / 03`):** Identity Assessment confirms contextual recall of the railway platform while leaving subjective survival unresolved. *"Research records the question. It does not classify the daughter's pause before answering."*
+- **Day +31 (`SD / 0417 / 04`):** Executive Succession Directive draws the class line: Chairman Saburo's restoration belongs to an exceptional executive mandate, not ordinary private agreements.
+- **Day +44 (`CD / 0417 / 05`):** Case Disposition closes the administrative file while forwarding the daughter's unacknowledged message into storage.
 
-Do not invent a death, disappearance, violence, worker return, or a secretly solved case. The unease is the precise boundary of what each department can record.
+### Case NC-1102 / The Regional Transition (Day +0 to +7 from transfer)
+- **Day +0 (`AS / 1102 / 01`):** Arasaka Bank Asset Custody accepts the Night City annex schedule; an early-shift maintenance roster and handwritten key note are held as excluded correspondence.
+- **Day +1 (`TA / 1102 / 02`):** Cargo loading resumes while the maintenance team waits outside the pedestrian turnstile with pre-transition credentials. *"The service cabinet key was returned to the counter. Nobody had asked for it back."*
+- **Day +7 (`IR / 1102 / 03`):** Group Secretariat approves the one-line public announcement *"Regional transition complete."* while retaining the unresolved pedestrian exception in the internal register.
 
-## Vocabulary
-
-| Term | Meaning here |
-| --- | --- |
-| Retained | Preserved in an institutional record; not necessarily accepted or acted on |
-| Transfer complete | The asset acknowledgment condition is satisfied |
-| Transition complete | Public description of the facility-level change |
-| Access restored | An individual permission is actually renewed; not established by the above |
-| Exception | An unresolved difference in records requiring an authorizing office |
-| Review closed | The review has reached an administrative disposition, not universal human resolution |
-| Restricted | A narrative distribution marking; never a real access gate |
-| Construct | A stored personality representation; not a declaration about personal survival |
+### Case NC-1189 / Post-Restoration Loyalty Review (Day +0 to +11 from review order)
+- **Day +0 (`CI / 1189 / 01`):** Counterintelligence opens a post-restoration vetting docket for an executive liaison who routed transition directives during the prior leadership interruption.
+- **Day +4 (`CR / 1189 / 02`):** Regional Security logs a pre-dawn badge suspension at 04:12 JST, returns Executive Floor 140 status to *Pending Reallocation*, and inventories a desk with no forwarding address.
+- **Day +11 (`PD / 1189 / 03`):** Group Secretariat closes the personnel docket: *"Appointment concluded. No severance correspondence required. Loyalty is not retrospective."* No theatrical violence is depicted—only the bureaucratic residue of power.
 
 ## Continuity Controls
 
-- Keep EN/JA meaning aligned, including every limitation and unresolved outcome.
-- Use actual document references and page/fragment destinations.
-- Give departments distinct responsibilities; no office can silently answer another's question.
-- Return to tangible objects: roster, key, folder, entrance, cartridge, chair.
-- Add source support before expanding established lore; label all original aftermath in documentation.
-- No fake telemetry, clearance UI, boot sequences, accounts, invented contacts, quantitative claims, or mandatory puzzles.
+- Keep EN and natural corporate Japanese (*keigo* on public pages, `である体` and `社外秘` / `稟議` structure on internal records) strictly aligned.
+- Never leak out-of-universe terms (`canonical`, `speculative`, `not an official image`, `fictional`) into `<main>` of in-universe pages.
+- Never print "Soulkiller" (`ソウルキラー`) on any public non-archive page.
+- Preserve every protected verbatim annotation across `NC-0417` and `NC-1102`.
+- Keep interactive tools keyboard-accessible and 100% readable without JavaScript.

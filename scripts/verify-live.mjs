@@ -32,7 +32,25 @@ for (const a of Object.values(assets)) {
   const mobile = `/assets/${a.stem}-mobile.webp`;
   try { await access(resolve(root, mobile.slice(1))); imagePaths.push(mobile); } catch (error) { if (error.code !== "ENOENT") throw error; }
 }
-for (const path of new Set(manifest.pages.flatMap(entry => [entry.image, entry.social]).concat(imagePaths, ["/styles.css", "/app.js", "/robots.txt", "/sitemap.xml", "/assets/icons.svg", "/assets/orbitron-900.ttf", "/assets/search-en.json", "/assets/search-ja.json", "/assets/institutional-relationships.json"]))) {
+const sharedAssets = [
+  "/styles.css",
+  "/app.js",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/assets/icons.svg",
+  "/assets/institutional-relationships.json",
+  `/assets/${manifest.searchFiles.en}`,
+  `/assets/${manifest.searchFiles.ja}`,
+  "/assets/fonts/chakra-petch-600.woff2",
+  "/assets/fonts/chakra-petch-700.woff2",
+  "/assets/fonts/ibm-plex-sans-400.woff2",
+  "/assets/fonts/ibm-plex-sans-500.woff2",
+  "/assets/fonts/ibm-plex-sans-600.woff2",
+  "/assets/fonts/ibm-plex-mono-400.woff2",
+  "/assets/fonts/ibm-plex-mono-500.woff2",
+  "/assets/fonts/shippori-mincho-600.woff2",
+];
+for (const path of new Set(manifest.pages.flatMap(entry => [entry.image, entry.social]).concat(imagePaths, sharedAssets))) {
   const response = await fetch(base + path, { headers });
   const remote = Buffer.from(await response.arrayBuffer());
   const local = await readFile(resolve(root, path.slice(1)));

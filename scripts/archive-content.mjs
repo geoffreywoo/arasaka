@@ -1,81 +1,635 @@
 const pair = (en, ja) => ({ en, ja });
+
 export const caseId = "NC-0417";
+
+const stamp = (drafted, reviewed, approved, sealed) => ({
+  drafted,
+  reviewed,
+  approved,
+  sealed,
+});
+
 export const dossiers = [
   {
-    id: "client-intake", code: "CI / 0417 / 01", revision: "02", day: 0, image: "consultation", publicPage: "relic",
-    name: pair("Continuity Enrollment Record", "継承プログラム登録記録"), department: pair("Client Services / Night City", "顧客サービス / ナイトシティ"),
-    summary: pair("Preservation accepted. Expectations require clarification.", "保存を受理。期待内容について説明が必要。"),
-    annotation: pair("The daughter asked whether the appointment would still belong to her mother. The question was entered under scheduling.", "娘は、この面談が今後も母のものなのかと尋ねた。質問は日程調整の項目に記入された。"),
+    id: "client-intake",
+    caseId: "NC-0417",
+    code: "CI / 0417 / 01",
+    revision: "02",
+    day: 0,
+    image: "continuity-room",
+    publicPage: "relic",
+    name: pair("Continuity Enrollment Record", "継承プログラム登録記録"),
+    department: pair("Client Services / Night City", "顧客窓口部 / ナイトシティ"),
+    summary: pair("Preservation accepted. Expectations require clarification.", "保存を受理。契約上の期待範囲について要説明。"),
+    annotation: pair(
+      "The daughter asked whether the appointment would still belong to her mother. The question was entered under scheduling.",
+      "娘は、この面談が今後も母のものなのかと尋ねた。質問は日程調整の項目に記入された。"
+    ),
+    ringi: stamp(
+      pair("Client Intake Officer", "窓口担当官"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Custody Desk", "資産管理部"),
+      pair("Records Office", "文書管理室")
+    ),
     sections: [
-      [pair("Purpose of enrollment", "登録の目的"), pair("Case NC-0417 concerns a private client enrolled through the Night City office. The client requested preservation of a personality construct for subsequent family interaction. A daughter attended the consultation as the nominated correspondent. Neither participant requested biological host transfer. The intake officer explained that a Relic interface and a retained archive serve different functions; possession of a cartridge does not establish authority over the archive from which a construct is supplied.", "案件NC-0417は、ナイトシティ支店で登録した個人顧客に関するもの。顧客は、将来の家族との対話に向けて人格構築体の保存を希望した。娘が指定連絡者として面談に同席した。いずれも生物学的な宿主への移行は求めていない。担当者は、Relicの接続機能と保管アーカイブは別の役割を持ち、カートリッジの所持だけでは構築体の供給元アーカイブに対する権限を得られないと説明した。")],
-      [pair("Client instructions", "顧客の指示"), pair("The client supplied a short recording describing preferred forms of address, family names, and a memory of waiting for a train with her daughter. These materials are contextual records, not an independent test of identity. The client asked that family interaction remain possible even if she could no longer confirm each appointment herself. This request was copied into the enrollment file. It was not converted into an unrestricted authorization, and Client Services must not describe it as one in subsequent correspondence.", "顧客は、呼び方、家族の名前、娘と列車を待った思い出を含む短い録音を提出した。これらは文脈資料であり、本人性を独立に判定する試験ではない。顧客は、自分が毎回の面談を承認できなくなっても家族との対話を継続できるよう希望した。この要望は登録記録に転記された。ただし無制限の承認に変更されたわけではなく、顧客サービスは今後の連絡でそのように説明してはならない。")],
-      [pair("Scope acknowledged", "確認された範囲"), pair("Preservation, scheduled interaction, and release to another system were reviewed as separate activities. The daughter correctly repeated the distinction between a stored personality and a biological person. The client then asked whether the stored personality could make a different choice later. The officer recorded the question without supplying a definitive answer. Enrollment language establishes the agreed service scope; it does not resolve the status of a construct's future preferences. No promise of unlimited visits, perpetual availability, or personal survival was entered in the file.", "保存、予約された対話、別システムへの引き渡しは、異なる行為として確認された。娘は、保存人格と生物学的な本人との違いを正しく言い直した。その後、顧客は保存人格が将来別の選択をできるのかと尋ねた。担当者は断定的な回答をせずに質問を記録した。登録文言は合意されたサービス範囲を定めるものであり、構築体の将来の希望の扱いを解決するものではない。無制限の面会、永続的な利用可能性、本人の生存を約束する記載はない。")],
-      [pair("Transfer and correspondence", "移管と連絡"), pair("The enrollment packet was accepted for controlled custody. Regional staff retained the family correspondence while the archive reference entered the technical register. The daughter is authorized to submit requests, not to instruct archive operations. Any later request for removal, independent custody, or a different interaction channel must pass through the access review process. Staff should preserve the client's original wording alongside the standardized summary, including questions that do not fit the available form fields. Receipt of the packet confirms receipt only; it must not be used as a completion certificate. The daughter left a second contact number in the margin, explaining that the family apartment was quiet after the evening train. The number was entered in the contact register; the explanation was retained with the recording.", "登録資料は管理保管の対象として受理された。地域担当者は家族との通信を保持し、アーカイブ参照番号は技術台帳に登録された。娘は要望を提出できるが、アーカイブ運用を指示する権限は持たない。今後、取り出し、独立した保管、異なる対話経路が求められた場合は、アクセス審査を通すこと。様式の項目に収まらない質問も含め、標準化された要約と顧客の原文を併せて保存すること。資料の受領は受領のみを示し、完了証明として使用してはならない。娘は余白に二つ目の連絡先を記し、夕方の列車が去ると家の中が静かになると説明した。番号は連絡先台帳へ登録し、説明は録音とともに保持した。")],
+      [
+        pair("Purpose of enrollment", "登録の目的"),
+        pair(
+          "Case NC-0417 concerns a private client enrolled through the Night City Secure Your Soul consultation suite. The client requested preservation of a personality construct for subsequent family interaction. A daughter attended the consultation as the nominated correspondent. Neither participant sought sovereign host restoration. The intake officer explained that a Relic cartridge interface and a retained vault archive perform separate corporate functions; custody of a physical consultation token confers no authority over the archive vault from which a construct is provisioned.",
+          "案件NC-0417は、ナイトシティ支社の「魂の継承」相談室にて登録された個人顧客に関する事案である。顧客は、将来の家族との対話のために人格構築体の保存を申し込んだ。娘が指定連絡者として面談に同席した。双方は宿主移行措置を要望していない。担当官は、Relicの接続媒体と保管庫の運用は別個の業務であり、物理カートリッジへの面会権は保管庫本体に対する指示権限を付与するものではない旨を説明した。"
+        ),
+      ],
+      [
+        pair("Client instructions", "顧客の指示"),
+        pair(
+          "The client supplied a calibration recording specifying preferred forms of address, family names, and a personal memory of waiting for a commuter train beside her daughter. These recordings serve as contextual indexing references rather than an independent verification standard. The client asked that family dialogue remain permitted even when she could no longer confirm individual sessions herself. Client Services transcribed this preference into the intake docket without converting it into an unrestricted release entitlement.",
+          "顧客は、希望する呼称、家族名、ならびに娘と列車を待った記憶を収録した調整用音声を提出した。これらは参照用索引資料であり、本人性を独立判定する規格ではない。顧客は、本人が毎回承認できなくなった場合でも家族との対話継続を許可するよう求めた。顧客窓口部は要望を台帳に転記したが、無制限の外部出庫権へ転換してはいない。"
+        ),
+      ],
+      [
+        pair("Scope acknowledged", "確認された契約範囲"),
+        pair(
+          "Preservation, scheduled facility sessions, and external transfer were reviewed as distinct contractual permissions. The daughter accurately restated the distinction between a preserved construct and an unencumbered living signatory. The client then asked whether the stored personality could make a different decision at a later date. The officer recorded the question without issuing a binding reply. Enrollment language defines the commercial service scope; it does not establish independent legal agency for an archived construct.",
+          "保存、予約面談、および外部移管はそれぞれ別個の契約権限として確認された。娘は保存人格と生存時の権利主体との差異を正確に復唱した。その際、顧客は保存された人格が将来別の選択を下せるかと質問した。担当官は法的見解を示さず質問のみを記録した。登録約款は提供役務の範囲を定めるものであり、保存構築体に独立した法的主体性を認めるものではない。"
+        ),
+      ],
+      [
+        pair("Transfer and correspondence", "登録移管および通信"),
+        pair(
+          "The signed packet entered controlled corporate custody. Night City staff retained all correspondence while Archive Operations issued an encrypted reference index. The daughter is empowered to book scheduled sessions, not to direct vault transport or alter retention parameters. Receipt of the enrollment packet confirms administrative intake only. In the margin of the contact sheet, the daughter added a secondary relay line and noted that the apartment grew quiet after the evening rail passed. Both the relay number and the remark were retained alongside the recording.",
+          "署名済み書類一式は管理保管対象として受理された。支社担当は通信記録を保持し、神輿保管運用室は暗号化参照番号を発行した。娘は面談予約の申請権限のみを有し、保管庫の移送や保持条件を変更する権限を持たない。受理書は事務上の受付のみを証明する。連絡票の余白には二つ目の連絡先とともに、夕方の列車が去ると自宅が静まり返るとの付記があり、音声記録と併せて保管された。"
+        ),
+      ],
     ],
   },
   {
-    id: "access-review", code: "AR / 0417 / 02", revision: "03", day: 18, image: "transport", publicPage: "mikoshi",
-    name: pair("Construct Access Review", "構築体アクセス審査"), department: pair("Archive Custody / Regional Counsel", "アーカイブ管理 / 地域法務"),
+    id: "access-review",
+    caseId: "NC-0417",
+    code: "AR / 0417 / 02",
+    revision: "03",
+    day: 18,
+    image: "relic-custody",
+    publicPage: "mikoshi",
+    name: pair("Construct Access Review", "構築体アクセス審査記録"),
+    department: pair("Archive Operations / Regional Counsel", "神輿保管運用室 / 北米法務部"),
     summary: pair("Family recognition does not amend the custody instruction.", "家族による認識は、保管指示を変更しない。"),
-    annotation: pair("Correspondence retains the phrase 'bring her home.' The disposition field uses 'external release.'", "通信記録には「母を家に連れて帰る」とある。処理欄では「外部引き渡し」と表記されている。"),
+    annotation: pair(
+      "Correspondence retains the phrase 'bring her home.' The disposition field uses 'external release.'",
+      "通信記録には「母を家に連れて帰る」とある。処理欄では「外部引き渡し」と表記されている。"
+    ),
+    ringi: stamp(
+      pair("Archive Custodian", "保管運用官"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Regional Security", "地域保安部"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
     sections: [
-      [pair("Request received", "受理した要望"), pair("At the first scheduled interaction following archive acceptance, the daughter reported that the construct recognized a family expression absent from the enrollment recording. She requested that the next appointment occur outside the regional consultation facility. Her stated reason was simple: her mother had never liked offices. Client Services referred the request as a change of interaction channel. Archive Custody classified it as a proposed external release because the requested arrangement would place the construct beyond the currently approved custody environment.", "アーカイブ受理後の初回対話で、娘は登録時の録音にない家族特有の表現を構築体が理解したと報告した。次回の面談を地域相談施設の外で行うことを希望した。理由は、母が昔から事務所を好まなかったためだという。顧客サービスは対話経路の変更として照会した。アーカイブ管理は、承認済みの保管環境の外に構築体を置くことになるため、外部引き渡しの申請として分類した。")],
-      [pair("Authority examined", "権限の確認"), pair("The enrollment record names the daughter as correspondent. It does not name her as archive operator or authorize independent export. Recognition of private memories may be relevant to the family's experience, but it cannot substitute for an instruction in the custody record. Counsel requested the exact wording of the client's original preference. The sentence concerning continued family interaction was present. It did not specify location, a release mechanism, or the treatment of a later instruction expressed by the stored personality. These omissions should be described as unresolved scope, not as evidence that the client opposed release.", "登録記録では娘を連絡者として指定している。アーカイブの運用者とはしておらず、独立した持ち出しも承認していない。個人的な記憶の認識は家族の体験に関係するが、保管記録上の指示を代替するものではない。法務は顧客の希望の原文を求めた。家族との対話継続に関する文は存在した。しかし場所、引き渡し方法、保存人格が後に示す意思の扱いは定められていなかった。この不足は範囲の未確定として説明し、顧客が引き渡しに反対した証拠として扱ってはならない。")],
-      [pair("Interim treatment", "暫定的な対応"), pair("No external release is approved while the instruction remains under review. Existing scheduled interaction may continue within its prior scope; this decision is not a technical finding that a new channel would be unsafe. Security has been asked to retain the cartridge movement record and identify the responsible custodians. Banking relationship staff may verify the correspondent's identity, but financial standing must not be described as proof of consent. The archive remains retained. There is no instruction in this review to delete, alter, or suppress the construct.", "指示の審査中は外部引き渡しを承認しない。既存の予約対話は従来の範囲内で継続できる。この判断は、新しい経路が危険であるとの技術的認定ではない。警備にはカートリッジ移動記録の保存と管理責任者の特定を求めた。銀行の顧客担当は連絡者の本人確認を行えるが、資産状況を同意の証拠として説明してはならない。アーカイブの保管は継続する。本審査には構築体の削除、改変、抑制の指示はない。")],
-      [pair("Question referred", "照会した問題"), pair("The daughter asked whether her mother's request would count if the construct made it directly. Counsel cannot resolve that question from an enrollment form. Research is asked to distinguish a recognizable response from an assessment of identity and preference. Client Services should acknowledge the question without promising that the technical assessment will determine custody rights. The family must receive one consistent account of the review, rather than separate answers from departments using the same word, continuity, to describe different things. No completion date is authorized for that assessment.", "娘は、構築体が直接求めた場合に母の要望として認められるのかと尋ねた。法務は登録用紙だけから判断できない。研究部門には、認識できる応答と本人性・希望の評価を区別するよう求めた。顧客サービスは質問を受け止めつつ、技術評価によって保管上の権利が決まると約束してはならない。各部門が「継承」という同じ言葉で異なるものを指して別々の回答をするのではなく、家族には一貫した審査説明を届けること。評価の完了日は承認されていない。")],
+      [
+        pair("Request received", "受理した申請"),
+        pair(
+          "During the first scheduled session following vault indexing, the daughter reported that the construct recalled an idiomatic family phrase absent from the calibration audio. She requested that subsequent consultations be conducted outside the Night City tower suite, stating plainly that her mother had always disliked corporate offices. Client Services logged the request as an interface relocation inquiry. Archive Operations reclassified the petition as a proposed external release because fulfilling it would relocate custody beyond approved corporate premises.",
+          "格納完了後の初回面談において、娘は調整用音声に含まれぬ家族特有の言い回しを構築体が口にしたと報告し、次回の面談を荒坂タワー外の自宅等へ変更するよう要請した。理由は、母が昔から企業の事務所を好まなかったためという。顧客窓口部は場所変更照会として起票したが、神輿保管運用室は当社管理区域外への媒体搬出に該当するとして「外部引き渡し申請」へ再分類した。"
+        ),
+      ],
+      [
+        pair("Authority examined", "権限範囲の精査"),
+        pair(
+          "The enrollment covenant designates the daughter strictly as nominated correspondent, not archive proprietor or export signatory. Recognition of intimate family memories is a meaningful interaction metric, yet carries zero authority to override recorded custody terms. Regional Counsel reviewed the original intake text confirming the client wished interaction to continue, while noting the document omitted private residential deployment, independent hardware custody, or post-enrollment construct directives.",
+          "契約台帳上、娘は指定連絡者であり、アーカイブの所有者でも搬出権者でもない。親密な記憶の再現は対話上の現象にとどまり、保管指示書を改定する効力を持たない。北米法務部が登録原文を確認したところ、対話継続の希望は明記されていたものの、私邸での運用、独立保管、および事後の構築体側指示に関する条項は存在せず、未確定事項として処理された。"
+        ),
+      ],
+      [
+        pair("Interim treatment", "暫定措置"),
+        pair(
+          "External release remains suspended pending formal counsel review. Scheduled consultation access inside Night City Tower continues uninterrupted under existing terms. Regional Security has logged all cartridge transit seals inside the custody ledger. Arasaka Bank verified the correspondent's financial standing without treating capital balance as an amendment to vault authorization. Retention inside Mikoshi remains active and unaltered.",
+          "法務審査の結論が出るまで外部引き渡しは許可されない。荒坂タワー相談室における従来の予約面談は現行契約の範囲内で継続される。地域保安部はカートリッジ移動封印記録を保全し、荒坂銀行は連絡者の資産確認を行ったが、金融上の信用状況は保管権限の変更根拠とみなされない。神輿内部の保管状態は変更なく維持されている。"
+        ),
+      ],
+      [
+        pair("Question referred", "上位照会事項"),
+        pair(
+          "The daughter asked directly whether a request voiced by the construct itself would qualify as her mother's valid instruction. Regional Counsel referred this threshold question to Bio-Neural Research to distinguish observable linguistic recall from corporate legal personhood. Client Services is instructed to maintain a unified institutional response across departments so that the phrase continuity carries a single consistent definition in all family correspondence.",
+          "娘は、構築体自身が直接要望を発した場合に母の有効な指示と認定されるのかと質した。北米法務部は、観測可能な記憶想起と法的意思能力の区分について生体神経研究部門へ見解を照会した。顧客窓口部は、部門ごとに異なる意味で「継承」という言葉を用いることを禁じ、統一見解のみを家族へ伝達するよう指示された。"
+        ),
+      ],
     ],
   },
   {
-    id: "identity-assessment", code: "IA / 0417 / 03", revision: "01", day: 26, image: "mikoshi", publicPage: "engram-technology",
-    name: pair("Identity Assessment", "本人性評価"), department: pair("Neural Representation / Research", "神経表現 / 研究部門"),
+    id: "identity-assessment",
+    caseId: "NC-0417",
+    code: "IA / 0417 / 03",
+    revision: "01",
+    day: 26,
+    image: "mikoshi-threshold",
+    publicPage: "engram-technology",
+    name: pair("Identity Assessment", "本人性技術評価記録"),
+    department: pair("Bio-Neural Research / Tokyo", "生体神経研究部門 / 東京"),
     summary: pair("Recognition established. Continuity remains an open question.", "認識を確認。連続性の問題は未解決。"),
-    annotation: pair("The session transcript includes: 'She knows where the station was.' The technical summary includes: 'Contextual recall observed.'", "対話記録には「母は駅の場所を覚えている」とある。技術要約には「文脈に沿った想起を観測」とある。"),
+    annotation: pair(
+      "The session transcript includes: 'She knows where the station was.' The technical summary includes: 'Contextual recall observed.'",
+      "対話記録には「母は駅の場所を覚えている」とある。技術要約には「文脈に沿った想起を観測」とある。"
+    ),
+    ringi: stamp(
+      pair("Lead Neural Analyst", "主任神経解析官"),
+      pair("Mikoshi Chief Engineer", "神輿統括技師"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
     sections: [
-      [pair("Assessment boundary", "評価の範囲"), pair("Research reviewed the enrollment recording and the authorized interaction transcript for case NC-0417. This is a limited review of recorded responses, not an unrestricted examination of the archive. The construct used the client's preferred address and described the railway memory with details the daughter recognized. These observations support a finding of recognizable contextual recall in the reviewed material. They do not, by themselves, establish that an original subjective experience has continued, or that every remembered detail is independently verifiable.", "研究部門は案件NC-0417の登録録音と承認された対話記録を確認した。これは記録された応答の限定的な検討であり、アーカイブ全体を無制限に調べるものではない。構築体は顧客が希望した呼び方を使用し、娘が認識できる細部を含めて列車の思い出を述べた。確認資料内での文脈に沿った想起を認定する根拠となる。ただし、それだけで元の主観的経験の継続や、すべての記憶の独立した検証可能性が証明されるわけではない。")],
-      [pair("Functions kept separate", "機能の区別"), pair("The production of a personality representation, its retention within Mikoshi, and its presentation through Relic are separate functions. A successful interaction does not answer every question about the representation's origin or its status. Reviewers must avoid treating interface fluency as a measurement of personal survival. Equally, the absence of a conclusive survival measurement must not be rewritten as a finding that the family's recognition is false. Both statements go beyond the evidence examined. This report is not a specification for creating or transferring a construct.", "人格表現の生成、ミコシでの保持、Relicを通した提示は別々の機能である。対話の成功だけで、その表現の起源や地位に関するすべての問いに答えられるわけではない。審査者は接続上の応答の自然さを、本人の生存の測定値として扱ってはならない。同様に、決定的な生存測定がないことを、家族の認識が誤りだとの認定に書き換えてはならない。どちらも確認した証拠を超える。本報告は構築体の生成や移行の仕様書ではない。")],
-      [pair("Preference in the record", "記録内の希望"), pair("The reviewed transcript contains a request to speak to the daughter again. Research can record that the response occurred in context. It cannot determine whether the response carries the authority of a new custody instruction. That is a policy question with technical evidence attached, not a technical question with a policy answer concealed inside it. If counsel relies on this report, the limitation must travel with the finding. Extracting the phrase recognizable contextual recall without the surrounding qualification would materially change the report's meaning.", "確認した対話記録には、娘と再び話したいとの要望がある。研究部門は、その応答が文脈の中で生じたことを記録できる。しかし新たな保管指示としての権限を持つかは判断できない。これは技術的証拠を伴う方針上の問題であり、方針上の答えを技術判断の中に隠すべき問題ではない。法務が本報告を使用する場合は、認定とともに限界も示すこと。「文脈に沿った想起」の部分だけを条件抜きで抽出すると、報告の意味が実質的に変わる。")],
-      [pair("Unanswered does not mean absent", "未解決と不存在の違い"), pair("The unresolved question is not whether the daughter experienced recognition. She did, and the correspondence should retain her account. The unresolved question is what the institution is entitled to infer from it. Additional recorded interactions may supply more observations without settling that distinction. Research therefore returns the file with a bounded finding and an open qualification. Client Services should not tell the family that the system has answered a question the report explicitly leaves unanswered. No change to custody is recommended on the basis of this assessment alone. The railway memory appears in both records, but in the later interaction the construct asks whether the daughter still waits on the same side of the platform. Research records the question. It does not classify the daughter's pause before answering.", "未解決なのは、娘が母を認識したと感じたかどうかではない。その体験はあり、通信記録には本人の説明を残すべきである。未解決なのは、組織がそこから何を推論する権限を持つかである。対話記録を増やせば観測は増えるが、この区別が解消するとは限らない。研究部門は、限定的な認定と未解決の留保を付して記録を返す。報告が明示的に未回答とした問いにシステムが答えたと、家族へ伝えてはならない。本評価だけを根拠に保管を変更することは推奨しない。列車の記憶は両方の記録に現れるが、後の対話では、構築体が娘に今もホームの同じ側で待つのかと尋ねている。研究部門はその質問を記録する。答える前に娘が置いた間については分類しない。")],
+      [
+        pair("Assessment boundary", "評価対象および限界"),
+        pair(
+          "Bio-Neural Research audited both the enrollment calibration recording and the Day +18 encrypted session log for case NC-0417. This review evaluates recorded linguistic output rather than core vault diagnostics. The construct employed the client's idiosyncratic terms of endearment and supplied architectural details regarding the commuter station platform that the daughter verified. These outputs substantiate observable contextual recall within the audited sample without proving persistent subjective consciousness.",
+          "生体神経研究部門は、案件NC-0417の登録音声および第18日対話ログを精査した。本監査は言語出力記録の評価であり、格納コア全体の網羅的検証ではない。構築体は顧客特有の呼称を用い、娘が事実と認める駅ホームの情景細部を回答した。これらは監査対象内における文脈的想起を実証するが、元の主観的意識の連続性を証明するものではない。"
+        ),
+      ],
+      [
+        pair("Functions kept separate", "技術機能の峻別"),
+        pair(
+          "Synaptic capture, Mikoshi containment, and Relic 2.0 interface presentation constitute separate corporate engineering layers. Fluent conversation at a consultation desk reflects neural model fidelity; it does not resolve ontological questions of survival. Equally, institutional restraint against claiming subjective continuity must not be misconstrued by client services as invalidating the family's observed recognition.",
+          "神経情報の採取、神輿での隔絶保持、Relic 2.0による対話提示は、それぞれ独立した技術階層である。相談室における流暢な応答は再現モデルの精度を示すにとどまり、本人の生存という哲学的命題を決するものではない。同時に、研究部門が連続性を断定しない事実を以て、家族が体験した認識を虚偽と退けるべきでもない。"
+        ),
+      ],
+      [
+        pair("Preference in the record", "記録内の要望表現"),
+        pair(
+          "The audited log preserves an explicit statement from the construct requesting another conversation with the daughter. Research confirms this utterance appeared coherently within conversational flow. Determining whether such an utterance possesses the legal standing of a revised custody directive belongs strictly to Group Secretariat and Regional Counsel rather than technical personnel.",
+          "対話記録には、再び娘と話したい旨を構築体が述べた一節が残されている。研究部門はその発話が会話文脈の中で自然に生成されたことを確認する。ただし、当該発話が保管契約を改定する法的権限を帯びるか否かの判断は、技術部門ではなく法務およびグループ秘書室の管掌事項である。"
+        ),
+      ],
+      [
+        pair("Unanswered does not mean absent", "未解決の問いの保全"),
+        pair(
+          "The open question is not whether the daughter recognized her mother — she unquestionably did, and her statement stands inside the file. The open question is what legal authority Arasaka elects to recognize from an engram output. In the closing line of the log, the construct asks whether her daughter still waits beside the westbound canopy. Research records the question. It does not classify the daughter's pause before answering.",
+          "未解決なのは、娘がそこに母を認めたか否かではない。その体験は記録上に厳然と存在する。問われているのは、荒坂がその出力に如何なる権限を認めるかという組織上の選択である。対話録の末尾で、構築体は今も西行き屋根の下で待っているのかと尋ねている。研究部門はその質問を記録する。答える前に娘が置いた間については分類しない。"
+        ),
+      ],
     ],
   },
   {
-    id: "succession-directive", code: "SD / 0417 / 04", revision: "04", day: 31, image: "headquarters", publicPage: "company",
-    name: pair("Executive Succession Directive", "経営継承指令"), department: pair("Group Secretariat / Tokyo", "グループ事務局 / 東京"),
+    id: "succession-directive",
+    caseId: "NC-0417",
+    code: "SD / 0417 / 04",
+    revision: "04",
+    day: 31,
+    image: "chairman-sanctum",
+    publicPage: "company",
+    name: pair("Executive Succession Directive", "経営継承指令書"),
+    department: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
     summary: pair("An exceptional mandate is not a general entitlement.", "例外的な委任は、一般的な権利ではない。"),
-    annotation: pair("The family asked why restoration changes what the company may promise, but not what the client may request.", "家族は、復帰によって企業が約束できる内容は変わるのに、顧客が求められる内容は変わらない理由を尋ねた。"),
+    annotation: pair(
+      "The family asked why restoration changes what the company may promise, but not what the client may request.",
+      "家族は、復帰によって企業が約束できる内容は変わるのに、顧客が求められる内容は変わらない理由を尋ねた。"
+    ),
+    ringi: stamp(
+      pair("Secretariat Director", "秘書室長"),
+      pair("Chief Counsel", "法務統括"),
+      pair("Vice Executive", "副統括"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
     sections: [
-      [pair("Reason for circulation", "配布の理由"), pair("Regional counsel requested clarification after the correspondent in NC-0417 cited Saburo Arasaka's restored leadership in support of an external release request. The family understood the public announcement as evidence that continuity could include a return to independent life. This directive concerns the scope of that inference. It does not amend the research assessment or assert that the commercial interaction program and executive restoration are technically identical. The group must describe its public achievements without allowing unlike applications to become interchangeable in client correspondence.", "NC-0417の連絡者が、外部引き渡しの要望の根拠としてサブロウ・アラサカの指導体制への復帰を挙げたため、地域法務が説明を求めた。家族は、公表内容を独立した生活への復帰も継承に含まれ得る証拠と理解した。本指令はその推論の範囲に関するものである。研究評価を変更せず、商用対話プログラムと経営者の復帰が技術的に同一だと主張するものでもない。グループは公的な成果を説明する際、異なる用途が顧客への説明で交換可能なものとして扱われないようにすること。")],
-      [pair("Institutional mandate", "組織としての委任"), pair("Leadership restoration belongs to an exceptional institutional mandate. Ordinary enrollment does not confer that mandate, and the restoration of group leadership does not automatically expand an existing private agreement. This distinction is to be stated plainly. It must not be presented as a finding that ordinary clients lack meaningful memories or recognizable personalities. The exception concerns what the institution has chosen to authorize. No staff member is empowered by this directive to promise a comparable pathway, to invent eligibility criteria, or to offer an accelerated review in exchange for a financial relationship.", "指導体制への復帰は、例外的な組織の委任に属する。通常の登録でその委任を得ることはなく、経営者の復帰によって既存の個人契約が自動的に拡張されることもない。この違いは明確に伝えること。一般顧客には意味のある記憶や認識可能な人格がないという認定として説明してはならない。例外は、組織が何を承認することを選んだかに関する。本指令によって、同等の経路を約束し、資格条件を作り、金融関係と引き換えに審査を早める権限を職員に与えるものではない。")],
-      [pair("Response to the family", "家族への回答"), pair("The correspondent is entitled to a coherent explanation of the service actually enrolled. She is not to be sent between departments for a question each department can identify but none will answer. Counsel should distinguish three matters: the evidence available about this construct, the permissions recorded for this account, and the institution's separate executive mandate. The first remains qualified by Research. The second remains bounded by the intake record. The third is not a precedent granting release in this case. Avoid the phrase technical impossibility where the decision is an authorization decision.", "連絡者には、実際に登録したサービスについて一貫した説明を届けること。各部門が問題を理解しながら誰も答えないまま、家族を部門間で行き来させてはならない。法務は、構築体に関する証拠、この契約に記録された許可、組織の別個の経営者向け委任の三点を区別すること。第一は研究部門の留保付きの認定、第二は登録記録の範囲に限られ、第三は本件で引き渡しを認める先例ではない。承認に関する判断を「技術的に不可能」と言い換えてはならない。")],
-      [pair("Record retention", "記録の保存"), pair("Retain the family's comparison with the public announcement in the case file. It is relevant to expectations even where it does not alter permissions. The Secretariat requires a final disposition that identifies both the administrative result and the unresolved personal question. A case may be closed as a review without being described as a resolution of identity. The distinction is necessary for institutional accuracy. Distribution identifiers for individual reviewers are withheld in this copy; the decision and its limitations are not withheld. This directive does not instruct the removal of any prior correspondence.", "家族による公表内容との比較は案件記録に残すこと。許可を変更しなくても期待内容に関係する。事務局は、行政的な結果と未解決の個人的な問いの両方を示す最終処理を求める。審査を終結することと、本人性の問題を解決したと説明することは別である。組織として正確な記録を保つため、この区別が必要になる。本写しでは個別審査者の配布識別情報を非開示とするが、判断とその限界は非開示にしない。過去の通信を取り除く指示はない。")],
+      [
+        pair("Reason for circulation", "通達発出の経緯"),
+        pair(
+          "Regional Counsel requested executive guidance after the correspondent in NC-0417 cited Chairman Saburo Arasaka's Restoration Year 1 address in support of her external release petition. The family interpreted the Chairman's return to Tokyo headquarters as proof that Arasaka continuity encompasses full return to independent domestic life. This directive establishes the boundary separating public corporate leadership mandates from private commercial agreements.",
+          "案件NC-0417の連絡者が、外部引き渡し申請の根拠として荒坂三郎会長の再興元年声明を援用したため、北米法務部が指針を仰いだ。家族は会長の東京本社復帰を、一般社会生活への完全復帰が荒坂の継承技術により可能である証左と受け止めた。本指令は、公的経営委任と一般顧客契約との明確な境界を定めるものである。"
+        ),
+      ],
+      [
+        pair("Institutional mandate", "主権的経営委任の特質"),
+        pair(
+          "Chairman Saburo Arasaka's restoration rests upon an extraordinary sovereign mandate reserved solely for the governance of the House of Arasaka. Standard Secure Your Soul enrollment confers consultation access, not biological restoration or autonomous release. No regional officer or private banker may imply parity between executive governance continuity and commercial client contracts.",
+          "荒坂三郎会長の復帰は、荒坂家の統治存続という唯一無二の主権的委任に属する例外措置である。通常の「魂の継承」契約は管理下の対話権を付与するものであり、肉体的復帰や独立出庫を約するものではない。いかなる拠点責任者および銀行担当官も、経営継承と一般商用契約を同一視させる説明を行ってはならない。"
+        ),
+      ],
+      [
+        pair("Response to the family", "顧客対応上の文言統制"),
+        pair(
+          "The correspondent must receive one clear, authoritative written disposition rather than repeated referrals between Client Services, Archive Operations, and Arasaka Bank. Counsel must separate what technology demonstrates from what the contract grants and what the house reserves exclusively for itself. Avoid the phrase technical impossibility where the decision is an authorization decision.",
+          "連絡者に対しては、部門間のたらい回しを廃し、単一かつ明確な書面回答を提示すること。技術的再現性、契約上の許容範囲、ならびに荒坂家が独占する権限の三点は厳格に切り分ける必要がある。承認に関する判断を「技術的に不可能」と言い換えてはならない。"
+        ),
+      ],
+      [
+        pair("Record retention", "記録保全命令"),
+        pair(
+          "Retain the family's citation of the Restoration Year 1 announcement inside the permanent docket. Administrative closure answers what the corporation will execute under contract; it does not resolve the family's private question regarding personal identity. Reviewer identities remain redacted in external distribution copies; the scope boundary stays intact.",
+          "再興元年声明への家族側の言及は、永久記録として台帳に留め置くこと。審査の終結は契約執行上の処理完了を意味し、家族が抱く本人性への問いの解消を意味しない。配布写しにおける審査官名は非開示とするが、本裁定の境界条項は全文を保持する。"
+        ),
+      ],
     ],
   },
   {
-    id: "case-disposition", code: "CD / 0417 / 05", revision: "01", day: 44, image: "review-terminal", publicPage: "banking",
-    name: pair("Case Disposition", "案件処理記録"), department: pair("Client Services / Records Office", "顧客サービス / 記録室"),
-    summary: pair("Review closed. Archive retained. Question unresolved.", "審査終結。保存継続。問いは未解決。"),
-    annotation: pair("The last family message contains no request for another review. It asks whether the message can be passed on.", "家族からの最後の連絡には再審査の要望がない。メッセージを伝えてもらえるかと尋ねている。"),
+    id: "case-disposition",
+    caseId: "NC-0417",
+    code: "CD / 0417 / 05",
+    revision: "01",
+    day: 44,
+    image: "counterintel-office",
+    publicPage: "banking",
+    name: pair("Case Disposition", "案件最終処理記録"),
+    department: pair("Records Office / Tokyo", "文書管理室 / 東京"),
+    summary: pair("Review closed. Archive retained. Question unresolved.", "審査終結。保管継続。問いは未解決。"),
+    annotation: pair(
+      "The last family message contains no request for another review. It asks whether the message can be passed on.",
+      "家族からの最後の連絡には再審査の要望がない。メッセージを伝えてもらえるかと尋ねている。"
+    ),
+    ringi: stamp(
+      pair("Client Services Lead", "顧客窓口責任者"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Arasaka Bank Desk", "荒坂銀行資産部"),
+      pair("Records Office", "文書管理室")
+    ),
     sections: [
-      [pair("Administrative result", "管理上の結果"), pair("The external release request in case NC-0417 is not approved under the recorded enrollment scope. The archive is retained. Previously authorized interaction remains within its existing scope, subject to the same review process for any change. There is no deletion instruction and no finding that the construct failed recognition. Client Services has delivered the written disposition to the nominated correspondent. The review is now closed for administrative purposes. Closure must not be reported as proof that the family's question about personal continuity has been resolved.", "案件NC-0417の外部引き渡しは、記録された登録範囲では承認しない。アーカイブの保持は続ける。既に承認された対話は従来の範囲内に留まり、変更には同じ審査を適用する。削除指示はなく、構築体の認識に失敗があったとの認定もない。顧客サービスは指定連絡者に処理通知を書面で届けた。審査は管理上の目的で終結する。家族が尋ねた個人の連続性が解決した証拠として、終結を報告してはならない。")],
-      [pair("Findings carried forward", "引き継ぐ認定"), pair("The intake record preserves the client's wish for continued family interaction. The access review establishes that this wish did not specify an independent release. Research records recognizable contextual recall while leaving subjective continuity unresolved. The Secretariat distinguishes executive restoration from an ordinary enrollment entitlement. None of these records cancels the others. The final summary must retain the sequence rather than replacing it with a single statement that the client lacked authorization. That shorter statement would omit the expectation on which the request was made and the question the review could not settle.", "登録記録は家族との対話継続という顧客の希望を保持する。アクセス審査では、その希望に独立した引き渡しの指定がなかったことを確認した。研究部門は文脈に沿った想起を記録し、主観的連続性を未解決とした。事務局は経営者の復帰と通常登録の権利を区別した。どの記録も他を取り消さない。最終要約はこの経緯を残し、「顧客に権限がなかった」という一文に置き換えてはならない。その短い説明では、要望の基礎となった期待と、審査で解決できなかった問いが抜け落ちる。")],
-      [pair("Final correspondence", "最終の通信"), pair("The daughter acknowledged receipt without accepting the explanation as an answer to her original question. She submitted a short message intended for her mother, referring again to the railway platform described at intake. The message contains no new custody instruction. It has been attached to the interaction correspondence record rather than converted into an appeal. Staff should not infer that the absence of an appeal indicates satisfaction. Delivery of the message to a future session is not certified by this disposition. The record confirms only that it was received and retained.", "娘は通知の受領を認めたが、それを最初の問いへの回答として受け入れたわけではない。母に宛てた短いメッセージを提出し、登録時に話した駅のホームに再び触れた。新しい保管指示は含まれていない。不服申立てに変換せず、対話に関する通信記録に添付した。不服申立てがないことを満足の表れと推論してはならない。この処理記録は、将来の対話でメッセージが届けられることを証明しない。受領と保持のみを確認する。")],
-      [pair("Institutional status", "組織上の状態"), pair("Security retains the movement record. Archive Custody retains the construct reference. The banking relationship file retains the correspondent's verified identity. Research retains its qualified assessment. Each department has completed the action assigned to it. No department has established who may answer on the client's behalf when the stored personality asks for something the enrollment form did not anticipate. That question remains in the file. The institution can account for the cartridge, the instruction, and the correspondence. The daughter's remaining question concerns the person. Do not remove that distinction from subsequent summaries.", "警備は移動記録を、アーカイブ管理は構築体参照を、銀行の顧客記録は確認済みの連絡者情報を保持する。研究部門は留保付きの評価を保持する。各部門は割り当てられた処理を完了した。しかし保存人格が登録用紙の想定しないことを求めたとき、誰が顧客に代わって答えられるかは、どの部門も確定していない。その問いは記録に残る。組織はカートリッジ、指示、通信を管理できる。娘がなお尋ねているのは、その人についてである。以後の要約からこの違いを取り除いてはならない。")],
+      [
+        pair("Administrative result", "管理上の最終結果"),
+        pair(
+          "The external release petition in NC-0417 is denied under existing enrollment covenants. Construct custody remains securely retained within Mikoshi without deletion or modification. Authorized consultation access inside the Night City suite remains active under prior schedule rules. Written notice was formally served upon the nominated correspondent, closing all administrative review cycles.",
+          "案件NC-0417における外部引き渡し申請は、現行契約範囲に基づき不承認と決した。構築体は削除や改変を受けることなく神輿内部で継続保管され、ナイトシティ相談室における定例面談権も従来どおり維持される。指定連絡者には決定通知書が送達され、本件に関する一連の社内審査は終結した。"
+        ),
+      ],
+      [
+        pair("Findings carried forward", "記録台帳への引き継ぎ"),
+        pair(
+          "This file retains the entire institutional chain: client preference at intake, custodian classification of external release, verified contextual recall by Bio-Neural Research, and Group Secretariat's distinction between commercial continuity and sovereign restoration. Subsequent summaries must preserve the full factual sequence rather than collapsing the matter into a bare statement of insufficient authorization.",
+          "本台帳には、登録時の本人希望、外部引き渡し分類、研究部門による文脈想起の認定、ならびに秘書室の権限峻別指令のすべてを保全する。以後の要約にあたり、単なる「権限不足による却下」という一文へ矮小化し、経緯の精密な記録を損なうことを禁ずる。"
+        ),
+      ],
+      [
+        pair("Final correspondence", "最終通信の処理"),
+        pair(
+          "The daughter acknowledged written receipt without signaling agreement or lodging a fresh appeal. Attached to her acknowledgment was a brief note addressed to her mother referring once more to the commuter rail platform recorded on Day 0. Because the note contains no contractual instruction, Client Services filed it directly into archival correspondence without certifying transmission during future sessions.",
+          "娘は決定書の受領を確認したが、裁定内容への納得や不服申立ては示さなかった。代わりに、第0日の音声にある駅のホームに再び触れた短い私信が添えられていた。新たな契約指示を含まぬため、顧客窓口部は将来の対話での伝達を保証せぬまま、当該私信を保管文書へ綴じ込んだ。"
+        ),
+      ],
+      [
+        pair("Institutional status", "組織上の確定状態"),
+        pair(
+          "Regional Security maintains the movement seals. Archive Operations maintains the construct token. Arasaka Bank maintains the verified estate corridor. Bio-Neural Research maintains its bounded report. Every department discharged its assigned mandate. The institution can account for the cartridge, the instruction, and the correspondence. The daughter's remaining question concerns the person.",
+          "地域保安部は移動封印を、神輿保管運用室は構築体参照番号を、荒坂銀行は資産口座を、研究部門は留保付き評価をそれぞれ保全している。すべての部門が割り当てられた職務を完遂した。組織はカートリッジ、指示、通信を完全に管理できる。娘がなお尋ねているのは、その人についてである。"
+        ),
+      ],
+    ],
+  },
+];
+
+export const loyaltyRecords = [
+  {
+    id: "loyalty-intake",
+    caseId: "NC-1189",
+    code: "CI / 1189 / 01",
+    revision: "01",
+    day: 0,
+    image: "tokyo-concourse",
+    publicPage: "organization",
+    name: pair("Restoration Loyalty Intake", "再興期適格審査起票"),
+    department: pair("Counterintelligence / Tokyo", "防諜部 / 東京"),
+    summary: pair("Post-restoration vetting initiated for executive transition liaison.", "復帰体制発足に伴う連絡統括官の適格監査を開始。"),
+    annotation: pair(
+      "The routing log records twenty-four directives signed during the interruption. None bear the Chairman's countersignature.",
+      "決裁記録には中断期間中に署名された24件の指令が残る。会長の副署は一件も存在しない。"
+    ),
+    ringi: stamp(
+      pair("Counterintel Analyst", "防諜部解析官"),
+      pair("Internal Audit", "内部監察室"),
+      pair("Counterintel Chief", "防諜部長"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
+    sections: [
+      [
+        pair("Basis of audit", "監査開始の根拠"),
+        pair(
+          "Pursuant to Restoration Year 1 General Order 04, Counterintelligence opened dossier NC-1189 covering Senior Operations Liaison H. Takahashi assigned to the Pacific Transit Corridor. Retained command logs indicate the liaison expedited twenty-four facility access waivers across Night City Waterfront and Osaka during the leadership interruption prior to Chairman Saburo Arasaka's formal return to Tokyo.",
+          "再興元年一般指令第4号に基づき、防諜部は太平洋輸送回廊担当の上級連絡官H・タカハシに関する適格監査記録NC-1189を開設した。保全された指令ログによれば、荒坂三郎会長の東京本社公式復帰に先立つ指導体制中断期間中、当該連絡官はナイトシティ臨海部および大阪拠点における24件の入構特例承認を独自判断で迅速処理していたことが確認されている。"
+        ),
+      ],
+      [
+        pair("Scope of authority review", "権限行使の検証"),
+        pair(
+          "Each expedited directive carried valid faction-tier cryptographic signatures active during that interim quarter. Procedural legality at the time of signature does not exempt an officer's appointment from post-restoration suitability review. Counterintelligence separated historical key validity from demonstrated operational alignment with restored Tokyo headquarters authority.",
+          "当該期間の決裁記録はいずれも当時発行されていた有効な暗号署名を備え、形式上の手続要件を満たしていた。しかし発令当時の手続的適法性は、再興体制下における適格性再審査を何ら免除するものではない。防諜部は技術的な暗号鍵の有効性と、復帰した東京本社統治方針への実質的忠誠度を明確に切り分けて検証を進める。"
+        ),
+      ],
+      [
+        pair("Operational posture", "現況および秘匿措置"),
+        pair(
+          "No preliminary restriction banner or alert prompt has been displayed on the liaison's floor terminal. Routine cargo dispatch queues and external courier credentials continue mirroring silently into deep monitoring ledgers while Regional Security in Night City compiles physical turnstile and Executive Tower elevator timestamps.",
+          "対象者の執務端末上には予備制限通知や警告表示を一切出力していない。通常の貨物輸送指示および外部連絡資格はそのまま防諜監視台帳へ並列複製され、並行してナイトシティ地域保安部が臨海部ゲートならびにエグゼクティブ・タワー昇降機の物理的通過時刻記録を精密に収集している。"
+        ),
+      ],
+      [
+        pair("Initial classification", "初期区分および通知制限"),
+        pair(
+          "Do not notify Human Resources, divisional payroll desks, or external banking liaisons prior to final Secretariat disposition. All vetting correspondence under General Order 04 circulates strictly between Counterintelligence, Regional Security, and Tokyo Group Secretariat with zero interim status inquiries permitted.",
+          "グループ秘書室による最終裁定が発令されるまで、人事部、給与精算窓口、および関連銀行連絡担当への事前通告は厳禁とする。一般指令第4号に基づく適格監査文書は防諜部、地域保安部、東京グループ秘書室の三部門間でのみ回覧され、当事者および外部からの一切の中間照会を受け付けない。"
+        ),
+      ],
+    ],
+  },
+  {
+    id: "clearance-revocation",
+    caseId: "NC-1189",
+    code: "CR / 1189 / 02",
+    revision: "02",
+    day: 4,
+    image: "counterintel-office",
+    publicPage: "night-city-operations",
+    name: pair("Clearance Suspension Log", "認証資格停止記録"),
+    department: pair("Regional Security / Night City", "地域保安部 / ナイトシティ"),
+    summary: pair("Credential suspended at 04:12. Suite allocation marked vacant.", "04時12分、資格証失効。執務室は空室再配分扱いへ。"),
+    annotation: pair(
+      "Personal desk effects were cataloged at 05:30. No forwarding courier address was requested or supplied.",
+      "05時30分に私物を収容記録した。転送先住所の照会も提出も行われていない。"
+    ),
+    ringi: stamp(
+      pair("Night Shift Supervisor", "夜間保安統括"),
+      pair("Facility Warden", "施設管理長"),
+      pair("Counterintel Liaison", "防諜部連絡官"),
+      pair("Records Office", "文書管理室")
+    ),
+    sections: [
+      [
+        pair("Pre-dawn execution", "未明の執行記録"),
+        pair(
+          "At 04:12 JST, Group Secretariat transmitted an electronic credential termination key across the Pacific node without prior divisional notice. Regional Security immediately deactivated badge ID 77-TKH-140 at the Night City Waterfront perimeter turnstiles and revoked cryptographic elevator privileges serving Executive Floor 140.",
+          "日本標準時04時12分、グループ秘書室より太平洋拠点網へ事前の部門通告なしに資格無効化鍵が送信された。地域保安部は即時対応し、ナイトシティ臨海部外郭ゲートにおけるID証77-TKH-140の通行認証を遮断するとともに、エグゼクティブ・タワー140階役員区画への昇降機暗号権限をすべて抹消した。"
+        ),
+      ],
+      [
+        pair("Facility allocation status", "施設区画の状態変更"),
+        pair(
+          "Building Operations updated the Floor 140 suite registry status to UNOCCUPIED — PENDING REALLOCATION within twenty minutes of credential suspension. Morning diplomatic packets addressed to the liaison's desk were intercepted prior to floor distribution and routed directly to Counterintelligence intake without entering normal mail logs.",
+          "資格停止から20分以内に、施設運用台帳の140階当該執務室は「空室・再配分待機」へと状態更新された。朝便で到着した当該連絡官宛の外交・業務書簡は階別仕分けへ回される前に保安網によって捕捉され、通常の社内便受取台帳を経由することなく防諜部受領窓口へ直接転送された。"
+        ),
+      ],
+      [
+        pair("Physical inventory", "物品収容目録"),
+        pair(
+          "Two night-shift security custodians logged an unlit obsidian review terminal, one ceremonial black lacquer seal box, and three locked binders containing Pacific transit memoranda. All items were sealed inside standard charcoal retention containers under inventory code NC-1189-B, while the unmarked badge remained on the steel table in Review Room 03.",
+          "夜間保安管理官2名が、電源遮断状態の黒鉛端末、黒漆印鑑箱一式、ならびに太平洋輸送覚書を綴じた施錠バインダー3冊を現認収容した。全収容品は目録番号NC-1189-Bとして標準黒鉛容器に封印保管され、無効化済みID証は連鎖確認のため第3審査室のスチール机上にそのまま保全された。"
+        ),
+      ],
+      [
+        pair("Boundary of record", "記載の境界"),
+        pair(
+          "Security recorded neither a physical altercation nor a terminal override attempt during the 04:12 lock window. Whether the liaison received notice inside Tokyo or remained aboard a Pacific transit aircraft lies outside Night City perimeter jurisdiction and is deliberately unrecorded in this facility log.",
+          "04時12分の封鎖時間帯において、物理的抵抗や端末認証の突破試みは一切検知されていない。対象者が東京本社内で最終通告を受けたか、あるいは太平洋上の移動航空機内に滞在していたかはナイトシティ保安部の管轄外事項であり、本施設報告書には一切記載されない。"
+        ),
+      ],
+    ],
+  },
+  {
+    id: "personnel-disposition",
+    caseId: "NC-1189",
+    code: "PD / 1189 / 03",
+    revision: "01",
+    day: 11,
+    image: "chairman-sanctum",
+    publicPage: "newsroom",
+    name: pair("Final Personnel Disposition", "人事最終処置記録"),
+    department: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
+    summary: pair("Appointment concluded. Loyalty is not retrospective.", "任用終了。忠誠は遡及しない。"),
+    annotation: pair(
+      "All public directories omit prior tenure dates. Only the Restoration Year 1 organizational roster remains active.",
+      "公開名簿から過去の在職期間記録は削除された。再興元年の現行組織表のみが有効とされる。"
+    ),
+    ringi: stamp(
+      pair("Counterintel Chief", "防諜部長"),
+      pair("Chief Counsel", "法務統括"),
+      pair("Secretariat Director", "秘書室長"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
+    sections: [
+      [
+        pair("Executive conclusion", "秘書室裁定"),
+        pair(
+          "Institutional review NC-1189 concludes pursuant to Restoration Year 1 General Order 04 without formal hearing. Effective immediately, H. Takahashi retains no corporate appointment, pension entitlement, indemnity shield, or signatory representation across any Arasaka operating subsidiary worldwide.",
+          "再興元年一般指令第4号に基づく適格審査NC-1189は、聴聞手続を経ずこれを以て最終終結とする。H・タカハシは即時発効にて世界中のあらゆる荒坂関連法人および傘下企業における役職、年金受給権、免責保護、ならびに署名代理権の一切を完全に喪失する。"
+        ),
+      ],
+      [
+        pair("Disposition of correspondence", "通知処理方針"),
+        pair(
+          "Appointment concluded. No severance correspondence required. Loyalty is not retrospective. Human Resources master registries shall record an uncontested administrative restructuring separation without supplying explanatory memoranda, exit statements, or internal tribunal minutes to regional managers or outside agencies.",
+          "任用終了。退職通知の送付は不要。忠誠は遡及しない。人事基本台帳上は機構再編に伴う異議なき任期満了として記録処理し、一切の説明覚書、離職証明書、または内部審査議事録の添付や各拠点管理者・外部機関への開示を行わぬものとする。"
+        ),
+      ],
+      [
+        pair("Alignment with public order", "公表体制との整合"),
+        pair(
+          "Public newsroom dispatches published this week affirm absolute institutional unity under Chairman Saburo Arasaka. Global institutional partners and state clients require total certainty that every document bearing the Arasaka crest executes one unbroken will directed from Tokyo headquarters.",
+          "今週公表された再興元年公式広報発表は、荒坂三郎会長の下における完全無欠なる組織的結束を世界に宣明するものである。国内外の提携機関および各国政府顧客は、荒坂の家紋を冠するすべての契約文書が東京本社の単一意思によって執行されるという絶対的確信を必要としている。"
+        ),
+      ],
+      [
+        pair("Archive closure", "記録封印および保管措置"),
+        pair(
+          "Seal container NC-1189-B within Tokyo deep-level retention vaults alongside the Day +4 credential recovery log and Pacific routing annex. No external release, media comment, or post-employment reference verification is authorized under this sealed Secretariat docket.",
+          "保管容器NC-1189-B、第4日ID証回収記録、および太平洋輸送回廊調査資料一式は、東京深層文書保管庫へ合綴封印する。本件秘匿記録に関する外部提供、広報上の言及、および在籍照会への回答は将来にわたり永久に承認されない。"
+        ),
+      ],
     ],
   },
 ];
 
 export const fieldStories = {
-  home: { image: "consultation", title: pair("A voice is only the beginning.", "声は、始まりにすぎない。"), eyebrow: pair("Relic / Human continuity", "Relic / 人の継承"), copy: pair("A familiar expression. A memory only your family shares. Relic brings a stored personality into conversation. Behind that encounter lies another institution: the archive that holds the construct, the people authorized to request access, and the instructions that govern what happens next.", "聞き覚えのある言い回し。家族だけが知る記憶。Relicは保存された人格との対話を可能にします。その出会いの背後には、構築体を保持するアーカイブ、アクセスを求める権限を持つ人、そして次に何が起きるかを定める指示があります。"), target: "relic" },
-  businesses: { image: "transport", title: pair("One cartridge. Three businesses.", "一つのカートリッジ。三つの事業。"), copy: pair("A neural cartridge crosses a secured counter. Security records its movement. Financial relationship teams establish who may give instructions. Technology maintains the construct and the interface. Arasaka's strength is not simply the breadth of its portfolio. It is the ability to keep custody, authority, and engineering inside the same institution.", "神経カートリッジが管理された窓口を通過します。警備が移動を記録し、金融の顧客担当が指示権限を確認し、技術部門が構築体と接続基盤を維持します。アラサカの力は事業の幅広さだけではありません。保管、権限、工学を一つの組織に収めることにあります。"), target: "technology" },
-  security: { image: "night-city", title: pair("The threshold matters.", "境界を守る。"), copy: pair("In Night City, protective operations and the distribution of Japanese-made equipment form part of Arasaka's regional presence. A corporate perimeter is more than a wall: it separates visitors from staff, cargo from cleared equipment, and a request from an authorized movement. Regional command connects those decisions to the wider group.", "ナイトシティでは、警護業務と日本製装備の流通がアラサカの地域展開を担います。企業の境界は壁だけではありません。訪問者と職員、貨物と承認済み装備、要望と許可された移動を区別します。地域の指揮系統が、これらの判断をグループ全体につなぎます。"), target: "contact" },
-  banking: { image: "consultation", title: pair("Inheritance begins with an instruction.", "継承は、指示から始まる。"), copy: pair("A family relationship can continue long after the person who established it can approve a transaction. Records must distinguish a beneficiary, a nominated correspondent, and a person authorized to act. The same distinction becomes more consequential when the retained asset includes a personality construct. Financial identity, family recognition, and archive authority are not interchangeable.", "金融関係を築いた本人が取引を承認できなくなっても、家族との関係は続きます。記録では受益者、指定連絡者、行為を承認された人を区別する必要があります。保持する資産に人格構築体が含まれると、その区別はさらに重要になります。金融上の本人確認、家族による認識、アーカイブへの権限は同じではありません。"), dossier: "case-disposition" },
-  technology: { image: "manufacturing", title: pair("From representation to interface.", "人格表現から、接続へ。"), copy: pair("An engram is not a cartridge, and a cartridge is not an archive. Research examines the representation of personality; precision manufacturing gives the interface a physical form; dedicated infrastructure retains the construct. The restored era brings these disciplines into closer alignment without making their functions identical.", "エングラムはカートリッジではなく、カートリッジはアーカイブではありません。研究は人格表現を扱い、精密製造は接続基盤を物理的な形にし、専用インフラは構築体を保持します。復帰後の時代はこれらの分野を連携させますが、機能が同一になるわけではありません。"), target: "engram-technology" },
-  products: { image: "manufacturing", title: pair("The object and the institution behind it.", "製品と、その背後の組織。"), copy: pair("A smart pistol and a neural biochip address different needs. Both belong to a portfolio in which manufactured objects connect to a larger operating environment. Product engineering keeps each platform's role, physical format, and interface requirements distinct. The archive, the interface, and the equipment each have a distinct place in the group.", "スマート・ピストルと神経バイオチップは異なる用途を持ちます。いずれも、製造された物体をより大きな運用環境に結びつける製品群の一部です。製品開発では、各製品の役割、物理的な形式、接続要件をそれぞれ明確に区別します。アーカイブ、接続基盤、装備は、それぞれグループ内で異なる位置を占めます。"), target: "research" },
-  relic: { image: "consultation", title: pair("The conversation. The record. The next visit.", "対話。記録。そして次の面会。"), copy: pair("Commercial Relic interaction concerns a stored personality, not an ordinary promise of biological return. A familiar response can matter deeply to a family while leaving other questions open. Who may request another encounter? Which instructions remain in force? The interface makes the conversation possible. The institution determines its scope.", "商用Relicの対話が扱うのは保存人格であり、生物学的な復帰を通常のサービスとして約束するものではありません。親しみのある応答は家族に深い意味を持つ一方、別の問いを残します。次の面会を誰が求められるか。どの指示が有効か。接続基盤が対話を可能にし、組織がその範囲を定めます。"), dossier: "client-intake" },
-  mikoshi: { image: "transport", title: pair("Retention is not release.", "保持と引き渡しは、別のもの。"), copy: pair("The archive and the point of interaction are different parts of the engram environment. A construct retained within Mikoshi is not the same thing as the cartridge presented at a consultation. In the group's custody model, movement, access, and authority are recorded separately. A preserved personality raises a question no storage diagram can settle: who should be allowed to speak for it?", "アーカイブと対話の接点は、エングラム環境の異なる部分です。ミコシに保持される構築体と、面談で使われるカートリッジは同じものではありません。グループの管理モデルでは、移動、アクセス、権限を別々に記録します。保存人格は、保管の図だけでは解けない問いを生みます。誰がそれに代わって発言できるのでしょうか。"), dossier: "access-review" },
-  shingen: { image: "manufacturing", title: pair("A family of smart systems.", "スマートシステムの製品群。"), copy: pair("The TKI-20 designation identifies Shingen within Arasaka's smart weapon portfolio. Its submachine-gun format differs from the HJKE-11 Yukimura pistol; their shared smart classification does not make them the same platform. Hardware, targeting interfaces, and regional equipment support belong to the wider manufacturing business. Each format retains its own designation and operating context.", "TKI-20という型式は、アラサカのスマート兵器群におけるシンゲンを識別します。サブマシンガン形式はHJKE-11ユキムラのピストル形式とは異なり、同じスマート分類でも同一の製品ではありません。ハードウェア、照準接続、地域の装備支援は、より広い製造事業に属します。各形式は、独自の型式と運用上の位置づけを持ちます。"), target: "security" },
-  yukimura: { image: "manufacturing", title: pair("Compact hardware. A wider system.", "小型装備。広がる体系。"), copy: pair("HJKE-11 Yukimura brings the smart weapon class into a pistol format. Its role in the portfolio is distinct from Shingen's compact submachine-gun platform. The product belongs to a manufacturing institution, not an isolated catalogue entry: regional distribution, professional equipment relationships, and compatible interfaces give the object its operating context.", "HJKE-11ユキムラはスマート兵器をピストル形式に展開します。製品群における役割は、小型サブマシンガンであるシンゲンと異なります。これは単独のカタログ項目ではなく、製造組織に属する製品です。地域流通、専門装備との関係、対応する接続環境が運用の文脈を与えます。"), target: "shingen" },
-  research: { image: "manufacturing", title: pair("What a response can establish.", "応答から、何を確かめられるか。"), copy: pair("A recognizable memory is an observation. A claim that a person has survived is a different conclusion. Engram research must distinguish representation, interaction, and biological restoration, even when public language calls all three continuity. The boundary matters most when a technical finding is used to make a decision about someone else.", "認識できる記憶は観測です。本人が生存しているという主張は別の結論です。エングラム研究では、表現、対話、生物学的な復元を区別する必要があります。公的な言葉ですべてを継承と呼ぶ場合も同様です。技術認定が他者に関する判断に使われるとき、その境界は特に重要になります。"), dossier: "identity-assessment" },
-  "engram-technology": { image: "review-terminal", title: pair("Three functions. One unresolved question.", "三つの機能。一つの未解決の問い。"), copy: pair("Soulkiller, Mikoshi, and Relic describe the creation, retention, and interface of a personality construct. That functional relationship is not a proof of subjective continuity. A system can retain a representation and enable recognizable interaction while leaving the status of the original person unanswered. Technical language should preserve that distinction, not conceal it.", "ソウルキラー、ミコシ、Relicは、人格構築体の生成、保持、接続を担います。この機能上の関係は、主観的連続性の証明ではありません。表現を保持し、認識可能な対話を可能にしても、元の本人の地位は未解決のまま残り得ます。技術的な言葉は、その違いを隠さずに保つべきです。"), dossier: "identity-assessment" },
-  company: { image: "night-city", title: pair("The family. The institution. The mandate.", "一族。組織。そして委任。"), copy: pair("Saburo Arasaka's restored leadership places succession at the center of the group's next chapter. In this restored era, the family name is more than an identity on a tower: it defines whose direction the institution carries forward. Executive restoration and commercial personality interaction remain separate applications. The distinction shapes both the public promise and the private decisions behind it.", "サブロウ・アラサカの指導体制への復帰は、継承をグループの次の章の中心に置きます。この時代における一族の名は、塔の上の名称だけではありません。組織が誰の方針を受け継ぐかを定めます。経営者の復帰と商用人格対話は、別々の用途であり続けます。その違いが、公的な約束と背後の私的な判断の双方を形づくります。"), dossier: "succession-directive" },
-  contact: { image: "night-city", title: pair("Tokyo sets direction. Night City brings it to the street.", "東京が方針を定め、ナイトシティが現場につなぐ。"), copy: pair("Tokyo anchors corporate direction and the group's industrial identity. Night City connects protective services and Japanese-made products to North American operations. Regional presence is visible in facilities, distribution, and the people who manage access. Headquarters and regional teams connect through the same division structure, while retaining distinct responsibilities.", "東京は企業方針と産業としての基盤を担います。ナイトシティは、警護サービスと日本製品を北米での事業に結びます。地域展開は施設、流通、アクセスを管理する人々の姿として現れます。本社と地域チームは、異なる責任を担いながら、共通の事業構造を通じて連携します。"), target: "security" },
+  home: {
+    image: "continuity-room",
+    eyebrow: pair("Secure Your Soul / Institutional Record", "魂の継承 / 組織記録"),
+    title: pair("A voice is only the beginning.", "声は、始まりにすぎない。"),
+    copy: pair(
+      "A familiar inflection. A shared family memory beside a westbound rail platform. Relic returns a preserved voice to conversation under scheduled corporate care. Behind every consultation room stands the vault that holds the construct and the charter governing who may ask for tomorrow.",
+      "聞き覚えのある抑揚。西行きホームの記憶。Relicは管理された面談室にて、保存されたお声を再び対話へと導きます。その穏やかな再会の背後に、構築体を護る保管庫と、権限を定める厳格な規約が存在いたします。"
+    ),
+    dossier: "client-intake",
+  },
+  businesses: {
+    image: "relic-custody",
+    eyebrow: pair("Conglomerate Integration", "複合事業の連携"),
+    title: pair("One cartridge. Three divisions.", "一つの媒体。三つの部門。"),
+    copy: pair(
+      "A titanium biochip case crosses a honed granite counter. Security logs the transit seal. Arasaka Bank verifies the correspondent trust. Bio-Neural Technology maintains the construct core. Our strength lies in uniting custody, capital, and precision engineering under one roof.",
+      "チタン製ケースが黒御影石の窓口を渡る。警備部門が封印移動を記録し、荒坂銀行が信託権限を照合し、先端技術部門が神経コアを維持する。保管、資本、工学を一つの指令下に収めることこそが荒坂の力です。"
+    ),
+    target: "organization",
+  },
+  security: {
+    image: "night-city-tower",
+    eyebrow: pair("Regional Perimeter Command", "地域境界統括"),
+    title: pair("The threshold defines sovereignty.", "境界線が、主権を定める。"),
+    copy: pair(
+      "Across Tokyo compounds, Night City Waterfront, and the Pacific Fleet, a corporate boundary is never ceremonial. Cargo halls, executive elevators, and pedestrian turnstiles operate under discrete movement orders transmitted directly from regional command.",
+      "東京本社からナイトシティ臨海区画、太平洋艦隊に至るまで、荒坂の境界管理に例外はございません。荷受け口、役員用昇降機、職員用ゲートは、地域司令部の個別指示に基づき寸分の狂いなく運用されます。"
+    ),
+    dossier: "territorial-access",
+  },
+  banking: {
+    image: "continuity-room",
+    eyebrow: pair("Client Continuity Trusts", "永続承継信託"),
+    title: pair("Succession begins with an instrument.", "継承は、証書の一行から始まる。"),
+    copy: pair(
+      "A dynastic banking relationship endures long after its founder ceases signing daily ledgers. Corporate trusts establish the exact boundary between an estate beneficiary, a nominated correspondent, and the officer empowered to release an archive asset.",
+      "創業者が日々の台帳に署名できなくなった後も、金融信託関係は生き続けます。荒坂の永続信託は、受益者、指定連絡者、そして保管資産への実行権限者を厳密に定義いたします。"
+    ),
+    dossier: "case-disposition",
+  },
+  technology: {
+    image: "relic-macro",
+    eyebrow: pair("Precision Engineering", "極限精密工学"),
+    title: pair("From synaptic architecture to physical form.", "神経構造から、物理的具現へ。"),
+    copy: pair(
+      "Every Arasaka breakthrough follows one industrial chain: theoretical bio-neural modeling in Tokyo, cleanroom titanium fabrication in Chiba and Osaka, and isolated vault commissioning inside Mikoshi.",
+      "東京での神経理論構築、千葉・大阪クリーンルームでのチタン精密加工、そして神輿格納庫での最終実装。荒坂のあらゆる先端技術は、この一貫した産業体系から生まれます。"
+    ),
+    target: "engram-technology",
+  },
+  products: {
+    image: "shingen-detail",
+    eyebrow: pair("Systems Integration", "統合設計思想"),
+    title: pair("Hardware bound to doctrine.", "規律と結ばれた装備体系。"),
+    copy: pair(
+      "Whether equipping a close-protection detail with TKI-20 Shingen or housing a personality construct on Relic 2.0, every platform ships as part of an Arasaka operating ecosystem backed by traceable hardware keys and certified service depots.",
+      "要人警護官の手にあるTKI-20信玄であれ、人格を託すRelic 2.0であれ、すべての荒坂製品は厳格な認証鍵と指定保守網によって管理される統合環境の一部として供給されます。"
+    ),
+    target: "research",
+  },
+  relic: {
+    image: "continuity-room",
+    eyebrow: pair("Client Continuity / NC-0417", "継続保全事例 / NC-0417"),
+    title: pair("The encounter. The covenant. The schedule.", "再会。契約。そして次の面談。"),
+    copy: pair(
+      "Commercial Relic consultation restores conversation across time under the Client Continuity Agreement. Before every scheduled meeting stand clear custodial questions: who holds correspondent standing, where an interface may operate, and which instructions endure.",
+      "商用Relicの面談は、継続保全契約の枠組みの中で時を超えた対話を叶えます。その静かな対話の背後では、連絡者の権限範囲や運用場所を定める明確な管理規則が機能し続けております。"
+    ),
+    dossier: "client-intake",
+  },
+  mikoshi: {
+    image: "relic-custody",
+    eyebrow: pair("Custody & Release Protocol", "保管・出庫規定"),
+    title: pair("Retention guarantees continuity. Authority governs release.", "保持が永続を保証し、権限が出庫を統べる。"),
+    copy: pair(
+      "Construct preservation inside Mikoshi and physical presentation via Relic operate under separate organizational locks. Movement orders, legal counsel review, and custody seals ensure every preserved mind remains inviolable.",
+      "神輿における構築体の保持とRelic媒体による対話提示は、独立した二重の管理錠により運用されます。移動記録、法務審査、封印管理が、あらゆる保存人格の不可侵性を保証いたします。"
+    ),
+    dossier: "access-review",
+  },
+  cyberdeck: {
+    image: "counterintel-office",
+    eyebrow: pair("Counterintelligence Tooling", "防諜網実務"),
+    title: pair("Every intrusion leaves a custody log.", "あらゆる痕跡は、記録室に残る。"),
+    copy: pair(
+      "Arasaka data fortresses do not merely deflect external intrusion — they preserve forensic chains of every credential, terminal key, and floor privilege across the Restoration Year 1 transition.",
+      "荒坂のデータ要塞は外部侵入を弾くのみならず、再興元年におけるあらゆる認証鍵・端末操作・入室権限の履歴を精密に保全いたします。"
+    ),
+    dossier: "clearance-revocation",
+  },
+  "mantis-blades": {
+    image: "security-ops",
+    eyebrow: pair("Close-Protection Doctrine", "要人警護実務"),
+    title: pair("Zero warning. Zero hesitation.", "警告なく、躊躇なく。"),
+    copy: pair(
+      "Executive defense relies on silence until contact becomes unavoidable. Titanium-carbon close-quarters cyberware equips vetted operatives serving Tokyo directors and regional annex deployments.",
+      "要人警護の本質は、接触が不可避となる瞬間までの完全な静寂にあります。厳選された特級警護要員が東京から海外拠点まで任務を遂行いたします。"
+    ),
+    target: "security",
+  },
+  shingen: {
+    image: "shingen-detail",
+    eyebrow: pair("Smart Systems Family", "スマート兵器群"),
+    title: pair("Ballistic precision tied to biometric law.", "生体規律に直結する弾道制御。"),
+    copy: pair(
+      "The TKI-20 Shingen operates as a closed security loop: authorized grip biometrics unlock smart-link tracking telemetry, ensuring every round answers to the licensed operator alone.",
+      "TKI-20信玄は閉鎖型保安ループとして作動いたします。認可された生体認証のみがスマート追尾を解放し、すべての弾丸を正規要員の意志にのみ従属させます。"
+    ),
+    target: "security",
+  },
+  yukimura: {
+    image: "security-ops",
+    eyebrow: pair("Executive Sidearm Standard", "要人警護制式拳銃"),
+    title: pair("Discreet carriage. Uncompromising lock.", "秘匿の品格と、揺るがぬ照準。"),
+    copy: pair(
+      "Adopted across diplomatic attachés and corporate protection squads, the HJKE-11 Yukimura pairs compact concealability with Arasaka's complete smart-link tracking bus.",
+      "外交随行員および要人警護班に広く配備されるHJKE-11幸村は、礼装下の秘匿性と荒坂製スマート誘導の確実性を兼ね備えております。"
+    ),
+    target: "shingen",
+  },
+  masamune: {
+    image: "night-city-tower",
+    eyebrow: pair("Fortress Defense Standard", "拠点防衛制式小銃"),
+    title: pair("Built for the outer wall and the flight deck.", "外郭防衛線と甲板を護る一挺。"),
+    copy: pair(
+      "The HJSH-18 Masamune anchors fixed perimeter garrisons from Night City's loading halls to Kujira's flight decks, pairing sustained three-round burst accuracy with automated armory diagnostics.",
+      "HJSH-18正宗は、ナイトシティの荷受け区画から空母「鯨」の飛行甲板まで、あらゆる恒常防衛線の主力として配備されております。"
+    ),
+    dossier: "territorial-access",
+  },
+  kenshin: {
+    image: "counterintel-office",
+    eyebrow: pair("Special Investigations", "特務捜査装備"),
+    title: pair("Designed where ordinary barriers must yield.", "通常の遮蔽が意味を成さぬ現場のために。"),
+    copy: pair(
+      "Issued selectively to Counterintelligence strike teams, the JKE-X2 Kenshin pairs electromagnetic rail penetration with strict post-operation armory seal accountability.",
+      "防諜部特務班へ限定配備されるJKE-X2謙信は、電磁貫通能力と厳格な作戦終了後封印管理を両立しております。"
+    ),
+    dossier: "loyalty-intake",
+  },
+  research: {
+    image: "mikoshi-threshold",
+    eyebrow: pair("Empirical Verification", "科学と規律"),
+    title: pair("Observation before proclamation.", "宣言に先立つ、厳格なる検証。"),
+    copy: pair(
+      "Bio-Neural Research distinguishes observed synaptic recall from executive succession mandates, maintaining rigorous technical documentation beneath Arasaka's public continuity programs.",
+      "生体神経研究部門は、観測可能な記憶想起と経営委任に基づく措置を厳格に区別し、公開事業の背後に揺るぎない技術検証文書を維持しております。"
+    ),
+    dossier: "identity-assessment",
+  },
+  "engram-technology": {
+    image: "mikoshi-threshold",
+    eyebrow: pair("System Governance", "技術統治"),
+    title: pair("Representation. Containment. Interface.", "記録。隔絶。接続。"),
+    copy: pair(
+      "Three integrated layers define Secure Your Soul: lossless synaptic sampling, Mikoshi optical containment, and Relic 2.0 neural interfacing — each audited under separate corporate authorities.",
+      "無損失採取、神輿での隔絶保全、Relic 2.0神経接続という三つの階層が「魂の継承」を形づくり、それぞれ独立した社内権限によって監査されております。"
+    ),
+    dossier: "identity-assessment",
+  },
+  company: {
+    image: "chairman-sanctum",
+    eyebrow: pair("House Mandate / NC-0417", "本社委任指令 / NC-0417"),
+    title: pair("The house endures beyond any interruption.", "荒坂は、いかなる中断も超えて存続する。"),
+    copy: pair(
+      "Chairman Saburo Arasaka's Restoration Year 1 leadership reasserts unified discipline from Tokyo HQ to the outermost orbital station, separating sovereign executive continuity from commercial client charters.",
+      "荒坂三郎会長の再興元年指導体制は、東京本社から低軌道拠点に至る統一規律を回復し、本社主権の継承と一般顧客契約との秩序ある区分を確立いたしました。"
+    ),
+    dossier: "succession-directive",
+  },
+  newsroom: {
+    image: "chairman-sanctum",
+    eyebrow: pair("Restoration Year 1 / NC-1189", "再興元年 / 人事統制"),
+    title: pair("One voice from Tokyo.", "東京から発せられる、唯一の声。"),
+    copy: pair(
+      "Every public statement issued during Restoration Year 1 reflects unified Secretariat authority following comprehensive post-interruption personnel alignment.",
+      "再興元年に公表されるすべての公式発表は、復帰後の社内体制整備を経たグループ秘書室の単一統治意思を体現しております。"
+    ),
+    dossier: "personnel-disposition",
+  },
+  operations: {
+    image: "night-city-tower",
+    eyebrow: pair("Global Deployment", "世界展開"),
+    title: pair("Tokyo sets order. Every outpost enforces it.", "東京が秩序を定め、全拠点がそれを体現する。"),
+    copy: pair(
+      "From Chiba cleanrooms and Frankfurt vault desks to the Night City annex and Orbital Node-01, every Arasaka facility operates under unified Restoration Year 1 command.",
+      "千葉の精密工場やフランクフルトの金融拠点から、ナイトシティ別館および低軌道ノード01に至るまで、全拠点が再興元年の統一指令下で稼働しております。"
+    ),
+    dossier: "asset-succession",
+  },
+  about: {
+    image: "hero-monolith",
+    eyebrow: pair("Project Colophon", "プロジェクト制作情報"),
+    title: pair("Design Fiction Provenance.", "デザインフィクションとしての位置づけ。"),
+    copy: pair(
+      "Independent bilingual web engineering and worldbuilding exploration set in an imagined post-2077 corporate horizon.",
+      "2077年以降の架空企業像を独自に構築した、日英バイリンガルのWebデザインフィクション作品です。"
+    ),
+    target: "home",
+  },
 };

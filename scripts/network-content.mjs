@@ -1,147 +1,861 @@
 const pair = (en, ja) => ({ en, ja });
 
-export const networkAssets = Object.fromEntries([
-  ["imperial-headquarters", "Tokyo headquarters towers above suspended pedestrian decks", "歩行者用連絡橋の上にそびえる東京本社の塔"],
-  ["tokyo-atrium", "Headquarters atrium and service counter beneath concrete bridges", "コンクリートの連絡橋の下にある本社アトリウムと窓口"],
-  ["night-city-annex", "Regional annex with loading hall and maintenance staff at a separate pedestrian gate", "荷受けホールと、別の職員入口で待機する保守要員を含む地域別館"],
-  ["succession-office", "Financial relationship staff receive a succession packet across a controlled counter", "管理窓口で継承資料を受け取る金融関係室の担当者"],
-  ["mikoshi-overview", "Reconstructed Mikoshi containment hall and controlled archive threshold", "再構成したミコシの保管ホールと管理されたアーカイブ境界"],
-  ["mikoshi-detail", "Reconstructed sealed archive column behind an inspection boundary", "検査境界の奥にある、再構成した密閉アーカイブ設備"],
-  ["relic-detail", "Macro reconstruction of the Relic cartridge housing and gold contacts", "Relicの外装と金色端子を再構成した接写"],
-  ["relic-context", "Relic cartridge and fitted case on a controlled custody counter", "管理保管窓口に置かれたRelicカートリッジと専用ケース"],
-  ["shingen-detail", "External surface detail of the reconstructed TKI-20 Shingen", "再構成したTKI-20シンゲンの外装の細部"],
-  ["shingen-context", "Reconstructed Shingen secured on a regional equipment counter", "地域装備窓口で保管される、再構成したシンゲン"],
-  ["yukimura-detail", "External industrial detail of the reconstructed HJKE-11 Yukimura", "再構成したHJKE-11ユキムラの工業的な外装の細部"],
-  ["yukimura-context", "Reconstructed Yukimura in a retained equipment tray", "保管用トレーに収められた、再構成したユキムラ"],
-].map(([id,en,ja]) => [id,{ stem: `${id}-v5`, alt: pair(en,ja), position: "center" }]));
+const stamp = (drafted, reviewed, approved, sealed) => ({
+  drafted,
+  reviewed,
+  approved,
+  sealed,
+});
 
 export const networkRecords = [
   {
-    id: "asset-succession", caseId: "NC-1102", code: "AS / 1102 / 01", revision: "02", day: 0, image: "succession-office", publicPage: "banking",
-    name: pair("Asset Succession Instruction", "資産継承指示書"), department: pair("Financial Relationships / Tokyo", "金融関係室 / 東京"),
-    summary: pair("The asset changes hands. The instructions remain in force.", "資産は移管される。指示は引き続き有効。"),
-    annotation: pair("The schedule lists buildings, equipment, and retained records. The people who maintain them appear in a separate annex.", "一覧には建物、装備、保管記録がある。それらを維持する人々は別紙に記載されている。"),
+    id: "asset-succession",
+    caseId: "NC-1102",
+    code: "AS / 1102 / 01",
+    revision: "02",
+    day: 0,
+    image: "banking-vault",
+    publicPage: "banking",
+    name: pair("Asset Succession Instruction", "資産継承指示書"),
+    department: pair("Asset & Client Custody / Tokyo", "資産管理部（荒坂銀行） / 東京"),
+    summary: pair("The asset changes hands. The instructions remain in force.", "資産は移管される。既存の入構指示は引き続き有効。"),
+    annotation: pair(
+      "The schedule lists buildings, equipment, and retained records. The people who maintain them appear in a separate annex.",
+      "一覧には建物、装備、保管記録がある。それらを維持する人々は別紙に記載されている。"
+    ),
+    ringi: stamp(
+      pair("Custody Desk Officer", "資産管理担当官"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Arasaka Bank Desk", "荒坂銀行統括"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
     sections: [
-      [pair("Instruction received", "受理した指示"), pair("Financial Relationships has accepted the succession packet for the Night City regional annex. The packet covers the facility interest, its installed equipment, and the records necessary to continue distribution. It does not transfer personal authority from one employee to another. Existing contractor appointments are listed separately from the asset schedule. The receiving office has acknowledged the distinction. This instruction records a change in institutional responsibility; it is not a statement that every relationship associated with the premises has been renewed.", "金融関係室は、ナイトシティ地域別館の継承資料を受理した。対象は施設に関する権益、設置装備、流通継続に必要な記録である。職員間の個人的な権限移譲は含まれない。既存の業務委託契約は資産一覧とは別に記載される。引受部門はこの違いを確認した。本書は組織上の責任変更を記録するものであり、施設に関わるすべての関係が更新されたことを示さない。")],
-      [pair("Continuing obligations", "継続する義務"), pair("The incoming administrator must preserve maintenance access where a current authorization can be established. A name on the payroll register is not sufficient evidence for a gate instruction, and an expired credential must not be renewed solely because equipment requires attention. Where the records disagree, Regional Counsel must identify the responsible authorizing office. Neither the bank relationship team nor the gate supervisor should resolve that disagreement by inventing a permission. Cargo appointments remain governed by the existing movement register until a replacement instruction is acknowledged.", "引受管理者は、有効な承認を確認できる場合に保守アクセスを維持すること。給与台帳の氏名だけでは入構指示の根拠にならず、装備の整備が必要という理由だけで期限切れ資格を更新してはならない。記録が一致しない場合、地域法務が承認責任部門を特定する。銀行の顧客担当もゲート責任者も、独自の許可を作って不一致を解消してはならない。代替指示が確認されるまで、貨物の予約には既存の移動台帳を適用する。")],
-      [pair("Excluded correspondence", "別扱いの通信"), pair("The contractor representative submitted an early-shift roster with the packet. A handwritten note identifies the person who holds the service cabinet key and asks that the morning team be told which entrance to use. The roster has been retained as supporting correspondence, not incorporated into the asset schedule. Financial Relationships has referred the entrance question to regional operations. The representative's acknowledgment of the handover must not be presented as acceptance of a revised employment or service arrangement. No such arrangement is contained in this instruction.", "委託先代表は早朝勤務表を資料に添付した。手書きの注記には設備棚の鍵を持つ担当者を示し、朝のチームへ使用する入口を知らせるよう求めている。勤務表は補足通信として保持し、資産一覧には組み込まなかった。金融関係室は入口の問題を地域運用部門へ照会した。代表による引き継ぎ確認を、雇用条件や業務契約の変更への承諾として説明してはならない。本指示にそのような変更は含まれない。")],
-      [pair("Completion condition", "完了の条件"), pair("The financial transfer may be marked complete when the receiving administrator acknowledges the schedule and accepts the retained records. Operational exceptions must travel with that acknowledgment. In particular, a completed asset transfer is not evidence that access has been restored to every person previously admitted. The public operations summary may describe the facility transition, but should not promise the restoration of individual access. The first regional shift after handover is to be recorded separately. Financial Relationships will retain its correspondence even if the regional review is later closed. The old roster includes a handwritten correction beside the early shift. That correction remains part of the received packet.", "引受管理者が一覧を確認し、保管記録を受け入れた時点で金融上の移管を完了とできる。運用上の例外は、その確認とともに引き継ぐこと。特に、資産移管の完了は、従来入構していた全員のアクセスが復旧した証拠ではない。公表する運用概要では施設の移行を説明できるが、個人のアクセス復旧を約束してはならない。引き継ぎ後の最初の地域勤務は別途記録する。地域審査が後に終結しても、金融関係室は通信を保持する。古い勤務表の早朝勤務欄には、手書きの訂正がある。その訂正も受領資料の一部として残す。")],
+      [
+        pair("Instruction received", "受理した指示"),
+        pair(
+          "Asset & Client Custody has accepted the succession packet for the Night City Waterfront regional annex. The packet covers the real-property interest, installed industrial equipment, and the technical records necessary to resume distribution. It does not transfer personal credential authority between staff. Existing contractor appointments sit outside the asset schedule. The incoming administrator has signed the distinction. This instruction records an institutional transfer of property; it is not an authorization renewing every contractor badge.",
+          "資産管理部は、ナイトシティ臨海部地域別館の資産継承資料一式を受理した。対象は不動産権益、設置済み産業装備、および流通再開に必要な技術台帳である。職員個人の認証権限移譲は含まれない。既存の業務委託契約は資産一覧と別建てで記載される。後任管理責任者はこの区分を確認署名した。本書は組織上の資産移管を記録するものであり、全委託要員の入構資格更新を意味しない。"
+        ),
+      ],
+      [
+        pair("Continuing obligations", "継続する管理義務"),
+        pair(
+          "The incoming administrator must preserve maintenance access only where a current authorization can be traced. Appearance on a legacy payroll sheet does not constitute a valid gate order, and expired credentials shall not be renewed solely because diagnostic equipment requires calibration. Where records diverge, Regional Counsel must designate the authorizing desk. Neither private banking staff nor gate supervisors may fabricate interim permissions.",
+          "後任管理責任者は、有効な承認根拠を追跡できる場合に限り保守アクセスを維持すること。旧給与台帳への記載のみを理由に入構を許可してはならず、設備点検の必要性を理由に期限切れ資格証を更新することも禁ずる。記録が不一致の場合、北米法務部が承認責任部門を特定する。銀行窓口およびゲート責任者による便宜的な暫定許可の発行は認められない。"
+        ),
+      ],
+      [
+        pair("Excluded correspondence", "別扱いとした補足通信"),
+        pair(
+          "The maintenance contractor representative appended an early-shift roster with the succession packet. A handwritten margin note names the technician holding the service cabinet key and requests confirmation of which entrance the morning shift should approach. That roster was logged as excluded supporting correspondence rather than incorporated into the asset schedule. Asset Custody forwarded the entrance inquiry to Night City operations without implying renewal of the service contract.",
+          "保守委託先の代表は早朝勤務表を資料に添付した。欄外の手書き注記には設備棚の鍵を預かる担当者を明記し、朝の班が使用する入口を指示するよう求めている。当該勤務表は資産一覧へ編入せず、補足通信として別保管した。資産管理部は入口照会を地域運用側へ回付したが、これを以て委託契約の更新承諾と解釈してはならない。"
+        ),
+      ],
+      [
+        pair("Completion condition", "移管完了条件"),
+        pair(
+          "Financial succession closes upon the administrator's signature acknowledging the asset schedule and retained records. Operational exceptions travel alongside that acknowledgment. In particular, a completed property transfer never constitutes evidence that pedestrian gate access has been restored to maintenance staff. Public dispatches may proclaim the facility transition without implying restoration of individual contractor clearances. The legacy roster bears a handwritten ink correction beside the early shift; that mark remains archived.",
+          "後任管理責任者が資産一覧と保管記録を受領確認した時点で金融上の移管手続は完了する。ただし運用上の例外事項はその確認記録と一体で引き継がれる。資産移管の完了は、従来入構していた保守要員の通行権復旧を示す証拠ではない。公表文で施設移行を謳う場合も、個人資格の復旧を示唆してはならない。旧勤務表の早朝欄にある手書き訂正は、受領資料の一部としてそのまま保全される。"
+        ),
+      ],
     ],
   },
   {
-    id: "territorial-access", caseId: "NC-1102", code: "TA / 1102 / 02", revision: "01", day: 1, image: "night-city-annex", publicPage: "night-city-operations",
-    name: pair("Territorial Access Report", "施設アクセス報告書"), department: pair("Regional Security / Night City", "地域警備 / ナイトシティ"),
-    summary: pair("Distribution resumed. The pedestrian exception remains open.", "流通再開。職員入口の例外は未解決。"),
-    annotation: pair("The service cabinet key was returned to the counter. Nobody had asked for it back.", "設備棚の鍵が窓口へ返却された。返却を求めた者はいなかった。"),
+    id: "territorial-access",
+    caseId: "NC-1102",
+    code: "TA / 1102 / 02",
+    revision: "01",
+    day: 1,
+    image: "night-city-tower",
+    publicPage: "night-city-operations",
+    name: pair("Territorial Access Report", "施設境界アクセス報告書"),
+    department: pair("Regional Security / Night City", "地域保安部 / ナイトシティ"),
+    summary: pair("Distribution resumed. The pedestrian exception remains open.", "貨物搬入再開。職員通用口の例外は未解決。"),
+    annotation: pair(
+      "The service cabinet key was returned to the counter. Nobody had asked for it back.",
+      "設備棚の鍵が窓口へ返却された。返却を求めた者はいなかった。"
+    ),
+    ringi: stamp(
+      pair("Gate Shift Supervisor", "ゲート勤務統括"),
+      pair("Regional Security", "地域保安部"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Records Office", "文書管理室")
+    ),
     sections: [
-      [pair("First shift after handover", "引き継ぎ後の初回勤務"), pair("The regional annex opened its cargo entrance under the retained movement instruction. Scheduled deliveries were admitted after the responsible office confirmed each appointment. At the pedestrian entrance, the maintenance team presented credentials issued before the succession packet took effect. Their names matched the roster supplied by the contractor representative. The gate register did not contain a current instruction admitting that roster under the incoming administrator. Security retained the entry request and asked for an authorizing contact. The team remained outside the pedestrian boundary.", "地域別館は、保持された移動指示に基づき貨物入口を開いた。担当部門が各予約を確認した後、予定された搬入を受け入れた。職員入口では保守チームが継承資料の発効前に発行された資格証を提示した。氏名は委託先代表が提出した勤務表と一致した。しかしゲート台帳には、引受管理者の下でその勤務表に入構を認める有効な指示がなかった。警備は入構要望を保持し、承認担当者を照会した。チームは職員境界の外で待機した。")],
-      [pair("Boundary of the decision", "判断の境界"), pair("This was an authorization exception, not a finding that the credentials were forged or that the team presented a threat. The gate supervisor did not receive an instruction to detain, remove, or question the workers beyond the entry check. The loading hall continued operating on its separate instruction. Reports should preserve that separation. Describing the entire facility as inaccessible would be inaccurate; describing every normal activity as restored would also be inaccurate. Two entrances were operating under different records, and only one had an identified authorizing office.", "これは承認上の例外であり、資格証の偽造やチームの危険性を認定したものではない。ゲート責任者は、入構確認を超えて作業員を拘束、排除、尋問する指示を受けていない。荷受けホールは別の指示に基づき稼働を続けた。報告ではこの違いを保持すること。施設全体が利用不能だったとの説明も、すべての通常業務が復旧したとの説明も正確ではない。二つの入口は異なる記録に基づき運用され、承認責任部門が特定されていたのは一方だけだった。")],
-      [pair("Contact attempts", "連絡の経緯"), pair("Regional operations contacted the receiving administrator. Financial Relationships confirmed that the asset schedule had been accepted but could not issue a gate permission. The former site coordinator could identify the maintenance staff but no longer held the instruction authority for the premises. Regional Counsel asked for the unresolved appointments to be attached to the handover file. The contractor representative asked whether the team should wait for the next shift. No department supplied a confirmed reporting time. The gate record contains the question and the absence of an instruction, not a promise that an answer was imminent.", "地域運用部門は引受管理者へ連絡した。金融関係室は資産一覧の受理を確認したが、入構許可は発行できなかった。前施設調整担当は保守要員を確認できたものの、施設の指示権限を既に持っていなかった。地域法務は未解決の任用を引き継ぎ記録へ添付するよう求めた。委託先代表は、次の勤務まで待つべきかと尋ねた。確定した出勤時刻を示した部門はなかった。ゲート記録は質問と指示の不在を残すもので、回答が間近にあると約束するものではない。")],
-      [pair("End of shift record", "勤務終了時の記録"), pair("The maintenance team departed without entering. The representative left the service cabinet key at the counter, wrapped in a copy of the old roster. Security recorded receipt of the key without interpreting the act as a resignation or a surrender of contractual rights. At the end of the shift, distribution remained active and the pedestrian exception remained open. Both facts were forwarded to the incoming administrator. The facility summary should retain the exception reference if it uses the word resumed. This report does not establish how the team was compensated for the missed shift.", "保守チームは入構せずに退出した。代表は古い勤務表の写しで包んだ設備棚の鍵を窓口に残した。警備は受領を記録し、その行為を退職や契約上の権利放棄とは解釈しなかった。勤務終了時点で流通は稼働し、職員入口の例外は未解決のままだった。両方の事実を引受管理者へ送付した。施設概要に「再開」と記す場合は例外参照番号も保持すること。本報告は、失われた勤務への報酬がどのように処理されたかを確定するものではない。")],
+      [
+        pair("First shift after handover", "移管後初回の勤務"),
+        pair(
+          "The Night City annex unsealed its armored cargo bay at dawn under the retained logistics register. Scheduled transport convoys entered once receiving officers verified each manifest. Across the plaza at the pedestrian glass turnstiles, the maintenance crew presented pre-transition badges matching the contractor roster. Because the active gate registry lacked a current entry order under the incoming administrator, Security logged the request and held the crew outside the perimeter line.",
+          "ナイトシティ地域別館は、保持されていた物流台帳に基づき未明に装甲荷受け口を開門した。予定搬入車両は担当官の積荷照合を経て順次入構した。一方、敷地内の職員用ガラスゲートでは保守チームが移管前の旧資格証を提示した。氏名は委託先勤務表と一致したが、ゲート台帳に後任管理責任者名義の有効な入構指令が登録されていなかったため、保安要員は申請を記録した上で作業員を境界線の外に待機させた。"
+        ),
+      ],
+      [
+        pair("Boundary of the decision", "境界判断の範囲"),
+        pair(
+          "Gate logs record an authorization omission rather than forged credentials or hostile intent. Officers received no directive to detain, interrogate, or forcibly disperse the contractor personnel. Loading dock commerce continued operating simultaneously under separate logistics authority. Internal dispatches must preserve the distinction between an operational cargo hall and a closed pedestrian turnstile rather than collapsing both under one blanket label.",
+          "本件は承認記録の欠落であり、資格証の偽造やチームの敵対性を認定するものではない。保安部隊に対し、作業員の拘束や尋問を行う指示は発出されていない。荷受けホールは別個の物流指令により正常稼働を継続した。内部報告においては、稼働中の貨物区画と閉鎖された職員入口の差異を明確に保持しなければならない。"
+        ),
+      ],
+      [
+        pair("Contact attempts", "関係部署への照会経緯"),
+        pair(
+          "Regional Security telephoned the incoming administrator's desk at 07:15. Asset Custody confirmed property completion without possessing authority to issue perimeter badges. The outgoing coordinator recognized every worker by sight yet held no active command signature. Regional Counsel requested that the pending appointments attach to dossier NC-1102. When the contractor representative asked whether the morning shift should remain at the curb for midday clearance, no desk supplied a reporting hour.",
+          "地域保安部は07時15分に後任管理責任者窓口へ連絡した。資産管理部は資産移管の完了を確認したものの、ゲート入構証の発行権限を有さなかった。前施設担当者は作業員全員の顔を識別できたが、既に署名権限を失っていた。北米法務部は未処理任用を案件NC-1102へ合綴するよう指示した。委託先代表が昼の交代まで待機すべきか照会したが、確定時刻を回答できた部門はなかった。"
+        ),
+      ],
+      [
+        pair("End of shift record", "勤務終了時の保全記録"),
+        pair(
+          "The maintenance team departed before noon without crossing the glass turnstile. Prior to leaving, their representative placed the brass service cabinet key upon the reception desk wrapped inside a folded copy of the legacy roster. Security logged custody of the key without construing the return as formal contract surrender. At shift end, cargo throughput stood complete while the pedestrian exception stayed open — uncompensated hours remaining outside this report.",
+          "保守チームは正午前に境界を越えぬまま現場を退去した。退去の際、代表者は旧勤務表の写しに包んだ設備棚の真鍮製鍵を窓口に置いて去った。保安部は受領を記録したが、これを契約上の権利放棄とは解釈しなかった。勤務終了時点で貨物配送は完全稼働する一方、職員入口の例外は未解決のまま残り、逸失勤務に対する補償処理は本報告の対象外とされた。"
+        ),
+      ],
     ],
   },
   {
-    id: "institutional-review", caseId: "NC-1102", code: "IR / 1102 / 03", revision: "03", day: 7, image: "tokyo-atrium", publicPage: "organization",
-    name: pair("Institutional Review", "組織審査記録"), department: pair("Group Secretariat / Tokyo", "グループ事務局 / 東京"),
-    summary: pair("The transition is complete. Not every consequence is closed.", "移行は完了。すべての結果が終結したわけではない。"),
-    annotation: pair("The public statement occupies one line. The exception requires all three records.", "公表文は一行である。例外の説明には三つの記録すべてを要する。"),
+    id: "institutional-review",
+    caseId: "NC-1102",
+    code: "IR / 1102 / 03",
+    revision: "03",
+    day: 7,
+    image: "tokyo-concourse",
+    publicPage: "organization",
+    name: pair("Institutional Review", "組織統括審査記録"),
+    department: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
+    summary: pair("The transition is complete. Not every consequence is closed.", "移行は完了。すべての帰結が終結したわけではない。"),
+    annotation: pair(
+      "The public statement occupies one line. The exception requires all three records.",
+      "公表文は一行である。例外の説明には三つの記録すべてを要する。"
+    ),
+    ringi: stamp(
+      pair("Secretariat Analyst", "秘書室調査官"),
+      pair("Regional Counsel", "北米法務部"),
+      pair("Secretariat Director", "秘書室長"),
+      pair("Group Secretariat", "グループ秘書室")
+    ),
     sections: [
-      [pair("Basis of review", "審査の根拠"), pair("The Secretariat reviewed the regional annex handover under case NC-1102 after the receiving administrator proposed the public description regional transition complete. The asset schedule has been acknowledged and distribution has resumed. Those facts support a statement about institutional control of the facility. They do not establish that every contractor appointment has been renewed. The review therefore distinguishes the completed transfer from the continuing pedestrian-access exception. Neither the financial instruction nor the security report is to be removed from the file because a shorter public description is now available.", "引受管理者が「地域移行完了」との公表を提案したため、事務局は案件NC-1102における地域別館の引き継ぎを審査した。資産一覧は確認され、流通は再開している。これらは組織による施設管理に関する説明の根拠となる。しかしすべての業務委託契約が更新されたことを示さない。審査では完了した移管と継続中の職員アクセス例外を区別する。短い公表文を使用できるようになっても、金融指示書や警備報告書を記録から取り除いてはならない。")],
-      [pair("Assignment of responsibility", "責任の割り当て"), pair("The receiving administrator holds responsibility for identifying the office that may authorize maintenance access. Security can implement an instruction but cannot create the underlying appointment. Financial Relationships can preserve the agreement but cannot stand in for the site administrator. Regional Counsel retains the disputed scope. Each department has a defined task; the presence of several responsible departments is not evidence that the contractor has received a usable answer. The administrator must retain one point of correspondence rather than require the representative to reconstruct the group structure from separate replies.", "引受管理者は、保守アクセスを承認できる部門を特定する責任を持つ。警備は指示を実行できるが、元となる任用は作れない。金融関係室は契約を保持できるが、施設管理者の代わりにはならない。地域法務は争点となる範囲を保持する。各部門には明確な担当があるが、複数の責任部門が存在することは、委託先が実用的な回答を得た証拠ではない。代表者が別々の返答からグループ構造を組み立て直すことにならないよう、管理者は通信窓口を一つに保つこと。")],
-      [pair("Public account", "公表する説明"), pair("The regional operations page may state that the facility transition is complete and that distribution operates under the receiving administrator. It must not imply that the maintenance team's credentials have been restored. An internal exception reference will accompany the approved wording in the records register. The public statement is an account of the institution's position, not a complete account of every affected person's experience. A reader of the public line and the internal record should encounter different levels of detail, not mutually incompatible claims about the same gate instruction.", "地域運用ページには、施設移行が完了し、引受管理者の下で流通が稼働していると記載できる。保守チームの資格が復旧したと示唆してはならない。記録台帳では、承認した文言に内部の例外参照を付す。公表文は組織の立場を説明するものであり、影響を受けた全員の経験を完全に説明するものではない。公表の一文と内部記録の読者が出会うのは、同じ入構指示に関する相容れない主張ではなく、異なる詳しさであるべきだ。")],
-      [pair("Disposition", "処理"), pair("The transfer review is closed. The contractor-access exception remains assigned to the receiving administrator, and its correspondence remains retained. The service cabinet key is recorded as held at the regional counter; this review does not instruct its disposal. No confirmed return-to-work instruction appears in the reviewed packet. The institution has established who controls the premises and who must answer the outstanding request. It has not established when the workers may return. That distinction is to remain visible in every subsequent summary, including any account of the case used in staff training.", "移管審査は終結する。委託先アクセスの例外は引受管理者の担当に残し、通信を保持する。設備棚の鍵は地域窓口に保管中と記録され、本審査は廃棄を指示しない。確認した資料に、確定した職場復帰指示は存在しない。組織は施設を管理する者と未回答の要望に答えるべき者を確定した。しかし作業員がいつ戻れるかは確定していない。職員研修で使用する説明を含め、以後のすべての要約にこの違いを残すこと。")],
+      [
+        pair("Basis of review", "審査の根拠"),
+        pair(
+          "Group Secretariat audited handover NC-1102 after the incoming annex administrator submitted the public dispatch phrase Regional transition complete. Asset schedules stand executed and Night City distribution runs at capacity. Those facts verify institutional dominion over the property without establishing that contractor maintenance appointments were renewed. This review separates the settled public transfer from the unresolved pedestrian exception.",
+          "後任管理責任者から「地域移行完了」との広報文言が上申されたことを受け、グループ秘書室は案件NC-1102の審査を実施した。資産台帳は執行され、ナイトシティ拠点の流通は完全稼働している。これらは組織の施設掌握を証明するが、委託保守契約の更新を意味するものではない。本審査は完了した公表事実と未解決の通行例外を明確に区分する。"
+        ),
+      ],
+      [
+        pair("Assignment of responsibility", "責任部門の特定"),
+        pair(
+          "The receiving administrator bears sole responsibility for identifying which office may countersign maintenance renewals. Security executes verified instructions; Asset Custody preserves deeds; Regional Counsel holds disputed wording. Five overlapping desks must not force an external contractor representative to deduce Arasaka's internal hierarchy from unanswered desk referrals.",
+          "後任管理責任者は、保守更新の副署権限を持つ部門を特定する全責任を負う。保安部は指示を執行し、資産管理部は証書を保持し、法務部は争点範囲を管理する。複数の所管部門が存在することを以て、外部委託先がたらい回しの返答から社内権限構造を推測せねばならぬ状態を放置してはならない。"
+        ),
+      ],
+      [
+        pair("Public account", "公表表現の統制"),
+        pair(
+          "Both the Night City operations portal and the Restoration Year 1 newsroom summary may publish the approved statement that facility transition is complete under new administration. Public pages must not dilute that institutional achievement with internal gate correspondence, nor fabricate assurances regarding individual contractor passes. Internal exception tags remain indexed strictly within the Records Office ledger.",
+          "ナイトシティ拠点ページおよび再興元年広報発表においては、施設移行完了と新管理体制への移行を簡潔に宣言することとする。公表面において内部のゲート照会経緯を混入させ、あるいは個別の保守資格復旧を約束する記載を行ってはならない。内部例外番号は文書管理室の台帳にのみ保持する。"
+        ),
+      ],
+      [
+        pair("Disposition", "審査終結"),
+        pair(
+          "Transfer review NC-1102 is closed. The contractor-access exception stays assigned to the annex administrator alongside retained correspondence. The service cabinet key remains logged at the front gate desk without a disposal order. Arasaka has definitively settled who commands the annex. It has not settled when the maintenance team will step inside.",
+          "移管審査NC-1102はこれを以て終結とする。委託先入構例外は引き続き施設管理責任者の管理下に置かれ、関係通信を保全する。設備棚の鍵は正面窓口保管のまま廃棄指示を発出しない。荒坂は誰が施設を統べるかを確定した。保守チームがいつ敷居を跨げるかは、確定していない。"
+        ),
+      ],
     ],
+  },
+];
+
+// Public-facing sentence is clean corporate pride; records reveal the unresolved human boundary.
+export const regionalBulletin = [
+  {
+    day: 0,
+    code: "AS / 1102 / 01",
+    recordId: "asset-succession",
+    office: pair("Asset & Client Custody (Arasaka Bank)", "資産管理部（荒坂銀行）"),
+    publicState: pair("Asset schedule executed", "資産移管台帳 執行完了"),
+    internalDetail: pair(
+      "Facility buildings and logistics hardware transferred to incoming administrator. Maintenance contractor roster logged separately as excluded correspondence.",
+      "施設権益および産業設備を後任管理責任者へ移管。保守委託勤務表は資産一覧から除外し、別扱いの補足通信として記録。"
+    ),
+    statusTag: pair("EXECUTED", "執行済"),
+  },
+  {
+    day: 1,
+    code: "TA / 1102 / 02",
+    recordId: "territorial-access",
+    office: pair("Regional Security / Night City", "地域保安部 / ナイトシティ"),
+    publicState: pair("Cargo loading bay active", "装甲荷受け口 稼働再開"),
+    internalDetail: pair(
+      "Cargo transport admitted under retained movement order. Maintenance team denied pedestrian turnstile entry; brass service cabinet key left on counter without request.",
+      "搬入車両は正常入構。一方、保守要員は新権限未登録のため職員用ゲート外で待機し、設備棚の鍵を窓口に残し退去。"
+    ),
+    statusTag: pair("EXCEPTION OPEN", "例外継続中"),
+  },
+  {
+    day: 7,
+    code: "IR / 1102 / 03",
+    recordId: "institutional-review",
+    office: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
+    publicState: pair("Regional transition complete.", "地域移行完了。"),
+    internalDetail: pair(
+      "Administrative handover closed as complete. Pedestrian exception stays assigned to receiving administrator; no return-to-work schedule confirmed.",
+      "組織上の移管審査を終結と認定。職員通用口の例外は管理責任者へ据え置かれ、保守要員の復帰日は未確定。"
+    ),
+    statusTag: pair("REVIEW CLOSED", "審査終結"),
   },
 ];
 
 export const networkProfiles = [
   {
-    id: "organization", route: "/company/organization/", section: "company", parent: "company", image: "tokyo-atrium",
-    name: pair("Organization & authority", "組織と権限"), code: "GROUP / ORGANIZATION",
-    summary: pair("Three businesses. Distinct responsibilities. One institution accountable for the instruction.", "三つの事業。異なる責任。一つの組織が、指示を引き受ける。"),
-    intro: pair("A cartridge crosses a counter. A facility changes administrator. A family requests another conversation. Each action passes through people with different authority. Arasaka brings manufacturing, protection, financial relationships, and research into one group without treating their decisions as interchangeable.", "カートリッジが窓口を渡る。施設の管理者が変わる。家族が次の対話を求める。それぞれの行為は、異なる権限を持つ人々を通る。アラサカは製造、防護、金融関係、研究を一つのグループに収めますが、それぞれの判断を同じものとして扱いません。"),
+    id: "organization",
+    route: "/company/organization/",
+    section: "company",
+    parent: "company",
+    image: "tokyo-concourse",
+    name: pair("Organization & Authority", "組織・決裁権限体系"),
+    code: "GROUP / GOVERNANCE",
+    summary: pair(
+      "Six sovereign directorates under Chairman Saburo Arasaka — each accountable for a defined boundary of corporate command.",
+      "荒坂三郎会長の下に置かれた六つの基幹部門。それぞれが明確な権限と統治領域を分担いたします。"
+    ),
+    intro: pair(
+      "Every Arasaka action — transferring a Night City compound, vaulting a client construct inside Mikoshi, or concluding a post-restoration audit — passes through distinct offices whose authorities never collapse into convenience.",
+      "ナイトシティ施設の移管、神輿への人格格納、再興期の人事監査に至るまで、荒坂のあらゆる執行はそれぞれ独立した権限を持つ専門部門の厳格な合議と決裁を経て行われます。"
+    ),
     sections: [
-      [pair("Group Secretariat", "グループ事務局"), pair("Tokyo sets group direction under restored leadership. The Secretariat retains executive mandates and the distinctions between a group decision and the permissions held by an individual business. Its records appear in both continuity and regional succession reviews.", "復帰した指導体制の下、東京がグループ方針を定めます。事務局は経営上の委任を保持し、グループの判断と個別事業の権限を区別します。その記録は継承と地域移管の両方の審査に現れます。")],
-      [pair("Regional Counsel", "地域法務"), pair("Counsel examines the scope of an instruction. It does not make a technical observation into a legal permission, or a family relationship into an archive entitlement. When a question crosses businesses, counsel retains the wording that each department received.", "法務は指示の範囲を検討します。技術的な観測を法的な許可へ、家族関係をアーカイブへの権利へ置き換えることはしません。問いが事業をまたぐ場合、各部門が受け取った文言を保持します。")],
-      [pair("Financial Relationships", "金融関係室"), pair("Relationship teams establish who may give an instruction concerning an account or an asset. They retain agreements, succession packets, and verified correspondent identities. Financial custody does not by itself confer control of a facility gate or a personality construct.", "顧客担当は、契約や資産について指示できる者を確認します。契約、継承資料、確認済みの連絡者情報を保持します。金融上の保管だけで、施設のゲートや人格構築体を管理する権限を得るわけではありません。")],
-      [pair("Regional Security & Archive Operations", "地域警備とアーカイブ運用"), pair("Security records movement and implements authorized access. Archive Operations retains construct references and their associated instructions. Both depend on an identified authorizing office; neither should have to guess what another division intended.", "警備は移動を記録し、承認されたアクセスを実施します。アーカイブ運用は構築体参照と関連する指示を保持します。いずれにも承認責任部門の特定が必要であり、他部門の意図を推測して運用するものではありません。")],
-    ], related: ["company", "banking", "security", "technology", "succession-directive", "institutional-review"],
+      [
+        pair("Group Secretariat", "グループ秘書室"),
+        pair(
+          "Headquartered in Tokyo Tower. Retains imperial restoration directives, approves all public conglomerate proclamations, and adjudicates final closure across inter-divisional reviews.",
+          "東京本社最上層に置かれ、再興元年の基本方針、全社公表文言の承認、ならびに部門間重要案件の最終裁定を統括いたします。"
+        ),
+        "office-secretariat",
+      ],
+      [
+        pair("Regional Counsel", "北米法務部 / 法務室"),
+        pair(
+          "Maintains strict separation between commercial hospitality, technical observation, and enforceable legal permission across global jurisdictions.",
+          "各地域法域において、顧客対応上の説明、技術的観測結果、および法的執行権限の境界を厳格に保全いたします。"
+        ),
+        "office-counsel",
+      ],
+      [
+        pair("Asset & Client Custody (Arasaka Bank)", "資産管理部（荒坂銀行）"),
+        pair(
+          "Administers dynastic trusts, facility transfer schedules, and verified correspondent instruments across Tokyo Bay and Frankfurt.",
+          "東京本店およびフランクフルト拠点を軸に、永続信託、拠点移管台帳、確認済み代理権証書を管理執行いたします。"
+        ),
+        "office-asset-custody",
+      ],
+      [
+        pair("Regional Security & Perimeter Command", "地域保安部"),
+        pair(
+          "Executes verified physical gate orders, cargo bay manifests, and close-protection details. Never substitutes prior familiarity for active authorization.",
+          "確定済み入構指令、搬入台帳照合、要人警護実務を執行いたします。旧知や慣例を以て正規承認に代えることは一切ございません。"
+        ),
+        "office-security",
+      ],
+      [
+        pair("Archive Operations (Mikoshi Custody)", "神輿保管運用室"),
+        pair(
+          "Operates air-gapped subterranean and orbital containment monoliths, logging every construct index, cartridge transfer seal, and retrieval request.",
+          "物理隔絶された地下・低軌道格納モノリスを運用し、全構築体番号、輸送封印、接続申請を管理いたします。"
+        ),
+        "office-archive",
+      ],
+      [
+        pair("Counterintelligence & Records Office", "防諜部・文書管理室"),
+        pair(
+          "Oversees Restoration Year 1 loyalty vetting, internal data fortress integrity, and classified dossier retention under sealed chain of custody.",
+          "再興元年の適格性監査、社内電脳網の防衛、ならびに社外秘文書の厳封保全を担います。"
+        ),
+        "office-counterintel",
+      ],
+    ],
+    related: ["company", "newsroom", "banking", "security", "technology", "succession-directive", "institutional-review", "personnel-disposition"],
   },
   {
-    id: "tokyo-operations", route: "/operations/tokyo/", section: "contact", parent: "contact", image: "tokyo-atrium",
-    name: pair("Tokyo", "東京"), code: "TOKYO / HEADQUARTERS",
-    summary: pair("Corporate direction, industrial culture, and the records that travel with every decision.", "企業方針、産業文化、そして判断とともに渡る記録。"),
-    intro: pair("Above the headquarters concourse, bridges connect offices that hold different parts of the same assignment. A financial packet enters through one desk; the authority to act on it may sit several floors away. Tokyo is the center from which the group defines those relationships and carries its corporate vision forward.", "本社コンコースの上では、同じ任務の異なる部分を担う部門が連絡橋で結ばれています。金融資料を受け取る窓口と、それに基づいて行動を承認する部門は、別の階にあるかもしれません。東京は、その関係を定め、企業理念を受け継ぐ中心です。"),
+    id: "tokyo-operations",
+    route: "/operations/tokyo/",
+    section: "operations",
+    parent: "operations",
+    image: "tokyo-concourse",
+    name: pair("Tokyo Headquarters", "東京本社"),
+    code: "TOKYO // 35.6762°N 139.6503°E",
+    summary: pair(
+      "Imperial command center, private vault governance, and Chiba-Osaka precision industrial engineering.",
+      "全社統括指令中枢、中央金庫管理、ならびに千葉・大阪精密工業基盤を率いる東京本社。"
+    ),
+    intro: pair(
+      "High above central Tokyo, concrete skybridges join divisions that never merge their records. A continuity trust signed in the banking marble hall crosses beneath glass thresholds before Group Secretariat determines what the corporation will execute.",
+      "東京中心部にそびえる本社では、コンクリートの連絡橋が各部門を結びつつ、記録と権限は決して混同されません。荒坂銀行の大理石窓口で交わされた信託契約は、保安境界を越えてグループ秘書室の最終統括へと連なります。"
+    ),
     sections: [
-      [pair("The headquarters concourse", "本社コンコース"), pair("Concrete, graphite glass, and controlled thresholds give the group a consistent physical language. Staff routes, visitor counters, and records corridors occupy the same complex while retaining separate responsibilities. The concourse is a place of arrival, not an assertion of access to every office beyond it.", "コンクリート、黒鉛色のガラス、管理された境界が、グループの共通する建築言語を形づくります。職員動線、来訪者窓口、記録保管廊下は同じ複合施設の中にありながら、異なる役割を担います。コンコースへの到着は、その先の全部門へのアクセスを意味しません。")],
-      [pair("Industrial discipline", "産業の規律"), pair("Neural interfaces and smart equipment begin as different engineering assignments. Precision manufacturing, inspection, and controlled transfer connect the physical object to the institution that maintains it. The product record follows each platform from inspection to the office responsible for its custody.", "神経接続機器とスマート装備は、異なる開発課題から始まります。精密製造、検査、管理された移管が、物体とその維持を担う組織を結びます。製品記録は、検査から保管責任を担う部門まで、各基盤に付随します。")],
-      [pair("Leadership and succession", "指導体制と継承"), pair("Saburo Arasaka's restored leadership gives continuity an institutional significance beyond a product encounter. Executive mandates, regional asset succession, and private-client instructions remain different matters. Tokyo is where those distinctions become a group responsibility.", "サブロウ・アラサカの指導体制への復帰は、製品との出会いを超えた組織上の意味を継承に与えます。経営上の委任、地域資産の移管、個人顧客の指示は、異なる事柄であり続けます。東京では、その違いをグループの責任として引き受けます。")],
-    ], related: ["organization", "company", "technology", "asset-succession", "succession-directive"],
+      [
+        pair("Imperial Monolith & Concourse", "本社モノリス・アトリウム"),
+        pair(
+          "Poured Tadao Ando concrete, obsidian glass, and crimson architectural seals establish unmistakable sovereign presence. Concourse arrival grants courtesy within the atrium, never clearance beyond its thresholds.",
+          "打放しコンクリート、黒鉛ガラス、漆赤の境界意匠が一貫した威厳を形づくります。アトリウムへの来訪は礼遇を意味し、その奥の執務区画への通行権を意味しません。"
+        ),
+        "location-tokyo-concourse",
+      ],
+      [
+        pair("Chiba & Osaka Manufacturing Ring", "千葉・大阪精密製造圏"),
+        pair(
+          "Bio-neural cleanrooms, Damascus-titanium cyberware lines, and TKI-20 / HJSH-18 ordnance testing ranges connect directly to Tokyo Bay container vaults.",
+          "生体神経クリーンルーム、炭素・チタン義体製造ライン、信玄・正宗の精密試験施設が東京湾岸保管施設と直結しております。"
+        ),
+        "location-tokyo-foundry",
+      ],
+      [
+        pair("Restoration Year 1 Command", "再興元年 統括指令"),
+        pair(
+          "Under Chairman Saburo Arasaka, every international asset transfer and personnel directive returns to direct Tokyo oversight.",
+          "荒坂三郎会長の直接統帥の下、世界中のあらゆる拠点移管および人事指令が東京本社の統一監督下に置かれております。"
+        ),
+        "location-tokyo-command",
+      ],
+    ],
+    related: ["organization", "company", "newsroom", "technology", "asset-succession", "succession-directive", "loyalty-intake"],
   },
   {
-    id: "night-city-operations", route: "/operations/night-city/", section: "contact", parent: "contact", image: "night-city-annex",
-    name: pair("Night City", "ナイトシティ"), code: "NIGHT CITY / REGIONAL ANNEX",
-    summary: pair("Protective operations. Japanese-made equipment. A regional presence measured at the threshold.", "警護運用。日本製装備。境界に現れる地域展開。"),
-    intro: pair("Arasaka's regional presence connects protective services and the distribution of Japanese-made products to North American operations. At the annex, a loading hall and a pedestrian entrance meet the same building under different instructions. The upper walkways connect offices; the ground-level counter determines who may enter them.", "アラサカの地域展開は、警護サービスと日本製品の流通を北米の事業に結びます。別館では、荷受けホールと職員入口が、異なる指示の下で同じ建物につながります。上階の連絡橋は部門を結び、地上の窓口はそこへ入る者を確認します。"),
+    id: "night-city-operations",
+    route: "/operations/night-city/",
+    section: "operations",
+    parent: "operations",
+    image: "night-city-tower",
+    name: pair("Night City", "ナイトシティ拠点"),
+    code: "NIGHT CITY // 35.3733°N 120.8499°W",
+    summary: pair(
+      "Regional transition complete. Armored Waterfront logistics, Arasaka Tower continuity suites, and Pacific Rim security.",
+      "地域移行完了。臨海物流拠点、荒坂タワー継承相談室、および環太平洋保安網の要衝。"
+    ),
+    intro: pair(
+      "Night City connects Arasaka protective regiments, private Secure Your Soul consultations, and Japanese hardware logistics across the Free State of Northern California under direct Tokyo alignment.",
+      "ナイトシティ拠点は、北カリフォルニア自由州における要人警護部隊、個別「魂の継承」相談室、ならびに日本製精密装備の流通網を東京本社と直結させる北米の要衝です。"
+    ),
     sections: [
-      [pair("Regional transition complete", "地域移行完了"), pair("The annex operates under its receiving administrator following the regional asset transition. Distribution has resumed under the retained movement instruction. The transition establishes institutional control of the facility; individual appointments remain subject to their recorded scope.", "地域資産の移行後、別館は引受管理者の下で運用されています。保持された移動指示に基づき流通は再開しました。この移行は施設に対する組織の管理を確立するものであり、個別の任用には記録された範囲を適用します。")],
-      [pair("Two entrances", "二つの入口"), pair("Cargo appointments and pedestrian credentials are different records. Security checks each against its responsible office rather than treating a familiar face as an instruction. A resumed delivery schedule does not automatically renew the permissions of the people who maintain the equipment inside.", "貨物の予約と職員の資格証は、異なる記録です。警備は、見知った顔を指示として扱わず、それぞれを責任部門に確認します。搬入予定の再開によって、内部装備を維持する人々の権限が自動的に更新されるわけではありません。")],
-      [pair("The regional working day", "地域の一日"), pair("A maintenance roster, a cabinet key, and the first shift after handover become part of the same institutional account. The regional office retains the exception alongside the completion statement. Its responsibility includes the questions left at the counter after the loading hall has reopened.", "保守勤務表、設備棚の鍵、引き継ぎ後の最初の勤務は、一つの組織記録の一部になります。地域部門は完了の公表とともに例外を保持します。荷受けホールが再開した後、窓口に残された問いも、その責任に含まれます。")],
-    ], related: ["security", "shingen", "yukimura", "asset-succession", "territorial-access", "institutional-review"],
+      [
+        pair("Regional transition complete", "地域移行完了"),
+        pair(
+          "The Night City Waterfront annex operates smoothly under its newly installed administrator. Automated loading halls and armored transport convoys operate at full capacity under Restoration Year 1 movement schedules.",
+          "ナイトシティ臨海部地域別館は新任管理責任者の下で順調に稼働しております。装甲荷受けホールおよび輸送護送網は再興元年の物流計画に基づき完全稼働体制へと移行いたしました。"
+        ),
+        "location-nc-annex",
+      ],
+      [
+        pair("Arasaka Tower & Waterfront Thresholds", "荒坂タワーおよび臨海保安境界"),
+        pair(
+          "Dedicated diplomatic elevators, deep-level Mikoshi access vaults, and discrete freight and pedestrian perimeters enforce precision separation across every shift.",
+          "要人専用昇降機、深層神輿接続区画、ならびに貨物・歩行者分離ゲートが、昼夜を問わず厳格な境界秩序を維持しております。"
+        ),
+        "location-nc-tower",
+      ],
+      [
+        pair("Pacific Rim Logistics & Armory Custody", "環太平洋物流・装備保管"),
+        pair(
+          "Armored distribution terminals receive verified shipments directly from the Kujira carrier escort corridor for licensed regional deployment.",
+          "空母「鯨」護衛航路を経由した純正装備の搬入を受け、認可済み地域警備部隊への供給・整備を一括管理いたします。"
+        ),
+        "location-nc-armory",
+      ],
+    ],
+    related: ["security", "shingen", "yukimura", "masamune", "asset-succession", "territorial-access", "institutional-review"],
+  },
+  {
+    id: "orbital-operations",
+    route: "/operations/orbital/",
+    section: "operations",
+    parent: "operations",
+    image: "orbital-campus",
+    name: pair("Orbital & Maritime Command", "軌道・外洋統合司令"),
+    code: "LEO NODE-01 // PACIFIC FLEET",
+    summary: pair(
+      "Low-Earth-Orbit medical and engram sanctuary paired with the Kujira stealth supercarrier strike group.",
+      "低軌道医療・研究ステーション「ノード01」と、ステルス原子力空母「鯨」機動部隊による立体防衛圏。"
+    ),
+    intro: pair(
+      "Sovereignty cannot rely solely on terrestrial borders. Arasaka extends surgical continuity laboratories into Low Earth Orbit while maintaining unmatched maritime deterrence aboard the stealth supercarrier Kujira.",
+      "真の主権は陸上の国境のみに留まりません。荒坂は低軌道上に隔絶された医療・継承研究施設を展開すると同時に、ステルス超大型空母「鯨」による無比の海上抑止力を維持しております。"
+    ),
+    sections: [
+      [
+        pair("Orbital Medical & Research Campus", "軌道医療・研究ステーション"),
+        pair(
+          "Positioned in Low Earth Orbit above the Pacific night terminator, Node-01 houses zero-gravity bio-neural research bays, restricted surgical clinics, and mirrored Mikoshi optical vault cores.",
+          "太平洋上空の低軌道に展開するノード01は、微小重力下の生体神経研究区画、特約医療施設、および神輿軌道ミラー格納コアを擁しております。"
+        ),
+        "location-orbital-node",
+      ],
+      [
+        pair("Stealth Supercarrier Kujira", "ステルス超大型空母「鯨」"),
+        pair(
+          "Commissioned for blue-water strategic deterrence and secure trans-Pacific executive transport, Kujira anchors Arasaka's sovereign presence off Coronado Bay and the Japanese home islands.",
+          "外洋戦略抑止および超厳戒海上輸送のために就役した原子力空母「鯨」は、日本本土とコロナド湾沖を結ぶ荒坂海洋主権の象徴です。"
+        ),
+        "location-kujira-fleet",
+      ],
+      [
+        pair("Orbital Clearance Charter", "軌道域出入許可規定"),
+        pair(
+          "Launch manifests, telemetry relays, and clinical admission aboard Node-01 operate exclusively under Tokyo Group Secretariat signature.",
+          "ノード01への軌道輸送計画、通信中継、および医療区画への収容手続は、東京グループ秘書室の直接署名によってのみ承認されます。"
+        ),
+        "location-orbital-charter",
+      ],
+    ],
+    related: ["security", "technology", "mikoshi", "relic", "newsroom", "succession-directive"],
+  },
+];
+
+export const globalHubs = [
+  {
+    id: "hub-tokyo",
+    routeId: "tokyo-operations",
+    x: 245,
+    y: 192,
+    code: "TYO-HQ",
+    coords: "35.6762°N 139.6503°E",
+    name: pair("Tokyo Headquarters", "東京本社"),
+    role: pair("Group Secretariat · Arasaka Bank", "グループ秘書室・荒坂銀行本店"),
+    status: pair("SOVEREIGN COMMAND", "本社統括稼働"),
+    note: pair(
+      "Restoration Year 1 command center directing global security, banking trusts, and bio-neural charters.",
+      "再興元年の全社指令中枢。警備、金融信託、生体神経事業を統括。"
+    ),
+  },
+  {
+    id: "hub-osaka",
+    routeId: "products",
+    x: 224,
+    y: 205,
+    code: "OSA-IND",
+    coords: "34.6937°N 135.5023°E",
+    name: pair("Osaka & Chiba Ring", "大阪・千葉製造圏"),
+    role: pair("Ordnance & Cyberware Foundries", "精密火器・生体義体工場"),
+    status: pair("NOMINAL OUTPUT", "定格生産中"),
+    note: pair(
+      "Cleanroom fabrication for Relic 2.0 cartridges, Mantis Blades, Mk.5 Shadow decks, and Yukon/Masamune arms.",
+      "Relic 2.0、マンティス・ブレード、Mk.5デッキ、および制式火器の一貫生産拠点。"
+    ),
+  },
+  {
+    id: "hub-kujira",
+    routeId: "orbital-operations",
+    x: 425,
+    y: 222,
+    code: "PAC-KUJIRA",
+    coords: "PACIFIC CORRIDOR // FLEET-01",
+    name: pair("Kujira Carrier Group", "超大型空母「鯨」機動群"),
+    role: pair("Maritime Deterrence & Escort", "外洋抑止・戦略輸送"),
+    status: pair("ON STATION", "洋上哨戒中"),
+    note: pair(
+      "Nuclear stealth supercarrier projecting maritime sovereignty between Tokyo Bay and Night City Waterfront.",
+      "東京湾とナイトシティ沖を結び、比類なき海上抑止力を維持するステルス空母。"
+    ),
+  },
+  {
+    id: "hub-nc",
+    routeId: "night-city-operations",
+    x: 615,
+    y: 196,
+    code: "NC-TOWER",
+    coords: "35.3733°N 120.8499°W",
+    name: pair("Night City Waterfront", "ナイトシティ拠点"),
+    role: pair("Arasaka Tower · Regional Annex", "荒坂タワー・地域別館"),
+    status: pair("TRANSITION COMPLETE", "地域移行完了"),
+    note: pair(
+      "Corporate Tower continuity suites, Mikoshi regional node, and newly transitioned cargo distribution annex.",
+      "継続相談室、神輿地域接続点、および新体制下の臨海物流別館を展開。"
+    ),
+  },
+  {
+    id: "hub-frankfurt",
+    routeId: "banking",
+    x: 78,
+    y: 145,
+    code: "FRA-BNK",
+    coords: "50.1109°N 8.6821°E",
+    name: pair("Frankfurt Vault Desk", "フランクフルト支店"),
+    role: pair("Eurodollar Clearing & Trusts", "欧州ユーロダラー決済・信託"),
+    status: pair("ACTIVE CLEARING", "決済網稼働"),
+    note: pair(
+      "European sovereign settlement desk linking continental industrial credit to Tokyo Bay custody reserves.",
+      "欧州域内の企業金融および資産決済を東京本店の保管準備と直結させる金融拠点。"
+    ),
+  },
+  {
+    id: "hub-orbital",
+    routeId: "orbital-operations",
+    x: 470,
+    y: 78,
+    code: "LEO-01",
+    coords: "LOW EARTH ORBIT // 420 KM",
+    name: pair("Orbital Node-01", "低軌道ノード 01"),
+    role: pair("Orbital Medical & Mikoshi Mirror", "軌道医療・神輿軌道ミラー"),
+    status: pair("ISOLATED LINK", "暗号衛星直結"),
+    note: pair(
+      "Air-gapped orbital surgical clinic and subterranean-synced engram mirror beyond terrestrial jurisdiction.",
+      "地上の法域を超越し、特約医療研究と神輿軌道ミラー格納を担う低軌道施設。"
+    ),
   },
 ];
 
 export const inspections = {
-  relic: [["relic", pair("Overview", "全体"), pair("A personality construct carried on a neural biochip. The physical interface is distinct from the archive that retains it.", "神経バイオチップに格納される人格構築体。物理的な接続基盤と、それを保持するアーカイブは異なります。")], ["relic-detail", pair("Detail", "細部"), pair("Connector and cartridge housing, shown as a visual reconstruction rather than a certified engineering drawing.", "端子とカートリッジ外装。認証された設計図ではなく、再構成画像として示しています。")], ["relic-context", pair("Context", "運用環境"), pair("Controlled custody connects the object to an instruction, a responsible office, and an authorized encounter.", "管理保管が、物体と指示、責任部門、承認された対話を結びます。")]],
-  shingen: [["shingen", pair("Overview", "全体"), pair("TKI-20 Shingen. Arasaka's smart submachine-gun classification, presented without variant-specific performance figures.", "TKI-20シンゲン。個別モデルの性能値を付さず、アラサカのスマート・サブマシンガン分類を示します。")], ["shingen-detail", pair("Detail", "細部"), pair("The reconstructed industrial surface and smart-system housing. This is an illustrative product view, not a mechanism diagram.", "再構成した工業的な表面とスマートシステムの外装。機構図ではなく、製品の補足画像です。")], ["shingen-context", pair("Context", "運用環境"), pair("Equipment custody within a regional protective-services facility. Distribution and authorization remain separate responsibilities.", "地域警護施設内の装備管理。流通と承認は異なる責任として扱われます。")]],
-  yukimura: [["yukimura", pair("Overview", "全体"), pair("HJKE-11 Yukimura. A smart-pistol format distinct from the Shingen platform.", "HJKE-11ユキムラ。シンゲンとは異なる形式のスマート・ピストル。")], ["yukimura-detail", pair("Detail", "細部"), pair("A close reconstruction of the product's compact industrial form. No real-world operating procedure is implied.", "小型の工業的形状を再構成した接写。現実の操作手順を示すものではありません。")], ["yukimura-context", pair("Context", "運用環境"), pair("A retained equipment record accompanies a physical product beyond the showroom.", "展示を離れた製品にも、保管された装備記録が付随します。")]],
-  mikoshi: [["mikoshi-overview", pair("Infrastructure", "基盤"), pair("A reconstructed archive environment. Mikoshi retains constructs; Relic provides a distinct interface.", "再構成したアーカイブ環境。ミコシは構築体を保持し、Relicは別の接続機能を担います。")], ["mikoshi-detail", pair("Threshold", "境界"), pair("The maintenance boundary illustrates controlled access, not a disclosure of canonical internal security procedures.", "保守の境界によってアクセス管理を表現しています。公式の内部警備手順を開示するものではありません。")]],
+  relic: [
+    {
+      asset: "relic-hero",
+      name: pair("Overview", "外観全体"),
+      copy: pair(
+        "Relic 2.0 encased inside its fitted brushed-titanium custody chassis. Preserved personality constructs synchronize exclusively with verified Mikoshi vaults.",
+        "専用チタン製ケースに収められたRelic 2.0。保存された人格構築体は、認証済み神輿格納基盤とのみ暗号同期いたします。"
+      ),
+      pins: [
+        { x: 74, y: 42, label: pair("Cryo-Optic Core", "低温光導波コア"), readout: pair("Bio-polymer containment lumen housing 14T synaptic weights.", "14兆規模の神経重み付けを保持する生体ポリマー光格納室。") },
+        { x: 64, y: 58, label: pair("24k Neural Port", "24金神経端子"), readout: pair("1,024-pin direct cortical transfer bus with hardware parity lock.", "ハードウェア整合ロック付き1,024接点直結神経バス。") },
+      ],
+    },
+    {
+      asset: "relic-macro",
+      name: pair("Macro Bus", "接点・精密構造"),
+      copy: pair(
+        "Extreme macro inspection of the sapphire waveguide prism, recessed micro-fasteners, and 1,024-pin 24k gold neural bus.",
+        "サファイア光導波プリズム、埋め込みマイクロ締結具、および24金神経接点アレイの極限接写。"
+      ),
+      pins: [
+        { x: 50, y: 48, label: pair("Gold Pin Matrix", "金接点マトリクス"), readout: pair("Sub-micron zero-resistance neural contact array.", "サブミクロン精度の無抵抗神経接続ピン配列。") },
+        { x: 71, y: 36, label: pair("Sapphire Waveguide", "サファイア導波窓"), readout: pair("Optical verification prism for archive integrity handshakes.", "保管整合性ハンドシェイク専用の光学検証プリズム。") },
+      ],
+    },
+    {
+      asset: "relic-custody",
+      name: pair("Chain of Custody", "保管移送"),
+      copy: pair(
+        "Every transport outside Mikoshi custody vaults travels under gloved dual-officer custody and sealed granite counter verification.",
+        "神輿保管庫外への輸送は、必ず二名の専門管理官による手袋着用下での封印手続を経て執行されます。"
+      ),
+      pins: [
+        { x: 49, y: 55, label: pair("Dual-Custody Seal", "二重封印ケース"), readout: pair("Case transit remains logged across Regional Security & Asset Custody.", "ケース移送記録は保安部と資産管理部の双方で保全。") },
+      ],
+    },
+  ],
+  mikoshi: [
+    {
+      asset: "mikoshi-vault",
+      name: pair("Vault Hall", "格納主空間"),
+      copy: pair(
+        "Cathedral-scale obsidian containment columns isolated beneath raw concrete, cold optical light, and multi-layered black ICE defenses.",
+        "地下深くに並ぶ黒曜石光導柱群。物理隔絶と多層ブラックICE防衛網によりあらゆる干渉を遮断いたします。"
+      ),
+      pins: [
+        { x: 50, y: 74, label: pair("Observation Threshold", "監視用境界通路"), readout: pair("Glass bridge separates vault maintenance from core optical shafts.", "監視通路と中核格納柱を隔てる厳格な物理境界。") },
+        { x: 35, y: 34, label: pair("Optical Shaft 04", "第4光格納柱"), readout: pair("Redundant encrypted engram lattices mirrored to LEO Node-01.", "低軌道ノード01へ冗長ミラー同期される光格子記憶柱。") },
+      ],
+    },
+    {
+      asset: "mikoshi-threshold",
+      name: pair("Boundary Seal", "隔絶境界"),
+      copy: pair(
+        "Laser-etched structural glass and biometric crimson interlocks govern admission into individual monolith retention bays.",
+        "レーザー刻印強化ガラスと生体連動インターロックが、各格納モノリス区画への立ち入りを統制いたします。"
+      ),
+      pins: [
+        { x: 48, y: 42, label: pair("Monolith Core", "単体格納モノリス"), readout: pair("Vibration-damped titanium collar isolating sovereign constructs.", "耐震チタン制振環により保護された中核格納ユニット。") },
+        { x: 85, y: 66, label: pair("Perimeter Interlock", "境界認証灯"), readout: pair("Direct Secretariat key required to disengage glass partition.", "ガラス隔壁の解錠にはグループ秘書室の発行鍵が必須。") },
+      ],
+    },
+  ],
+  cyberdeck: [
+    {
+      asset: "cyberdeck-mk5",
+      name: pair("Hardware Bay", "本体・筐体構造"),
+      copy: pair(
+        "Severe carbon-titanium chassis isolating eight quickhack daemon buffers behind sub-ambient thermal cooling fins.",
+        "8基のデーモン・バッファと低熱輻射冷却フィンを内蔵する炭素・チタン複合筐体。"
+      ),
+      pins: [
+        { x: 41, y: 63, label: pair("Neuro-Bus Pins", "神経直結端子"), readout: pair("Hardened 24k gold cortical port for zero-latency upload.", "低遅延通信を実現する硬化24金大脳皮質ポート。") },
+        { x: 64, y: 35, label: pair("Trace-Sever Channels", "追跡遮断光路"), readout: pair("Three crimson optical buffers scramble hostile telemetry.", "逆探知信号を即時遮断する三連深紅光バッファ。") },
+      ],
+    },
+    {
+      asset: "mikoshi-threshold",
+      name: pair("Fortress Perimeter", "要塞防衛運用"),
+      copy: pair(
+        "Deployed alongside Mikoshi and Counterintelligence teams to neutralize unauthorized data fortress probes before signature lock.",
+        "神輿および防諜部門の電脳要塞外郭に展開し、侵入探知前の無力化を遂行いたします。"
+      ),
+      pins: [
+        { x: 48, y: 46, label: pair("Sacrificial Fuse", "逆流遮断層"), readout: pair("Hardware fuse protects operator cortex from black-ICE backlash.", "術者の神経系をブラックICE逆流から護る物理遮断層。") },
+      ],
+    },
+  ],
+  "mantis-blades": [
+    {
+      asset: "mantis-blades",
+      name: pair("Articulation Bay", "多関節展開構造"),
+      copy: pair(
+        "Twin carbon-fiber forearm shells deploy curved Damascus-titanium blades in 0.14 seconds via hydraulic micro-linkages.",
+        "艶消し炭素繊維製前腕ユニットから、0.14秒で湾曲ダマスカス・チタン刃を展開固定いたします。"
+      ),
+      pins: [
+        { x: 44, y: 42, label: pair("Hydraulic Linkage", "油圧精密リンク"), readout: pair("Zero-play titanium micro-actuators lock blades under heavy shock.", "衝撃下でも一切の遊びを生じぬチタン製油圧機構。") },
+        { x: 65, y: 24, label: pair("Thermal Edge Channel", "熱制御刃背流路"), readout: pair("Recessed crimson thermal path maintains edge structural integrity.", "高負荷切断時の歪みを防ぐ深紅の熱制御流路。") },
+      ],
+    },
+    {
+      asset: "security-ops",
+      name: pair("Field Readiness", "要人警護配備"),
+      copy: pair(
+        "Subcutaneous concealment allows diplomatic protection squads to board secured AV transports unarmed until contact occurs.",
+        "皮下完全格納構造により、礼装警護要員が搭乗時・待機時の威圧感を排しつつ即応態勢を維持します。"
+      ),
+      pins: [
+        { x: 36, y: 52, label: pair("Close-Protection Squad", "要人警護班"), readout: pair("Silent deployment doctrine inside diplomatic or executive corridors.", "役員区画・外交施設内での発砲を排した静音制圧運用の要。") },
+      ],
+    },
+  ],
+  shingen: [
+    {
+      asset: "shingen-dark",
+      name: pair("Profile", "側面全体"),
+      copy: pair(
+        "TKI-20 Shingen in clean side profile: carbon-polymer bullpup chassis, urushi-red grip lock, and top-mounted smart rail.",
+        "TKI-20信玄側面全図。炭素複合ブルパップ機関部、漆赤グリップ認証部、スマート照準レールを統合。"
+      ),
+      pins: [
+        { x: 75, y: 36, label: pair("Smart Barrel Shroud", "スマート銃口部"), readout: pair("Optical transceiver steers fin-stabilized munitions in flight.", "無薬莢誘導弾へ飛翔中軌道指令を送る光学誘導部。") },
+        { x: 33, y: 61, label: pair("Urushi Grip Lock", "漆生体グリップ"), readout: pair("Biometric grip verification prevents unauthorized discharge.", "非認可者の誤射・奪取射撃を阻む生体認証機構。") },
+      ],
+    },
+    {
+      asset: "shingen-detail",
+      name: pair("Smart-Link Optics", "光学照準細部"),
+      copy: pair(
+        "Macro detail of the forward smart-link tracking aperture, recessed crimson rangefinder glass, and vented micro-gyro muzzle.",
+        "前部スマートリンク光学追尾開口部、深紅測距ガラス、マイクロジャイロ銃口の精密接写。"
+      ),
+      pins: [
+        { x: 58, y: 48, label: pair("Laser Rangefinder", "深紅測距レンズ"), readout: pair("Continuous multi-target acquisition across 24° tracking cone.", "24度視界内の複数目標を同時追尾ロック。") },
+        { x: 24, y: 54, label: pair("Micro-Gyro Muzzle", "誘導銃口アセンブリ"), readout: pair("Imparts terminal telemetry signature upon bullet exit.", "発射瞬間に誘導弾頭へ目標座標を送信。") },
+      ],
+    },
+  ],
+  yukimura: [
+    {
+      asset: "yukimura-dark",
+      name: pair("Profile", "側面全体"),
+      copy: pair(
+        "HJKE-11 Yukimura smart pistol combining squared forward optical housing with a low-snag gunmetal executive frame.",
+        "HJKE-11幸村側面全図。角型前部光学シュラウドと礼装携行に適したガンメタル筐体を融合。"
+      ),
+      pins: [
+        { x: 64, y: 32, label: pair("Vented Optic Shroud", "角型放熱照準部"), readout: pair("Tracks agile targets while shedding burst heat load.", "連続バースト射撃時の発熱を逃がす放熱誘導シュラウド。") },
+        { x: 32, y: 58, label: pair("Palm Verification", "掌紋認証グリップ"), readout: pair("Sub-dermal biometric lock binds pistol to assigned operative.", "専任警護官の掌紋・生体鍵に直結。") },
+      ],
+    },
+    {
+      asset: "security-ops",
+      name: pair("Protection Standard", "警護携行運用"),
+      copy: pair(
+        "Standard sidearm across Arasaka diplomatic protection squads deploying by armored AV between Tokyo and Night City.",
+        "東京・ナイトシティ間を移動する装甲AV警護隊の制式携帯拳銃として配備されております。"
+      ),
+      pins: [
+        { x: 56, y: 58, label: pair("AV Escort Detail", "AV随行警護"), readout: pair("Issued with encrypted armory telemetry tags.", "全挺が武器庫追跡タグにより管理。") },
+      ],
+    },
+  ],
+  masamune: [
+    {
+      asset: "masamune-dark",
+      name: pair("Profile", "側面全体"),
+      copy: pair(
+        "HJSH-18 Masamune power assault rifle built around a rigid monolithic carbon-titanium chassis and crimson selector.",
+        "HJSH-18正宗パワー・アサルトライフル。一体型炭素・チタン機関部により長距離3点バーストを高精度化。"
+      ),
+      pins: [
+        { x: 52, y: 26, label: pair("Stepped Top Rail", "全通拡張レール"), readout: pair("Direct lock interface for tactical ballistic optics and HUD link.", "各種光学照準器およびヘルメットHUD連携用レール。") },
+        { x: 43, y: 52, label: pair("3-Round Burst Selector", "3点バースト切替"), readout: pair("High-cyclic burst compresses three armor-piercing impacts.", "反動到達前に3発を同一点へ撃ち込む高速切替機構。") },
+      ],
+    },
+    {
+      asset: "night-city-tower",
+      name: pair("Perimeter Garrison", "拠点防衛配備"),
+      copy: pair(
+        "Primary long-arm of Night City Annex gates, offshore loading halls, and Kujira security battalions.",
+        "ナイトシティ臨海拠点および空母「鯨」防衛大隊の主力小銃として運用されます。"
+      ),
+      pins: [
+        { x: 76, y: 68, label: pair("Loading Hall Guard", "荷受け防衛班"), readout: pair("Assigned per shift roster under Regional Security command.", "地域保安部の交代勤務台帳に基づき支給。") },
+      ],
+    },
+  ],
+  kenshin: [
+    {
+      asset: "kenshin-dark",
+      name: pair("Profile", "側面全体"),
+      copy: pair(
+        "JKE-X2 Kenshin electromagnetic tech pistol exposing twin recessed copper induction rail channels inside a titanium slide.",
+        "JKE-X2謙信テック・ピストル。二条の銅製電磁誘導レールをチタン放熱遊底に内蔵。"
+      ),
+      pins: [
+        { x: 64, y: 36, label: pair("Twin Induction Rails", "二条電磁誘導レール"), readout: pair("Accelerates penetrator cores directly through reinforced cover.", "高蓄電パルスにより遮蔽物越しの目標を貫通制圧。") },
+        { x: 28, y: 42, label: pair("Capacitor Indicator", "蓄電状態表示灯"), readout: pair("Crimson optical indicator confirms full rail charge cycle.", "満充電状態を示す深紅の光学表示点。") },
+      ],
+    },
+    {
+      asset: "counterintel-office",
+      name: pair("Special Seal Custody", "防諜封印保管"),
+      copy: pair(
+        "Issued selectively under Counterintelligence sealing protocols rather than general corporate patrol rosters.",
+        "一般巡回警備には支給されず、防諜部の特別封印承認下でのみ出庫されます。"
+      ),
+      pins: [
+        { x: 54, y: 78, label: pair("Retention Docket", "出庫封印台帳"), readout: pair("Post-shift diagnostics mandatory every 500 rail cycles.", "500射撃周期ごとに分解点検記録を義務化。") },
+      ],
+    },
+  ],
 };
 
-// All institutional offices and facilities below are project fiction.
+// Semantic typed entity registry powering the Tokyo Authority Directory & institutional graph.
 export const institutionalEntities = [
-  { id: "group-secretariat", type: "office", page: "organization", anchor: "office-1", name: pair("Group Secretariat", "グループ事務局") },
-  { id: "regional-counsel", type: "office", page: "organization", anchor: "office-2", name: pair("Regional Counsel", "地域法務") },
-  { id: "financial-relationships", type: "office", page: "organization", anchor: "office-3", name: pair("Financial Relationships", "金融関係室") },
-  { id: "regional-security", type: "office", page: "organization", anchor: "office-4", name: pair("Regional Security & Archive Operations", "地域警備・アーカイブ運用") },
-  { id: "tokyo-concourse", type: "facility", page: "tokyo-operations", anchor: "location-1", name: pair("Headquarters concourse", "本社コンコース") },
-  { id: "regional-annex", type: "facility", page: "night-city-operations", anchor: "location-1", name: pair("Night City regional annex", "ナイトシティ地域別館") },
-  { id: "NC-0417", type: "case", page: "archive", anchor: "NC-0417", name: pair("The cost of continuity", "継承の代償") },
-  { id: "NC-1102", type: "case", page: "archive", anchor: "NC-1102", name: pair("The regional transition", "地域の移行") }
+  { id: "office-secretariat", type: "office", page: "organization", anchor: "office-secretariat", name: pair("Group Secretariat", "グループ秘書室") },
+  { id: "office-counsel", type: "office", page: "organization", anchor: "office-counsel", name: pair("Regional Counsel", "北米法務部") },
+  { id: "office-asset-custody", type: "office", page: "organization", anchor: "office-asset-custody", name: pair("Asset & Client Custody", "資産管理部（荒坂銀行）") },
+  { id: "office-security", type: "office", page: "organization", anchor: "office-security", name: pair("Regional Security", "地域保安部") },
+  { id: "office-archive", type: "office", page: "organization", anchor: "office-archive", name: pair("Archive Operations", "神輿保管運用室") },
+  { id: "office-counterintel", type: "office", page: "organization", anchor: "office-counterintel", name: pair("Counterintelligence & Records", "防諜部・文書管理室") },
+  { id: "tokyo-concourse", type: "facility", page: "tokyo-operations", anchor: "location-tokyo-concourse", name: pair("Tokyo HQ Concourse", "東京本社アトリウム") },
+  { id: "night-city-annex", type: "facility", page: "night-city-operations", anchor: "location-nc-annex", name: pair("Night City Waterfront Annex", "ナイトシティ臨海別館") },
+  { id: "orbital-node-01", type: "facility", page: "orbital-operations", anchor: "location-orbital-node", name: pair("Orbital Node-01 & Kujira", "低軌道ノード01・空母鯨") },
+  { id: "NC-0417", type: "case", page: "archive", anchor: "NC-0417", name: pair("The Cost of Continuity", "継承の代償") },
+  { id: "NC-1102", type: "case", page: "archive", anchor: "NC-1102", name: pair("The Regional Transition", "地域の移行") },
+  { id: "NC-1189", type: "case", page: "archive", anchor: "NC-1189", name: pair("Post-Restoration Loyalty Review", "再興期適格審査") },
 ];
-export const institutionalEdges = [
-  ["group-secretariat", "institutional-review", "issues"],
-  ["regional-counsel", "institutional-review", "reviews-scope"],
-  ["financial-relationships", "asset-succession", "issues"],
-  ["regional-security", "territorial-access", "issues"],
-  ["tokyo-concourse", "group-secretariat", "situates"],
-  ["regional-annex", "territorial-access", "subject-of"],
-  ["NC-1102", "asset-succession", "contains"],
-  ["NC-1102", "territorial-access", "contains"],
-  ["NC-1102", "institutional-review", "contains"],
-  ...["client-intake", "access-review", "identity-assessment", "succession-directive", "case-disposition"].map(id => ["NC-0417", id, "contains"])
-].map(([from, to, relationship]) => ({ from, to, relationship }));
 
-// Build-time relationships power ordinary links and search, not a simulated network.
+export const institutionalEdges = [
+  ["office-secretariat", "succession-directive", "issues", pair("Issues directive", "指令発出")],
+  ["office-secretariat", "institutional-review", "issues", pair("Closes review", "審査終結")],
+  ["office-secretariat", "personnel-disposition", "issues", pair("Issues disposition", "処置確定")],
+  ["office-counsel", "access-review", "reviews-scope", pair("Reviews legal scope", "法務範囲精査")],
+  ["office-counsel", "institutional-review", "reviews-scope", pair("Retains disputed scope", "例外範囲保持")],
+  ["office-asset-custody", "asset-succession", "issues", pair("Accepts asset schedule", "資産台帳受理")],
+  ["office-asset-custody", "case-disposition", "retains", pair("Verifies estate ledger", "信託口座保全")],
+  ["office-security", "territorial-access", "enforces", pair("Enforces gate boundary", "境界通行執行")],
+  ["office-security", "clearance-revocation", "enforces", pair("Suspends credential", "資格証停止執行")],
+  ["office-archive", "access-review", "retains", pair("Retains Mikoshi construct", "神輿保管維持")],
+  ["office-counterintel", "loyalty-intake", "issues", pair("Opens vetting docket", "適格監査起票")],
+  ["office-counterintel", "case-disposition", "retains", pair("Seals final docket", "最終記録封印")],
+  ["tokyo-concourse", "office-secretariat", "situates", pair("Houses headquarters", "本社中枢所在")],
+  ["night-city-annex", "territorial-access", "subject-of", pair("Subject of gate report", "報告対象施設")],
+  ["orbital-node-01", "succession-directive", "subject-of", pair("Governed by mandate", "特別委任管轄")],
+  ["NC-0417", "client-intake", "contains", pair("Day +0 Intake", "第0日 登録")],
+  ["NC-0417", "access-review", "contains", pair("Day +18 Access", "第18日 審査")],
+  ["NC-0417", "identity-assessment", "contains", pair("Day +26 Assessment", "第26日 評価")],
+  ["NC-0417", "succession-directive", "contains", pair("Day +31 Directive", "第31日 指令")],
+  ["NC-0417", "case-disposition", "contains", pair("Day +44 Disposition", "第44日 終結")],
+  ["NC-1102", "asset-succession", "contains", pair("Day +0 Asset Packet", "第0日 移管")],
+  ["NC-1102", "territorial-access", "contains", pair("Day +1 Gate Report", "第1日 境界")],
+  ["NC-1102", "institutional-review", "contains", pair("Day +7 Review", "第7日 統括")],
+  ["NC-1189", "loyalty-intake", "contains", pair("Day +0 Vetting", "第0日 起票")],
+  ["NC-1189", "clearance-revocation", "contains", pair("Day +4 Suspension", "第4日 停止")],
+  ["NC-1189", "personnel-disposition", "contains", pair("Day +11 Disposition", "第11日 終結")],
+];
+
+export const authorityScenarios = [
+  {
+    id: "asset-transfer",
+    label: pair("Asset Transfer", "地域資産移管"),
+    question: pair(
+      "Who signs a regional facility transfer — and who leaves the maintenance crew outside the gate?",
+      "誰が地域拠点移管に署名し、誰が保守要員をゲート外に留め置くのか。"
+    ),
+    issuer: "office-asset-custody",
+    reviewer: "office-counsel",
+    enforcer: "office-security",
+    recordId: "asset-succession",
+    secondaryRecordId: "territorial-access",
+    summary: pair(
+      "Asset Custody closes property title on Day +0 without renewing contractor badges. Regional Security executes only verified turnstile orders on Day +1. Group Secretariat closes the review on Day +7.",
+      "資産管理部は第0日に資産移管を完了させますが、委託先資格証の更新権は持ちません。地域保安部は有効指令なき職員通行を第1日に遮断し、グループ秘書室は第7日に審査を終結いたします。"
+    ),
+  },
+  {
+    id: "construct-release",
+    label: pair("Construct Release", "構築体外部出庫"),
+    question: pair(
+      "Can a family's recognition or a construct's voice authorize removal from Mikoshi custody?",
+      "家族による認識や構築体自身の要望によって、神輿からの外部引き渡しは認められるのか。"
+    ),
+    issuer: "office-archive",
+    reviewer: "office-counsel",
+    enforcer: "office-secretariat",
+    recordId: "access-review",
+    secondaryRecordId: "succession-directive",
+    summary: pair(
+      "Archive Operations retains the construct index; Bio-Neural Research confirms contextual recall; Group Secretariat rules that sovereign restoration belongs strictly to executive mandate, not private contracts.",
+      "神輿保管運用室が格納権を保持し、研究部門は文脈想起を確認しますが、最終権限を持つグループ秘書室は、主権的復帰と一般商用契約を峻別し外部引き渡しを却下いたします。"
+    ),
+  },
+  {
+    id: "facility-access",
+    label: pair("Facility Access", "施設境界通行"),
+    question: pair(
+      "Why can an armored cargo bay operate at full capacity while the adjacent pedestrian door remains locked?",
+      "なぜ装甲荷受け口が完全稼働する一方で、隣接する職員用ゲートは閉鎖され続けるのか。"
+    ),
+    issuer: "office-secretariat",
+    reviewer: "office-counsel",
+    enforcer: "office-security",
+    recordId: "territorial-access",
+    secondaryRecordId: "institutional-review",
+    summary: pair(
+      "Cargo schedules and pedestrian clearances occupy separate legal ledgers. Familiar workers holding legacy badges cannot enter until an identified authorizing desk registers their roster.",
+      "貨物輸送台帳と職員通行台帳は異なる法務記録に属します。どれほど熟知された作業員であっても、正当な責任部門による新規登録がなされぬ限り、保安部はゲートを開放いたしません。"
+    ),
+  },
+  {
+    id: "loyalty-review",
+    label: pair("Loyalty Review", "再興期適格監査"),
+    question: pair(
+      "What remains in the record when a senior liaison's Restoration Year 1 clearance is revoked?",
+      "幹部連絡官の再興期適格審査により資格が剥奪された際、社内記録には何が残されるのか。"
+    ),
+    issuer: "office-counterintel",
+    reviewer: "office-security",
+    enforcer: "office-secretariat",
+    recordId: "loyalty-intake",
+    secondaryRecordId: "personnel-disposition",
+    summary: pair(
+      "Counterintelligence logs historical routing keys; Regional Security deactivates Floor 140 elevator privileges at 04:12; Group Secretariat issues final separation without severance correspondence.",
+      "防諜部が中断期の決裁ログを保全し、地域保安部が04時12分に役員階権限を停止し、グループ秘書室が退職通知不要の任用終了を発令いたします。"
+    ),
+  },
+];
+
+// Contextual connections rendered with explicit edge semantics on each page.
 export const connections = {
-  home: ["organization", "tokyo-operations", "night-city-operations"],
-  company: ["organization", "tokyo-operations", "institutional-review"],
-  businesses: ["organization", "night-city-operations"],
-  security: ["night-city-operations", "territorial-access", "institutional-review"],
-  banking: ["organization", "asset-succession", "case-disposition"],
-  technology: ["tokyo-operations", "engram-technology", "identity-assessment"],
-  contact: ["tokyo-operations", "night-city-operations", "organization"],
-  relic: ["mikoshi", "client-intake", "organization"],
-  mikoshi: ["relic", "access-review", "tokyo-operations"],
-  shingen: ["security", "night-city-operations", "yukimura"],
-  yukimura: ["security", "night-city-operations", "shingen"],
-  research: ["identity-assessment", "tokyo-operations", "technology"],
-  "engram-technology": ["identity-assessment", "succession-directive", "organization"],
-  products: ["technology", "security", "organization"],
-  "asset-succession": ["banking", "organization", "night-city-operations"],
-  "territorial-access": ["security", "night-city-operations", "asset-succession"],
-  "institutional-review": ["organization", "night-city-operations", "succession-directive"],
-  "client-intake": ["relic", "banking"], "access-review": ["mikoshi", "organization"],
-  "identity-assessment": ["research", "technology"], "succession-directive": ["company", "organization"],
-  "case-disposition": ["banking", "institutional-review"],
+  home: ["products", "engram-technology", "newsroom", "archive"],
+  businesses: ["security", "banking", "technology", "organization"],
+  security: ["shingen", "yukimura", "masamune", "kenshin", "night-city-operations", "territorial-access"],
+  banking: ["organization", "asset-succession", "case-disposition", "newsroom"],
+  technology: ["relic", "mikoshi", "cyberdeck", "mantis-blades", "engram-technology"],
+  products: ["relic", "mikoshi", "shingen", "engram-technology"],
+  relic: ["mikoshi", "engram-technology", "client-intake", "access-review"],
+  mikoshi: ["relic", "engram-technology", "access-review", "identity-assessment"],
+  cyberdeck: ["mikoshi", "kenshin", "clearance-revocation", "organization"],
+  "mantis-blades": ["security", "yukimura", "shingen", "tokyo-operations"],
+  shingen: ["yukimura", "masamune", "security", "night-city-operations"],
+  yukimura: ["shingen", "kenshin", "security", "tokyo-operations"],
+  masamune: ["shingen", "kenshin", "night-city-operations", "territorial-access"],
+  kenshin: ["masamune", "cyberdeck", "loyalty-intake", "security"],
+  research: ["engram-technology", "relic", "mikoshi", "identity-assessment"],
+  "engram-technology": ["relic", "mikoshi", "identity-assessment", "succession-directive"],
+  company: ["organization", "newsroom", "tokyo-operations", "succession-directive"],
+  newsroom: ["company", "orbital-operations", "night-city-operations", "personnel-disposition"],
+  operations: ["tokyo-operations", "night-city-operations", "orbital-operations", "organization"],
+  archive: ["client-intake", "asset-succession", "loyalty-intake"],
+  about: ["home", "company", "archive"],
 };

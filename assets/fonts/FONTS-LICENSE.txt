@@ -1,0 +1,7 @@
+Self-hosted web fonts in this directory are licensed under the SIL Open Font License, Version 1.1 (OFL-1.1):
+
+- Chakra Petch (Noppasin / Cadson Demak) — SIL Open Font License 1.1
+- IBM Plex Sans & IBM Plex Mono (IBM Corp.) — SIL Open Font License 1.1
+- Shippori Mincho (FONTDASU / Shingo) — SIL Open Font License 1.1
+
+Font binaries (WOFF2) were retrieved from Google Fonts for local self-hosting without third-party runtime font requests.

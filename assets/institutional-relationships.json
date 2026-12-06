@@ -15,8 +15,8 @@
       "type": "businesses",
       "route": "/businesses/",
       "name": {
-        "en": "Businesses",
-        "ja": "事業紹介"
+        "en": "Divisions",
+        "ja": "事業部門"
       }
     },
     {
@@ -42,8 +42,8 @@
       "type": "businesses",
       "route": "/businesses/technology/",
       "name": {
-        "en": "Advanced Technology",
-        "ja": "先端技術"
+        "en": "Bio-Neural & Technology",
+        "ja": "生体神経・先端技術"
       }
     },
     {
@@ -51,8 +51,8 @@
       "type": "products",
       "route": "/products/",
       "name": {
-        "en": "Products",
-        "ja": "製品"
+        "en": "Platforms",
+        "ja": "製品・兵器"
       }
     },
     {
@@ -60,8 +60,8 @@
       "type": "products",
       "route": "/products/relic/",
       "name": {
-        "en": "Relic",
-        "ja": "Relic"
+        "en": "Relic 2.0",
+        "ja": "Relic 2.0"
       }
     },
     {
@@ -70,7 +70,25 @@
       "route": "/products/mikoshi/",
       "name": {
         "en": "Mikoshi",
-        "ja": "ミコシ"
+        "ja": "神輿"
+      }
+    },
+    {
+      "id": "cyberdeck",
+      "type": "products",
+      "route": "/products/cyberdeck/",
+      "name": {
+        "en": "Arasaka Mk.5 Shadow",
+        "ja": "荒坂 Mk.5 シャドウ"
+      }
+    },
+    {
+      "id": "mantis-blades",
+      "type": "products",
+      "route": "/products/mantis-blades/",
+      "name": {
+        "en": "Arasaka Mantis Blades",
+        "ja": "荒坂マンティス・ブレード"
       }
     },
     {
@@ -78,8 +96,8 @@
       "type": "products",
       "route": "/products/shingen/",
       "name": {
-        "en": "Shingen",
-        "ja": "シンゲン"
+        "en": "TKI-20 Shingen",
+        "ja": "TKI-20 信玄"
       }
     },
     {
@@ -87,8 +105,26 @@
       "type": "products",
       "route": "/products/yukimura/",
       "name": {
-        "en": "Yukimura",
-        "ja": "ユキムラ"
+        "en": "HJKE-11 Yukimura",
+        "ja": "HJKE-11 幸村"
+      }
+    },
+    {
+      "id": "masamune",
+      "type": "products",
+      "route": "/products/masamune/",
+      "name": {
+        "en": "HJSH-18 Masamune",
+        "ja": "HJSH-18 正宗"
+      }
+    },
+    {
+      "id": "kenshin",
+      "type": "products",
+      "route": "/products/kenshin/",
+      "name": {
+        "en": "JKE-X2 Kenshin",
+        "ja": "JKE-X2 謙信"
       }
     },
     {
@@ -97,7 +133,7 @@
       "route": "/research/",
       "name": {
         "en": "Research",
-        "ja": "研究"
+        "ja": "先端研究"
       }
     },
     {
@@ -105,8 +141,8 @@
       "type": "research",
       "route": "/research/engram-technology/",
       "name": {
-        "en": "Engram technology",
-        "ja": "エングラム技術"
+        "en": "Secure Your Soul",
+        "ja": "魂の継承"
       }
     },
     {
@@ -119,12 +155,57 @@
       }
     },
     {
-      "id": "contact",
-      "type": "contact",
-      "route": "/contact/",
+      "id": "organization",
+      "type": "institution",
+      "route": "/company/organization/",
+      "name": {
+        "en": "Organization & Authority",
+        "ja": "組織・決裁権限体系"
+      }
+    },
+    {
+      "id": "newsroom",
+      "type": "company",
+      "route": "/company/newsroom/",
+      "name": {
+        "en": "Dispatches & IR",
+        "ja": "公式発表・IR"
+      }
+    },
+    {
+      "id": "operations",
+      "type": "operations",
+      "route": "/operations/",
       "name": {
         "en": "Global Operations",
-        "ja": "グローバル拠点"
+        "ja": "世界拠点"
+      }
+    },
+    {
+      "id": "tokyo-operations",
+      "type": "institution",
+      "route": "/operations/tokyo/",
+      "name": {
+        "en": "Tokyo Headquarters",
+        "ja": "東京本社"
+      }
+    },
+    {
+      "id": "night-city-operations",
+      "type": "institution",
+      "route": "/operations/night-city/",
+      "name": {
+        "en": "Night City",
+        "ja": "ナイトシティ拠点"
+      }
+    },
+    {
+      "id": "orbital-operations",
+      "type": "institution",
+      "route": "/operations/orbital/",
+      "name": {
+        "en": "Orbital & Maritime Command",
+        "ja": "軌道・外洋統合司令"
       }
     },
     {
@@ -133,7 +214,7 @@
       "route": "/archive/",
       "name": {
         "en": "Archive",
-        "ja": "アーカイブ"
+        "ja": "極秘アーカイブ"
       }
     },
     {
@@ -151,7 +232,7 @@
       "route": "/archive/access-review/",
       "name": {
         "en": "Construct Access Review",
-        "ja": "構築体アクセス審査"
+        "ja": "構築体アクセス審査記録"
       }
     },
     {
@@ -160,7 +241,7 @@
       "route": "/archive/identity-assessment/",
       "name": {
         "en": "Identity Assessment",
-        "ja": "本人性評価"
+        "ja": "本人性技術評価記録"
       }
     },
     {
@@ -169,7 +250,7 @@
       "route": "/archive/succession-directive/",
       "name": {
         "en": "Executive Succession Directive",
-        "ja": "経営継承指令"
+        "ja": "経営継承指令書"
       }
     },
     {
@@ -178,34 +259,7 @@
       "route": "/archive/case-disposition/",
       "name": {
         "en": "Case Disposition",
-        "ja": "案件処理記録"
-      }
-    },
-    {
-      "id": "organization",
-      "type": "institution",
-      "route": "/company/organization/",
-      "name": {
-        "en": "Organization & authority",
-        "ja": "組織と権限"
-      }
-    },
-    {
-      "id": "tokyo-operations",
-      "type": "institution",
-      "route": "/operations/tokyo/",
-      "name": {
-        "en": "Tokyo",
-        "ja": "東京"
-      }
-    },
-    {
-      "id": "night-city-operations",
-      "type": "institution",
-      "route": "/operations/night-city/",
-      "name": {
-        "en": "Night City",
-        "ja": "ナイトシティ"
+        "ja": "案件最終処理記録"
       }
     },
     {
@@ -223,7 +277,7 @@
       "route": "/archive/territorial-access/",
       "name": {
         "en": "Territorial Access Report",
-        "ja": "施設アクセス報告書"
+        "ja": "施設境界アクセス報告書"
       }
     },
     {
@@ -232,53 +286,113 @@
       "route": "/archive/institutional-review/",
       "name": {
         "en": "Institutional Review",
-        "ja": "組織審査記録"
+        "ja": "組織統括審査記録"
       }
     },
     {
-      "id": "group-secretariat",
+      "id": "loyalty-intake",
+      "type": "record",
+      "route": "/archive/loyalty-intake/",
+      "name": {
+        "en": "Restoration Loyalty Intake",
+        "ja": "再興期適格審査起票"
+      }
+    },
+    {
+      "id": "clearance-revocation",
+      "type": "record",
+      "route": "/archive/clearance-revocation/",
+      "name": {
+        "en": "Clearance Suspension Log",
+        "ja": "認証資格停止記録"
+      }
+    },
+    {
+      "id": "personnel-disposition",
+      "type": "record",
+      "route": "/archive/personnel-disposition/",
+      "name": {
+        "en": "Final Personnel Disposition",
+        "ja": "人事最終処置記録"
+      }
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "route": "/about/",
+      "name": {
+        "en": "About & Provenance",
+        "ja": "出典・制作情報"
+      }
+    },
+    {
+      "id": "office-secretariat",
       "type": "office",
       "page": "organization",
-      "anchor": "office-1",
+      "anchor": "office-secretariat",
       "name": {
         "en": "Group Secretariat",
-        "ja": "グループ事務局"
+        "ja": "グループ秘書室"
       },
       "route": "/company/organization/",
       "provenance": "project-fiction"
     },
     {
-      "id": "regional-counsel",
+      "id": "office-counsel",
       "type": "office",
       "page": "organization",
-      "anchor": "office-2",
+      "anchor": "office-counsel",
       "name": {
         "en": "Regional Counsel",
-        "ja": "地域法務"
+        "ja": "北米法務部"
       },
       "route": "/company/organization/",
       "provenance": "project-fiction"
     },
     {
-      "id": "financial-relationships",
+      "id": "office-asset-custody",
       "type": "office",
       "page": "organization",
-      "anchor": "office-3",
+      "anchor": "office-asset-custody",
       "name": {
-        "en": "Financial Relationships",
-        "ja": "金融関係室"
+        "en": "Asset & Client Custody",
+        "ja": "資産管理部（荒坂銀行）"
       },
       "route": "/company/organization/",
       "provenance": "project-fiction"
     },
     {
-      "id": "regional-security",
+      "id": "office-security",
       "type": "office",
       "page": "organization",
-      "anchor": "office-4",
+      "anchor": "office-security",
       "name": {
-        "en": "Regional Security & Archive Operations",
-        "ja": "地域警備・アーカイブ運用"
+        "en": "Regional Security",
+        "ja": "地域保安部"
+      },
+      "route": "/company/organization/",
+      "provenance": "project-fiction"
+    },
+    {
+      "id": "office-archive",
+      "type": "office",
+      "page": "organization",
+      "anchor": "office-archive",
+      "name": {
+        "en": "Archive Operations",
+        "ja": "神輿保管運用室"
+      },
+      "route": "/company/organization/",
+      "provenance": "project-fiction"
+    },
+    {
+      "id": "office-counterintel",
+      "type": "office",
+      "page": "organization",
+      "anchor": "office-counterintel",
+      "name": {
+        "en": "Counterintelligence & Records",
+        "ja": "防諜部・文書管理室"
       },
       "route": "/company/organization/",
       "provenance": "project-fiction"
@@ -287,24 +401,36 @@
       "id": "tokyo-concourse",
       "type": "facility",
       "page": "tokyo-operations",
-      "anchor": "location-1",
+      "anchor": "location-tokyo-concourse",
       "name": {
-        "en": "Headquarters concourse",
-        "ja": "本社コンコース"
+        "en": "Tokyo HQ Concourse",
+        "ja": "東京本社アトリウム"
       },
       "route": "/operations/tokyo/",
       "provenance": "project-fiction"
     },
     {
-      "id": "regional-annex",
+      "id": "night-city-annex",
       "type": "facility",
       "page": "night-city-operations",
-      "anchor": "location-1",
+      "anchor": "location-nc-annex",
       "name": {
-        "en": "Night City regional annex",
-        "ja": "ナイトシティ地域別館"
+        "en": "Night City Waterfront Annex",
+        "ja": "ナイトシティ臨海別館"
       },
       "route": "/operations/night-city/",
+      "provenance": "project-fiction"
+    },
+    {
+      "id": "orbital-node-01",
+      "type": "facility",
+      "page": "orbital-operations",
+      "anchor": "location-orbital-node",
+      "name": {
+        "en": "Orbital Node-01 & Kujira",
+        "ja": "低軌道ノード01・空母鯨"
+      },
+      "route": "/operations/orbital/",
       "provenance": "project-fiction"
     },
     {
@@ -313,7 +439,7 @@
       "page": "archive",
       "anchor": "NC-0417",
       "name": {
-        "en": "The cost of continuity",
+        "en": "The Cost of Continuity",
         "ja": "継承の代償"
       },
       "route": "/archive/",
@@ -325,8 +451,20 @@
       "page": "archive",
       "anchor": "NC-1102",
       "name": {
-        "en": "The regional transition",
+        "en": "The Regional Transition",
         "ja": "地域の移行"
+      },
+      "route": "/archive/",
+      "provenance": "project-fiction"
+    },
+    {
+      "id": "NC-1189",
+      "type": "case",
+      "page": "archive",
+      "anchor": "NC-1189",
+      "name": {
+        "en": "Post-Restoration Loyalty Review",
+        "ja": "再興期適格審査"
       },
       "route": "/archive/",
       "provenance": "project-fiction"
@@ -335,17 +473,37 @@
   "edges": [
     {
       "from": "home",
-      "to": "organization",
+      "to": "products",
       "relationship": "contextual-link"
     },
     {
       "from": "home",
-      "to": "tokyo-operations",
+      "to": "engram-technology",
       "relationship": "contextual-link"
     },
     {
       "from": "home",
-      "to": "night-city-operations",
+      "to": "newsroom",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "home",
+      "to": "archive",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "businesses",
+      "to": "security",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "businesses",
+      "to": "banking",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "businesses",
+      "to": "technology",
       "relationship": "contextual-link"
     },
     {
@@ -354,8 +512,23 @@
       "relationship": "contextual-link"
     },
     {
-      "from": "businesses",
-      "to": "night-city-operations",
+      "from": "security",
+      "to": "shingen",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "security",
+      "to": "yukimura",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "security",
+      "to": "masamune",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "security",
+      "to": "kenshin",
       "relationship": "contextual-link"
     },
     {
@@ -366,11 +539,6 @@
     {
       "from": "security",
       "to": "territorial-access",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "security",
-      "to": "institutional-review",
       "relationship": "contextual-link"
     },
     {
@@ -389,8 +557,28 @@
       "relationship": "contextual-link"
     },
     {
+      "from": "banking",
+      "to": "newsroom",
+      "relationship": "contextual-link"
+    },
+    {
       "from": "technology",
-      "to": "tokyo-operations",
+      "to": "relic",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "technology",
+      "to": "mikoshi",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "technology",
+      "to": "cyberdeck",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "technology",
+      "to": "mantis-blades",
       "relationship": "contextual-link"
     },
     {
@@ -399,28 +587,33 @@
       "relationship": "contextual-link"
     },
     {
-      "from": "technology",
-      "to": "identity-assessment",
+      "from": "products",
+      "to": "relic",
       "relationship": "contextual-link"
     },
     {
       "from": "products",
-      "to": "technology",
+      "to": "mikoshi",
       "relationship": "contextual-link"
     },
     {
       "from": "products",
-      "to": "security",
+      "to": "shingen",
       "relationship": "contextual-link"
     },
     {
       "from": "products",
-      "to": "organization",
+      "to": "engram-technology",
       "relationship": "contextual-link"
     },
     {
       "from": "relic",
       "to": "mikoshi",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "relic",
+      "to": "engram-technology",
       "relationship": "contextual-link"
     },
     {
@@ -430,12 +623,17 @@
     },
     {
       "from": "relic",
-      "to": "organization",
+      "to": "access-review",
       "relationship": "contextual-link"
     },
     {
       "from": "mikoshi",
       "to": "relic",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "mikoshi",
+      "to": "engram-technology",
       "relationship": "contextual-link"
     },
     {
@@ -445,152 +643,197 @@
     },
     {
       "from": "mikoshi",
-      "to": "tokyo-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "shingen",
-      "to": "security",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "shingen",
-      "to": "night-city-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "shingen",
-      "to": "yukimura",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "yukimura",
-      "to": "security",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "yukimura",
-      "to": "night-city-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "yukimura",
-      "to": "shingen",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "research",
       "to": "identity-assessment",
       "relationship": "contextual-link"
     },
     {
-      "from": "research",
-      "to": "tokyo-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "research",
-      "to": "technology",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "engram-technology",
-      "to": "identity-assessment",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "engram-technology",
-      "to": "succession-directive",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "engram-technology",
-      "to": "organization",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "company",
-      "to": "organization",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "company",
-      "to": "tokyo-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "company",
-      "to": "institutional-review",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "contact",
-      "to": "tokyo-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "contact",
-      "to": "night-city-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "contact",
-      "to": "organization",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "client-intake",
-      "to": "relic",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "client-intake",
-      "to": "banking",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "access-review",
+      "from": "cyberdeck",
       "to": "mikoshi",
       "relationship": "contextual-link"
     },
     {
-      "from": "access-review",
+      "from": "cyberdeck",
+      "to": "kenshin",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "cyberdeck",
+      "to": "clearance-revocation",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "cyberdeck",
       "to": "organization",
       "relationship": "contextual-link"
     },
     {
-      "from": "identity-assessment",
-      "to": "research",
+      "from": "mantis-blades",
+      "to": "security",
       "relationship": "contextual-link"
     },
     {
-      "from": "identity-assessment",
-      "to": "technology",
+      "from": "mantis-blades",
+      "to": "yukimura",
       "relationship": "contextual-link"
     },
     {
-      "from": "succession-directive",
-      "to": "company",
+      "from": "mantis-blades",
+      "to": "shingen",
       "relationship": "contextual-link"
     },
     {
-      "from": "succession-directive",
+      "from": "mantis-blades",
+      "to": "tokyo-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "shingen",
+      "to": "yukimura",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "shingen",
+      "to": "masamune",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "shingen",
+      "to": "security",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "shingen",
+      "to": "night-city-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "yukimura",
+      "to": "shingen",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "yukimura",
+      "to": "kenshin",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "yukimura",
+      "to": "security",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "yukimura",
+      "to": "tokyo-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "masamune",
+      "to": "shingen",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "masamune",
+      "to": "kenshin",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "masamune",
+      "to": "night-city-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "masamune",
+      "to": "territorial-access",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "kenshin",
+      "to": "masamune",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "kenshin",
+      "to": "cyberdeck",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "kenshin",
+      "to": "loyalty-intake",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "kenshin",
+      "to": "security",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "research",
+      "to": "engram-technology",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "research",
+      "to": "relic",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "research",
+      "to": "mikoshi",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "research",
+      "to": "identity-assessment",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "engram-technology",
+      "to": "relic",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "engram-technology",
+      "to": "mikoshi",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "engram-technology",
+      "to": "identity-assessment",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "engram-technology",
+      "to": "succession-directive",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "company",
       "to": "organization",
       "relationship": "contextual-link"
     },
     {
-      "from": "case-disposition",
-      "to": "banking",
+      "from": "company",
+      "to": "newsroom",
       "relationship": "contextual-link"
     },
     {
-      "from": "case-disposition",
-      "to": "institutional-review",
+      "from": "company",
+      "to": "tokyo-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "company",
+      "to": "succession-directive",
       "relationship": "contextual-link"
     },
     {
       "from": "organization",
       "to": "company",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "organization",
+      "to": "newsroom",
       "relationship": "contextual-link"
     },
     {
@@ -619,6 +862,51 @@
       "relationship": "contextual-link"
     },
     {
+      "from": "organization",
+      "to": "personnel-disposition",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "newsroom",
+      "to": "company",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "newsroom",
+      "to": "orbital-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "newsroom",
+      "to": "night-city-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "newsroom",
+      "to": "personnel-disposition",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "operations",
+      "to": "tokyo-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "operations",
+      "to": "night-city-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "operations",
+      "to": "orbital-operations",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "operations",
+      "to": "organization",
+      "relationship": "contextual-link"
+    },
+    {
       "from": "tokyo-operations",
       "to": "organization",
       "relationship": "contextual-link"
@@ -626,6 +914,11 @@
     {
       "from": "tokyo-operations",
       "to": "company",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "tokyo-operations",
+      "to": "newsroom",
       "relationship": "contextual-link"
     },
     {
@@ -641,6 +934,11 @@
     {
       "from": "tokyo-operations",
       "to": "succession-directive",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "tokyo-operations",
+      "to": "loyalty-intake",
       "relationship": "contextual-link"
     },
     {
@@ -660,6 +958,11 @@
     },
     {
       "from": "night-city-operations",
+      "to": "masamune",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "night-city-operations",
       "to": "asset-succession",
       "relationship": "contextual-link"
     },
@@ -674,119 +977,298 @@
       "relationship": "contextual-link"
     },
     {
-      "from": "asset-succession",
-      "to": "banking",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "asset-succession",
-      "to": "organization",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "asset-succession",
-      "to": "night-city-operations",
-      "relationship": "contextual-link"
-    },
-    {
-      "from": "territorial-access",
+      "from": "orbital-operations",
       "to": "security",
       "relationship": "contextual-link"
     },
     {
-      "from": "territorial-access",
-      "to": "night-city-operations",
+      "from": "orbital-operations",
+      "to": "technology",
       "relationship": "contextual-link"
     },
     {
-      "from": "territorial-access",
-      "to": "asset-succession",
+      "from": "orbital-operations",
+      "to": "mikoshi",
       "relationship": "contextual-link"
     },
     {
-      "from": "institutional-review",
-      "to": "organization",
+      "from": "orbital-operations",
+      "to": "relic",
       "relationship": "contextual-link"
     },
     {
-      "from": "institutional-review",
-      "to": "night-city-operations",
+      "from": "orbital-operations",
+      "to": "newsroom",
       "relationship": "contextual-link"
     },
     {
-      "from": "institutional-review",
+      "from": "orbital-operations",
       "to": "succession-directive",
       "relationship": "contextual-link"
     },
     {
-      "from": "group-secretariat",
-      "to": "institutional-review",
-      "relationship": "issues"
+      "from": "archive",
+      "to": "client-intake",
+      "relationship": "contextual-link"
     },
     {
-      "from": "regional-counsel",
-      "to": "institutional-review",
-      "relationship": "reviews-scope"
-    },
-    {
-      "from": "financial-relationships",
+      "from": "archive",
       "to": "asset-succession",
-      "relationship": "issues"
+      "relationship": "contextual-link"
     },
     {
-      "from": "regional-security",
+      "from": "archive",
+      "to": "loyalty-intake",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "about",
+      "to": "home",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "about",
+      "to": "company",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "about",
+      "to": "archive",
+      "relationship": "contextual-link"
+    },
+    {
+      "from": "office-secretariat",
+      "to": "succession-directive",
+      "relationship": "issues",
+      "label": {
+        "en": "Issues directive",
+        "ja": "指令発出"
+      }
+    },
+    {
+      "from": "office-secretariat",
+      "to": "institutional-review",
+      "relationship": "issues",
+      "label": {
+        "en": "Closes review",
+        "ja": "審査終結"
+      }
+    },
+    {
+      "from": "office-secretariat",
+      "to": "personnel-disposition",
+      "relationship": "issues",
+      "label": {
+        "en": "Issues disposition",
+        "ja": "処置確定"
+      }
+    },
+    {
+      "from": "office-counsel",
+      "to": "access-review",
+      "relationship": "reviews-scope",
+      "label": {
+        "en": "Reviews legal scope",
+        "ja": "法務範囲精査"
+      }
+    },
+    {
+      "from": "office-counsel",
+      "to": "institutional-review",
+      "relationship": "reviews-scope",
+      "label": {
+        "en": "Retains disputed scope",
+        "ja": "例外範囲保持"
+      }
+    },
+    {
+      "from": "office-asset-custody",
+      "to": "asset-succession",
+      "relationship": "issues",
+      "label": {
+        "en": "Accepts asset schedule",
+        "ja": "資産台帳受理"
+      }
+    },
+    {
+      "from": "office-asset-custody",
+      "to": "case-disposition",
+      "relationship": "retains",
+      "label": {
+        "en": "Verifies estate ledger",
+        "ja": "信託口座保全"
+      }
+    },
+    {
+      "from": "office-security",
       "to": "territorial-access",
-      "relationship": "issues"
+      "relationship": "enforces",
+      "label": {
+        "en": "Enforces gate boundary",
+        "ja": "境界通行執行"
+      }
+    },
+    {
+      "from": "office-security",
+      "to": "clearance-revocation",
+      "relationship": "enforces",
+      "label": {
+        "en": "Suspends credential",
+        "ja": "資格証停止執行"
+      }
+    },
+    {
+      "from": "office-archive",
+      "to": "access-review",
+      "relationship": "retains",
+      "label": {
+        "en": "Retains Mikoshi construct",
+        "ja": "神輿保管維持"
+      }
+    },
+    {
+      "from": "office-counterintel",
+      "to": "loyalty-intake",
+      "relationship": "issues",
+      "label": {
+        "en": "Opens vetting docket",
+        "ja": "適格監査起票"
+      }
+    },
+    {
+      "from": "office-counterintel",
+      "to": "case-disposition",
+      "relationship": "retains",
+      "label": {
+        "en": "Seals final docket",
+        "ja": "最終記録封印"
+      }
     },
     {
       "from": "tokyo-concourse",
-      "to": "group-secretariat",
-      "relationship": "situates"
+      "to": "office-secretariat",
+      "relationship": "situates",
+      "label": {
+        "en": "Houses headquarters",
+        "ja": "本社中枢所在"
+      }
     },
     {
-      "from": "regional-annex",
+      "from": "night-city-annex",
       "to": "territorial-access",
-      "relationship": "subject-of"
+      "relationship": "subject-of",
+      "label": {
+        "en": "Subject of gate report",
+        "ja": "報告対象施設"
+      }
     },
     {
-      "from": "NC-1102",
-      "to": "asset-succession",
-      "relationship": "contains"
-    },
-    {
-      "from": "NC-1102",
-      "to": "territorial-access",
-      "relationship": "contains"
-    },
-    {
-      "from": "NC-1102",
-      "to": "institutional-review",
-      "relationship": "contains"
+      "from": "orbital-node-01",
+      "to": "succession-directive",
+      "relationship": "subject-of",
+      "label": {
+        "en": "Governed by mandate",
+        "ja": "特別委任管轄"
+      }
     },
     {
       "from": "NC-0417",
       "to": "client-intake",
-      "relationship": "contains"
+      "relationship": "contains",
+      "label": {
+        "en": "Day +0 Intake",
+        "ja": "第0日 登録"
+      }
     },
     {
       "from": "NC-0417",
       "to": "access-review",
-      "relationship": "contains"
+      "relationship": "contains",
+      "label": {
+        "en": "Day +18 Access",
+        "ja": "第18日 審査"
+      }
     },
     {
       "from": "NC-0417",
       "to": "identity-assessment",
-      "relationship": "contains"
+      "relationship": "contains",
+      "label": {
+        "en": "Day +26 Assessment",
+        "ja": "第26日 評価"
+      }
     },
     {
       "from": "NC-0417",
       "to": "succession-directive",
-      "relationship": "contains"
+      "relationship": "contains",
+      "label": {
+        "en": "Day +31 Directive",
+        "ja": "第31日 指令"
+      }
     },
     {
       "from": "NC-0417",
       "to": "case-disposition",
-      "relationship": "contains"
+      "relationship": "contains",
+      "label": {
+        "en": "Day +44 Disposition",
+        "ja": "第44日 終結"
+      }
+    },
+    {
+      "from": "NC-1102",
+      "to": "asset-succession",
+      "relationship": "contains",
+      "label": {
+        "en": "Day +0 Asset Packet",
+        "ja": "第0日 移管"
+      }
+    },
+    {
+      "from": "NC-1102",
+      "to": "territorial-access",
+      "relationship": "contains",
+      "label": {
+        "en": "Day +1 Gate Report",
+        "ja": "第1日 境界"
+      }
+    },
+    {
+      "from": "NC-1102",
+      "to": "institutional-review",
+      "relationship": "contains",
+      "label": {
+        "en": "Day +7 Review",
+        "ja": "第7日 統括"
+      }
+    },
+    {
+      "from": "NC-1189",
+      "to": "loyalty-intake",
+      "relationship": "contains",
+      "label": {
+        "en": "Day +0 Vetting",
+        "ja": "第0日 起票"
+      }
+    },
+    {
+      "from": "NC-1189",
+      "to": "clearance-revocation",
+      "relationship": "contains",
+      "label": {
+        "en": "Day +4 Suspension",
+        "ja": "第4日 停止"
+      }
+    },
+    {
+      "from": "NC-1189",
+      "to": "personnel-disposition",
+      "relationship": "contains",
+      "label": {
+        "en": "Day +11 Disposition",
+        "ja": "第11日 終結"
+      }
     }
   ]
 }
