@@ -36,7 +36,7 @@ class PageParser(HTMLParser):
             self.lang = a.get("lang", "")
         if tag == "h1":
             self.h1_count += 1
-        if tag == "form":
+        if tag == "form" and (a.get("method") != "dialog" or "action" in a):
             self.forms += 1
         if tag == "title":
             self.capture = "title"
@@ -56,6 +56,8 @@ class PageParser(HTMLParser):
                 self.assets.append(a["href"])
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+            if a.get("data-portrait"):
+                self.assets.append(a["data-portrait"])
             if "data-language-link" in a:
                 self.language_links[a["lang"]] = a["href"]
             if "footer-project-link" in a.get("class", "").split():
@@ -102,7 +104,7 @@ def main():
     actual = {
         str(p.relative_to(ROOT))
         for p in ROOT.rglob("index.html")
-        if not {".git", ".vercel", "node_modules"}.intersection(p.relative_to(ROOT).parts)
+        if not {".git", ".vercel", "node_modules", "test-results"}.intersection(p.relative_to(ROOT).parts)
     }
     check(actual == expected, f"Route coverage mismatch: {actual ^ expected}")
 

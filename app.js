@@ -31,30 +31,63 @@ window.matchMedia("(min-width: 1001px)").addEventListener("change", event => {
   if (event.matches) closeMenu();
 });
 
-// Live Telemetry Clock (Tokyo JST & Night City PST)
-const tyoEl = document.querySelector("[data-clock-tyo]");
-const ncEl = document.querySelector("[data-clock-nc]");
-if (tyoEl && ncEl && typeof Intl !== "undefined") {
-  const fmtTyo = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Tokyo",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
+// Keep the poster and ordinary film link usable without scripting.
+document.querySelectorAll("[data-film]").forEach(link => {
+  const dialog = link.nextElementSibling;
+  if (!dialog?.showModal) return;
+  const video = dialog.querySelector("video");
+  link.setAttribute("aria-haspopup","dialog");
+  link.addEventListener("click",event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    video.src = matchMedia("(orientation: portrait)").matches ? link.dataset.portrait : link.href;
+    dialog.showModal();
+    video.play().catch(()=>{}); // Native controls remain available when autoplay is blocked.
   });
-  const fmtNc = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "America/Los_Angeles",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
+  dialog.querySelector("[data-close-film]").onclick = () => dialog.close();
+  dialog.addEventListener("click",event => {
+    if (event.target === dialog) dialog.close();
   });
-  const updateClocks = () => {
-    const now = new Date();
-    tyoEl.textContent = `${fmtTyo.format(now)} JST`;
-    ncEl.textContent = `${fmtNc.format(now)} PST`;
-  };
-  updateClocks();
-  setInterval(updateClocks, 30000);
-}
+  dialog.addEventListener("close",()=>{
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    link.focus({preventScroll:true});
+  });
+});
+
+document.querySelectorAll("[data-scenes]").forEach(section => {
+  const frames = [...section.querySelectorAll("[data-scene]")];
+  const controls = section.querySelector(".scene-controls");
+  let index = 0;
+  function step(direction) {
+    index = (index + direction + frames.length) % frames.length;
+    const next = frames[index];
+    const template = next.querySelector("template");
+    if (template) template.replaceWith(template.content);
+    frames.forEach(frame => frame.hidden = frame !== next);
+    controls.querySelector("b").textContent = String(index + 1).padStart(2,"0");
+    controls.querySelector(".sr-only").textContent = next.querySelector("a").textContent;
+  }
+  controls.hidden=false;
+  controls.querySelectorAll("[data-step]").forEach(btn=>btn.onclick=()=>step(Number(btn.dataset.step)));
+  controls.addEventListener("keydown",event=>{
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  let start;
+  section.addEventListener("touchstart",e=>{
+    start = e.touches.length===1 && !e.target.closest("button, a, dialog") ? e.touches[0] : null;
+  },{passive:true});
+  section.addEventListener("touchend",e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX, dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6) step(dx<0?1:-1);
+    start=null;
+  },{passive:true});
+});
 
 // Viewport-triggered Katakana/Hex Decode
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -144,6 +177,9 @@ document.querySelectorAll("[data-inspection]").forEach(section => {
   initTablist(section, {
     tablistSelector: "[role=tablist]",
     panelSelector: ".inspection-view",
+    onSelect(index,tab,panel) {
+      section.querySelector("[data-schematic-toggle]").disabled = !panel.querySelector(".schematic-layer");
+    },
   });
   section.querySelectorAll(".inspection-view").forEach((view, i) => {
     const tab = section.querySelector(`#view-tab-${i}`);
@@ -157,8 +193,10 @@ document.querySelectorAll("[data-inspection]").forEach(section => {
     toggle.hidden = false;
     toggle.addEventListener("click", () => {
       const next = toggle.getAttribute("aria-pressed") !== "true";
+      if (!next && section.querySelector(".callout-pin:focus")) toggle.focus();
       toggle.setAttribute("aria-pressed", String(next));
       section.classList.toggle("is-schematic", next);
+      section.querySelectorAll(".schematic-layer").forEach(layer => layer.hidden = !next);
     });
   }
 
@@ -167,25 +205,10 @@ document.querySelectorAll("[data-inspection]").forEach(section => {
       const key = pinBtn.dataset.pin;
       const view = pinBtn.closest(".inspection-view");
       if (!view) return;
-      view.querySelectorAll("[data-pin]").forEach(b => b.classList.toggle("is-active", b.dataset.pin === key));
+      view.querySelectorAll("[data-pin]").forEach(b => { b.classList.toggle("is-active", b.dataset.pin === key); b.setAttribute("aria-pressed",String(b.dataset.pin===key)); });
       view.querySelectorAll("[data-pin-target]").forEach(li => li.classList.toggle("is-active", li.dataset.pinTarget === key));
     });
   });
-});
-
-// Engram Architecture Interactive Flow
-document.querySelectorAll("[data-engram-flow]").forEach(section => {
-  const nodes = [...section.querySelectorAll("[data-stage-node]")];
-  const controller = initTablist(section, {
-    tablistSelector: ".engram-stage-tabs",
-    panelSelector: ".engram-panel",
-    onSelect(index) {
-      nodes.forEach((g, i) => g.classList.toggle("is-active", i === index));
-    },
-  });
-  nodes.forEach((node, index) =>
-    node.addEventListener("click", () => controller?.select(index, false))
-  );
 });
 
 // Tokyo Authority Directory
@@ -217,39 +240,16 @@ document.querySelectorAll("[data-ops-map]").forEach(section => {
 
 // Night City Day +0 / +1 / +7 Regional Bulletin
 document.querySelectorAll("[data-bulletin]").forEach(section => {
-  const list = section.querySelector("[role=tablist]");
-  const rows = [...section.querySelectorAll("[data-bulletin-row]")];
-  if (!list || !rows.length) return;
-  const tabs = [...list.querySelectorAll("[role=tab]")];
-
-  function selectDay(index, focus = false) {
-    const day = tabs[index]?.dataset.bulletinDay;
-    tabs.forEach((tab, i) => {
-      tab.setAttribute("aria-selected", String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-    });
-    rows.forEach(row => row.classList.toggle("is-selected", row.dataset.bulletinRow === day));
-    if (focus) tabs[index]?.focus();
-  }
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => selectDay(i));
-    tab.addEventListener("keydown", event => {
-      const next =
-        event.key === "ArrowRight"
-          ? (i + 1) % tabs.length
-          : event.key === "ArrowLeft"
-          ? (i + tabs.length - 1) % tabs.length
-          : event.key === "Home"
-          ? 0
-          : event.key === "End"
-          ? tabs.length - 1
-          : null;
-      if (next !== null) {
-        event.preventDefault();
-        selectDay(next, true);
-      }
-    });
+  const panels = section.querySelectorAll("[data-bulletin-row]");
+  panels.forEach((row, index) => {
+    row.setAttribute("role", "tabpanel");
+    row.setAttribute("aria-labelledby", "bulletin-tab-" + index);
+    row.tabIndex = 0;
+  });
+  initTablist(section, {
+    tablistSelector: ".bulletin-controls",
+    panelSelector: "[data-bulletin-row]",
+    initialIndex: panels.length - 1,
   });
 });
 
@@ -262,12 +262,38 @@ document.querySelectorAll("[data-catalog]").forEach(section => {
   const body = section.querySelector("[data-compare-body]");
   const clearBtn = section.querySelector("[data-compare-clear]");
   const ja = document.documentElement.lang === "ja";
+  const dock = section.querySelector("[data-dock]");
+  let trayVisible = false;
+  const open = section.querySelector("[data-compare-open]");
+  section.querySelector(".catalog-toolbar").hidden = false;
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      trayVisible = entry.isIntersecting;
+      dock.hidden = trayVisible || !selected.length;
+    });
+    observer.observe(tray);
+  }
+  open.onclick = () => {
+    tray.focus({preventScroll:true});
+    tray.scrollIntoView({block:"start"});
+  };
+  dock.querySelector("[data-reset]").onclick=()=>clearBtn.click();
   let selected = [];
+  const replacement = section.querySelector(".replacement");
+  const nameFor = id => cards.find(c => c.dataset.compareId === id).querySelector(".product-title").textContent.trim();
+  replacement.addEventListener("close", () => {
+    if (["0", "1"].includes(replacement.returnValue)) {
+      selected[Number(replacement.returnValue)] = replacement.dataset.pending;
+      renderCompare();
+    }
+  });
+  filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter==="all")));
+  compareBtns.forEach(b => b.hidden=false);
 
   filterBtns.forEach(btn =>
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter;
-      filterBtns.forEach(b => b.classList.toggle("is-active", b === btn));
+      filterBtns.forEach(b => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b===btn)); });
       cards.forEach(card => {
         card.hidden = filter !== "all" && card.dataset.domain !== filter;
       });
@@ -280,7 +306,9 @@ document.querySelectorAll("[data-catalog]").forEach(section => {
       btn.setAttribute("aria-pressed", String(isOn));
       btn.textContent = isOn ? (ja ? "✓ 比較中" : "✓ Selected") : ja ? "+ 比較追加" : "+ Compare";
     });
-    if (!tray || !body) return;
+    dock.hidden = trayVisible || !selected.length;
+    dock.querySelector("[role=status]").textContent = ja ? selected.length+" / 2 件選択中" : selected.length+" of 2 selected";
+    open.disabled = selected.length !== 2;
     if (selected.length < 2) {
       tray.hidden = true;
       body.replaceChildren();
@@ -290,21 +318,29 @@ document.querySelectorAll("[data-catalog]").forEach(section => {
       const card = cards.find(c => c.dataset.compareId === id);
       return {
         id,
-        name: card?.querySelector(".product-title")?.textContent?.trim() || id,
+        name: nameFor(id),
         category: card?.querySelector(".product-info .eyebrow")?.textContent?.trim() || "",
         code: card?.querySelector(".product-meta span")?.textContent?.trim() || "",
-        division: card?.dataset.domain === "continuity" ? (ja ? "生体神経・先端技術" : "Bio-Neural & Technology") : (ja ? "警備・防衛" : "Security & Defense"),
-        summary: card?.querySelector(".product-info > p:not(.eyebrow)")?.textContent?.trim() || "",
+        division: card.dataset.division,
+        photo: card.querySelector("img").cloneNode(true),
+        href: card.querySelector("a").href,
       };
     });
 
     const table = document.createElement("table");
     table.className = "compare-table";
+    table.setAttribute("aria-label",ja ? "製品比較" : "Product comparison");
     const thead = document.createElement("thead");
     const hr = document.createElement("tr");
-    ["", items[0].name, items[1].name].forEach(label => {
+    ["", ...items].forEach(item => {
       const th = document.createElement("th");
-      th.textContent = label;
+      if (item) {
+        const profile = document.createElement("a");
+        profile.href=item.href;
+        item.photo.alt="";
+        profile.append(item.photo,item.name);
+        th.append(profile);
+      }
       hr.append(th);
     });
     thead.append(hr);
@@ -314,7 +350,6 @@ document.querySelectorAll("[data-catalog]").forEach(section => {
       [ja ? "型式番号" : "Designation", items[0].code, items[1].code],
       [ja ? "分類" : "Class", items[0].category, items[1].category],
       [ja ? "担当事業" : "Division", items[0].division, items[1].division],
-      [ja ? "概要" : "Overview", items[0].summary, items[1].summary],
     ];
     rows.forEach(([k, v1, v2]) => {
       const tr = document.createElement("tr");
@@ -337,7 +372,13 @@ document.querySelectorAll("[data-catalog]").forEach(section => {
       const id = btn.dataset.compareBtn;
       if (selected.includes(id)) selected = selected.filter(x => x !== id);
       else if (selected.length < 2) selected = [...selected, id];
-      else selected = [selected[1], id];
+      else {
+        replacement.dataset.pending = id;
+        replacement.returnValue = "cancel";
+        selected.forEach((key,i) => replacement.querySelectorAll("button")[i].textContent = nameFor(key));
+        replacement.showModal();
+        return;
+      }
       renderCompare();
     })
   );
@@ -345,6 +386,7 @@ document.querySelectorAll("[data-catalog]").forEach(section => {
   clearBtn?.addEventListener("click", () => {
     selected = [];
     renderCompare();
+    filterBtns.find(btn=>btn.classList.contains("is-active"))?.focus();
   });
 });
 
@@ -430,7 +472,14 @@ if (searchDialog && searchOpen) {
       ? `全${scored.length}件の索引を表示中`
       : `Showing all ${scored.length} indexed records`;
 
-    for (const { entry } of scored) {
+    const exact = compact && scored[0]?.score === 8;
+    for (const [i, {entry,score}] of scored.entries()) {
+      if(exact && (i===0 || (score<8 && scored[i-1].score===8))){
+        const sub=document.createElement("li");
+        sub.className="search-group";
+        sub.textContent=i===0 ? (japanese?"完全一致":"Exact match") : (japanese?"関連する検索結果":"Related matches");
+        results.append(sub);
+      }
       const li = document.createElement("li");
       const linkEl = document.createElement("a");
       const top = document.createElement("div");
@@ -495,15 +544,17 @@ if (searchDialog && searchOpen) {
   document.addEventListener("keydown", event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
+      if (document.querySelector(".cinema[open]")) return;
       if (searchDialog.open) searchDialog.close();
       else openSearch();
     }
   });
 
+  filterButtons.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.searchFilter===activeFilter)));
   filterButtons.forEach(btn =>
     btn.addEventListener("click", () => {
       activeFilter = btn.dataset.searchFilter || "all";
-      filterButtons.forEach(b => b.classList.toggle("is-active", b === btn));
+      filterButtons.forEach(b => {b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed",String(b===btn));});
       render();
       input.focus();
     })

@@ -25,7 +25,7 @@ import {
   authorityScenarios,
   connections,
 } from "./network-content.mjs";
-import { hankoSealSvg, engramPipelineSvg, operationsMapSvg } from "./svg-schematics.mjs";
+import { hankoSealSvg, operationsMapSvg } from "./svg-schematics.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const records = [...dossiers, ...networkRecords, ...loyaltyRecords];
@@ -58,47 +58,30 @@ const link = (id, lang, current, caption = label(id), cls = "text-link", hash = 
 const imageMetadata = JSON.parse(await readFile(resolve(root, "assets/image-manifest.json"), "utf8"));
 const sprite = await readFile(resolve(root, "assets/icons.svg"), "utf8");
 
+const imageWidths = id => imageMetadata[id].widths || [480,960,1600];
+const primaryImage = id => `/assets/${assets[id].stem}-${imageWidths(id).at(-1)}.jpg`;
+
 function image(id, lang, current, cls = "", eager = false, mobile = false) {
   const asset = assets[id];
   const meta = imageMetadata[id];
   if (!asset || !meta) throw new Error(`Missing asset or metadata for: ${id}`);
   const src = (size, ext) => relative(`/assets/${asset.stem}-${size}.${ext}`, current);
-  const sizes =
-    cls.includes("hero-media") || cls.includes("imperial-photo") || cls.includes("regional-photo")
-      ? "(max-width:600px) 900px, 100vw"
-      : "(max-width:600px) 100vw, (max-width:1000px) 50vw, 720px";
-  const set = ext => [480, 960, 1600].map(size => `${src(size, ext)} ${size}w`).join(", ");
+  const sizes = /imperial-photo|regional-photo/.test(cls) ? "(max-width:1000px) 1240px, 100vw" : /hero-media|dossier-photo|inspection-photo/.test(cls)
+    ? "100vw" : /flagship-photo|field-photo/.test(cls) ? "(max-width:800px) 100vw, 58vw" :
+      "(max-width:600px) 100vw, (max-width:1000px) 50vw, 620px";
+  const widths = imageWidths(id);
+  let crop;
+  if (cls==="regional-photo" && id==="waterfront") crop=src("gate","webp");
+  else if (mobile) crop=id==="orbital-campus" ? relative("/assets/orbital-campus-v7-mobile.webp",current) : src("mobile","webp");
+  const set = ext => widths.map(size => `${src(size, ext)} ${size}w`).join(", ");
   return `<picture class="${cls}" style="--image-position:${asset.position}">${
-    mobile ? `<source media="(max-width:600px)" srcset="${src("mobile", "webp")}" type="image/webp">` : ""
+    crop ? `<source media="(max-width:600px)" srcset="${crop}" type="image/webp">` : ""
   }<source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img src="${src(
-    960,
+    widths[1],
     "jpg"
   )}" srcset="${set("jpg")}" sizes="${sizes}" width="${meta.width}" height="${meta.height}" alt="${esc(
     t(asset.alt, lang)
-  )}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
-}
-
-function telemetryRibbon(lang, current) {
-  const era = lang === "ja" ? "再興元年 // 東京証券: 9901" : "RESTORATION YEAR 1 // TYO: 9901";
-  const clearance = lang === "ja" ? "公開区分: PUBLIC-00" : "CLEARANCE: PUBLIC-00";
-  return `<div class="telemetry-bar" role="region" aria-label="${lang === "ja" ? "拠点状況" : "Global telemetry"}">
-    <div class="telemetry-inner">
-      <div class="telemetry-group">
-        <span class="telemetry-dot" aria-hidden="true"></span>
-        <span>TYO 35.6762°N</span>
-        <span class="telemetry-clock" data-clock-tyo>19:30 JST</span>
-        <span class="telemetry-sep" aria-hidden="true">/</span>
-        <span>NC 35.3733°N</span>
-        <span class="telemetry-clock" data-clock-nc>02:30 PST</span>
-      </div>
-      <div class="telemetry-group telemetry-right">
-        <span>${era}</span>
-        <span class="telemetry-sep" aria-hidden="true">//</span>
-        <span>${clearance}</span>
-        <a class="telemetry-archive-link" href="${url("archive", lang, current)}">${lang === "ja" ? "文書管理室" : "RECORDS"}</a>
-      </div>
-    </div>
-  </div>`;
+  )}" ${eager ? 'loading="eager" fetchpriority="high"' : cls === "flagship-photo" ? 'loading="eager"' : 'loading="lazy" fetchpriority="low"'} decoding="async"></picture>`;
 }
 
 function header(page, lang, current) {
@@ -116,7 +99,6 @@ function header(page, lang, current) {
   }>${esc(t(label("archive"), lang))}</a>`;
 
   return `<a class="skip-link" href="#main">${lang === "ja" ? "本文へ移動" : "Skip to content"}</a>
-  ${telemetryRibbon(lang, current)}
   <header class="site-header">
     <a class="site-brand" href="${url("home", lang, current)}" aria-label="${
     lang === "ja" ? "荒坂株式会社 ホーム" : "Arasaka home"
@@ -130,7 +112,6 @@ function header(page, lang, current) {
         lang === "ja" ? "検索 (Cmd+K)" : "Search (Cmd+K)"
       }" title="${lang === "ja" ? "検索" : "Search"}">
         ${icon("search")}
-        <span class="search-shortcut" aria-hidden="true">⌘K</span>
       </button>
       <nav class="language-switch" aria-label="${lang === "ja" ? "言語" : "Language"}">
         ${languages
@@ -220,7 +201,7 @@ function hero(lang, current, { name, eyebrow, summary, imageId, code = "", prima
     ? `<a class="button button-outline" href="${secondaryAction.href}">${esc(t(secondaryAction.label, lang))}${arrowUpRight}</a>`
     : "";
   return `<section class="hero">
-    ${image(imageId, lang, current, "hero-media", true, false)}
+    ${image(imageId, lang, current, "hero-media", true)}
     <div class="hero-shade"></div>
     ${kanji ? `<span class="vertical-stamp" aria-hidden="true">${esc(kanji)}</span>` : ""}
     <div class="shell hero-content">
@@ -276,91 +257,19 @@ function capabilities(items, lang, prefix = "") {
 const intro = (lang, title, copy) =>
   `<div class="editorial-intro">${text("h2", title, lang)}${text("p", copy, lang, "lead")}</div>`;
 
-function divisionRail(lang, current) {
-  const items = [
-    ["security", pair("Security", "警備・防衛")],
-    ["banking", pair("Banking", "銀行・資本")],
-    ["technology", pair("Bio-Neural", "先端技術")],
-    ["orbital-operations", pair("Orbital", "軌道・艦隊")],
-    ["archive", pair("Records", "文書管理")],
-  ];
-  return `<nav class="division-rail" aria-label="${lang === "ja" ? "事業部門一覧" : "Business divisions"}">
-    <p class="rail-heading">${esc(t(pair("ARASAKA / DIVISIONS", "荒坂 / 統括部門"), lang))}</p>
-    ${items
-      .map(
-        ([id, cap], i) =>
-          `<a href="${url(id, lang, current)}"><span>0${i + 1}</span><strong>${esc(t(cap, lang))}</strong></a>`
-      )
-      .join("")}
-    <span class="rail-kanji" aria-hidden="true">荒坂株式会社</span>
-  </nav>`;
-}
-
-// Interactive Engram Pipeline Strip (used on Home & Engram Architecture)
-function engramPipelineModule(lang, current, interactive = true) {
+function engramPipelineModule(lang,current) {
   const stages = [
-    {
-      code: "01 / CAPTURE",
-      title: pair("Synaptic Capture", "無損失神経採取"),
-      detail: pair(
-        "High-density biometric encoding maps 14 trillion cortical and episodic pathways without loss of voice, judgment, or temperament.",
-        "14兆規模の神経結合を無損失で符号化し、声の抑揚、判断力、記憶の細部をそのまま保全いたします。"
-      ),
-      href: url("research", lang, current),
-      cta: pair("Research protocols", "研究基盤を見る"),
-    },
-    {
-      code: "02 / VAULT",
-      title: pair("Mikoshi Containment", "神輿・隔絶保管"),
-      detail: pair(
-        "Constructs reside inside air-gapped obsidian monoliths across subterranean Tokyo, Night City, and Orbital Node-01 behind black-ICE shields.",
-        "格納構築体は東京地下、ナイトシティ深層区画、低軌道ノード01の物理隔絶モノリス内で厳重に守護されます。"
-      ),
-      href: url("mikoshi", lang, current),
-      cta: pair("Inspect Mikoshi", "神輿を見る"),
-    },
-    {
-      code: "03 / INTERFACE",
-      title: pair("Relic 2.0 Interface", "Relic 2.0 神経接続"),
-      detail: pair(
-        "A titanium-shielded biochip cartridge establishes direct consultation dialogue under the Client Continuity Agreement.",
-        "高剛性チタン製バイオチップが、継続保全契約に基づく管理下での直接対話を可能にいたします。"
-      ),
-      href: url("relic", lang, current),
-      cta: pair("Inspect Relic 2.0", "Relic 2.0 を見る"),
-    },
+    ["continuity-room","research",pair("Recording","記録"),pair("At enrollment, a client records a voice, a memory and the names of those who may return for a conversation.","登録時に、ご本人の声や思い出とともに、面会を希望する方のお名前を記録します。")],
+    ["mikoshi-vault","mikoshi",pair("Mikoshi","神輿"),pair("Mikoshi holds the personality construct. The family can request a meeting, but the original stays in the vault.","人格構築体は神輿で保管します。ご家族は面会を予約できますが、原本は保管庫から持ち出せません。")],
+    ["relic-hero","relic",pair("Relic","Relic"),pair("In a consultation suite, a Relic cartridge brings the stored voice into the room for the duration of the appointment.","予約された面会の間、相談室のRelicカートリッジを通じて、保管された声と再び対話できます。")],
   ];
-  return `<div class="engram-flow"${interactive ? " data-engram-flow" : ""}>
-    <div class="engram-svg-wrap">${engramPipelineSvg(lang)}</div>
-    <div class="engram-stage-tabs" role="tablist" aria-label="${lang === "ja" ? "継承工程" : "Continuity stages"}">
-      ${stages
-        .map(
-          (s, i) =>
-            `<button type="button" role="tab" id="engram-tab-${i}" aria-controls="engram-panel-${i}" aria-selected="${
-              i === 0
-            }" tabindex="${i === 0 ? 0 : -1}"><span>${s.code}</span><strong>${esc(t(s.title, lang))}</strong></button>`
-        )
-        .join("")}
-    </div>
-    <div class="engram-stage-panels">
-      ${stages
-        .map(
-          (s, i) =>
-            `<div class="engram-panel" id="engram-panel-${i}" role="tabpanel" aria-labelledby="engram-tab-${i}"${
-              i === 0 ? "" : " hidden"
-            }>
-              <p class="eyebrow">${s.code}</p>
-              <h3>${esc(t(s.title, lang))}</h3>
-              <p>${esc(t(s.detail, lang))}</p>
-              <a class="text-link" href="${s.href}">${esc(t(s.cta, lang))}${arrowUpRight}</a>
-            </div>`
-        )
-        .join("")}
-    </div>
-  </div>`;
+  return `<ol class="continuity-line">${stages.map(([img,id,name,detail],i)=>`
+    <li>${image(img,lang,current)}
+      <div><span class="eyebrow">0${i+1}</span><h3>${esc(t(name,lang))}</h3>
+      ${text("p",detail,lang)}${link(id,lang,current,label(id),"text-link light-link")}</div>
+    </li>`).join("")}</ol>`;
 }
 
-// Interactive Night City Regional Bulletin (Home & Night City Ops)
 function nightCityBulletin(lang, current) {
   return `<section class="section section-dark bulletin-section" id="bulletin" data-bulletin>
     <div class="shell">
@@ -369,11 +278,11 @@ function nightCityBulletin(lang, current) {
         pair("NIGHT CITY // CASE NC-1102 DISPATCH", "ナイトシティ // 案件 NC-1102 通達"),
         pair("Regional transition complete.", "地域移行完了。"),
         pair(
-          "Public operations report full cargo throughput. Select an inspection milestone to compare the public announcement against the underlying departmental log.",
-          "公開通達は貨物流通の完全再開を報告しております。各日時の記録を選択し、公式発表と内部保管文書の差異をご確認いただけます。"
+          "The freight entrance reopened on the first morning. The employee entrance remained under separate review.",
+          "移管翌朝、貨物搬入口は稼働を再開しました。職員用通用口については別途審査が続いています。"
         )
       )}
-      <div class="bulletin-controls" role="tablist" aria-label="${lang === "ja" ? "移行経過時点" : "Transition day selector"}">
+      <div class="bulletin-controls" hidden role="tablist" aria-label="${lang === "ja" ? "移行経過時点" : "Transition day selector"}">
         ${regionalBulletin
           .map(
             (b, i) =>
@@ -387,247 +296,122 @@ function nightCityBulletin(lang, current) {
           )
           .join("")}
       </div>
-      <div class="bulletin-table-wrap">
-        <table class="bulletin-table">
-          <thead>
-            <tr>
-              <th>${lang === "ja" ? "時点" : "Day"}</th>
-              <th>${lang === "ja" ? "文書番号" : "Reference"}</th>
-              <th>${lang === "ja" ? "作成部門" : "Issuing Office"}</th>
-              <th>${lang === "ja" ? "公表状態" : "Public Account"}</th>
-              <th>${lang === "ja" ? "内部記録上の帰結" : "Retained Internal Consequence"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${regionalBulletin
-              .map(
-                (b, i) =>
-                  `<tr id="bulletin-row-${i}" class="bulletin-row${
-                    i === regionalBulletin.length - 1 ? " is-selected" : ""
-                  }" data-bulletin-row="${b.day}">
-                    <td class="mono-cell">${esc(t(pair(`Day +${b.day}`, `第${b.day}日`), lang))}</td>
-                    <td class="mono-cell"><a href="${url(b.recordId, lang, current)}">${esc(b.code)}</a></td>
-                    <td>${esc(t(b.office, lang))}</td>
-                    <td><strong>${esc(t(b.publicState, lang))}</strong></td>
-                    <td>${esc(t(b.internalDetail, lang))} <a class="inline-record-link" href="${url(
-                      b.recordId,
-                      lang,
-                      current
-                    )}">${esc(t(pair("Read record", "記録を読む"), lang))}${arrowUpRight}</a></td>
-                  </tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>
+      ${regionalBulletin.map((b,i)=>`
+        <div class="bulletin-row" data-bulletin-row="${b.day}" id="bulletin-row-${i}">
+          ${image(["private-bank","waterfront","night-city-tower"][i],lang,current,"bulletin-photo")}
+          <div>
+            <p class="eyebrow">${lang==="ja"?`第${b.day}日`:`Day +${b.day}`} / ${b.code}</p>
+            ${text("h3",b.publicState,lang)}
+            ${text("p",b.office,lang,"office")}
+            ${text("p",b.internalDetail,lang)}
+            ${link(b.recordId,lang,current,pair("Read record","記録を読む"))}
+          </div>
+        </div>`).join("")}
     </div>
   </section>`;
 }
 
+
+function filmLink(lang, current) {
+  const film = size => relative(`/assets/films/westbound-${size}-v7.mp4`,current);
+  const ja = lang === "ja";
+  return `<a class="film-play" data-film href="${film("wide")}" data-portrait="${film("portrait")}">
+    <span>${icon("play")}</span>${ja ? "映像を見る" : "Watch film"} <small>0:15</small>
+  </a>
+  <dialog class="cinema" aria-labelledby="film-title">
+    <div class="cinema-heading"><h2 id="film-title">${ja ? "西行きのホーム" : "The Westbound Platform"}</h2>
+    <button type="button" class="icon-button" data-close-film aria-label="${ja?"閉じる":"Close film"}">${icon("x")}</button></div>
+    <video controls playsinline muted preload="none" aria-labelledby="film-title" aria-describedby="film-description"></video>
+    <p id="film-description" class="sr-only">${ja ? "無音。ホームで母娘が電車を待つ。レリックの光学窓、神輿の保管庫。夕方、娘の向かいの席には誰もいない。" : "Silent film. A mother and daughter wait for a train. Light crosses Relic and the Mikoshi vault. At dusk the daughter sits opposite an empty chair."}</p>
+    <div class="cinema-links">${link("relic",lang,current,pair("Explore Relic","Relicを見る"))}${link("client-intake",lang,current,pair("Enrollment record · NC-0417","登録記録 · NC-0417"))}</div>
+  </dialog>`;
+}
+
 function renderHome(lang, current) {
-  const flagship = products.find(p => p.id === "relic");
-  const mikoshi = products.find(p => p.id === "mikoshi");
-  const shingen = products.find(p => p.id === "shingen");
-  const yukimura = products.find(p => p.id === "yukimura");
-  const lowerGrid = ["cyberdeck", "mantis-blades", "masamune", "kenshin"].map(id =>
-    products.find(p => p.id === id)
-  );
-
-  return `
-  <section class="imperial-hero">
-    ${image("hero-monolith", lang, current, "imperial-photo", true, true)}
+  const ja = lang === "ja";
+  const frames = [
+    ["tokyo-central", "tokyo-operations", "Tokyo Headquarters", "東京本社"],
+    ["waterfront", "night-city-operations", "Night City Waterfront", "ナイトシティ臨海地区"],
+    ["orbital-campus", "orbital-operations", "Orbital Node 01", "低軌道ノード 01"],
+  ];
+  return `<section class="imperial-hero" aria-labelledby="home-title" data-scenes>
+    <div class="landscapes">${frames.map(([key, id, en, jp],i)=>`
+      <div data-scene ${i?"hidden":""}>
+        ${i ? "<template>" : ""}${image(key,lang,current,"imperial-photo",!i,true)}${i?"</template>":""}
+        <a class="scene-location" href="${url(id,lang,current)}">${icon("map-pin")}${ja?jp:en}${arrowUpRight}</a>
+      </div>`).join("")}
+    </div>
     <div class="imperial-scrim"></div>
-    ${divisionRail(lang, current)}
-    <span class="vertical-stamp home-stamp" aria-hidden="true">秩序は、永続する。</span>
     <div class="imperial-copy">
-      <p class="eyebrow">${esc(t(pair("TOKYO HEADQUARTERS // EST. 1915 // RESTORATION YEAR 1", "東京本社 // 1915年創業 // 再興元年"), lang))}</p>
-      <h1>${lang === "ja" ? "荒坂株式会社" : "Arasaka<br>Corporation"}</h1>
-      <p class="imperial-mandate">${esc(t(pair("Order endures.", "秩序は、永続する。"), lang))}</p>
-      <p class="imperial-summary">${esc(
-        t(
-          pair(
-            "For a century and a half Arasaka has protected what nations could not: their assets, their cities, their continuity. Under Chairman Saburo Arasaka, that guardianship no longer ends with a single lifetime.",
-            "荒坂は一世紀半にわたり、国家の手に余るものを護り続けてまいりました。資産を、都市を、そして存続そのものを。会長 荒坂三郎の下、その守護はもはや一代の命をもって終わることはございません。"
-          ),
-          lang
-        )
-      )}</p>
+      <p class="overline">${ja ? "1915年創業　東京・日本" : "Est. 1915 &nbsp; / &nbsp; Tokyo, Japan"}</p>
+      <h1 id="home-title">${ja?"荒坂株式会社":"Arasaka<br>Corporation"}</h1>
+      <p class="mandate">${ja?"警備。資本。継承。":"Security. Capital. Continuity."}</p>
       <div class="hero-actions">
-        ${link("engram-technology", lang, current, pair("Secure Your Soul", "魂の継承"), "button button-primary")}
-        ${link("company", lang, current, pair("Message from the Chairman", "会長挨拶を読む"), "button button-outline", "chairman-address")}
+        ${link("products",lang,current,pair("Explore products","製品を見る"),"button button-primary","",icon("arrow-right"))}
+        ${filmLink(lang,current)}
       </div>
     </div>
-    <a class="hero-dossier-tag" href="${url("relic", lang, current)}">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <span>SYS-RELIC-2.0</span>
-      <span>${esc(t(pair("Secure Your Soul Platform", "魂の継承プラットフォーム"), lang))}</span>
-      ${arrowUpRight}
-    </a>
+    <div class="scene-controls" hidden>
+      <span class="scene-count" aria-live="polite"><span class="sr-only"></span><b>01</b> / 03</span>
+      <button type="button" class="icon-button" data-step="-1" aria-label="${ja?"前の拠点":"Previous location"}">${arrowLeft}</button>
+      <button type="button" class="icon-button" data-step="1" aria-label="${ja?"次の拠点":"Next location"}">${icon("arrow-right")}</button>
+    </div>
   </section>
 
-  <section class="flagship-stage">
+  <section class="flagship-stage" id="platforms">
     <div class="flagship-content">
-      <p class="eyebrow">${esc(t(pair("FLAGSHIP // SECURE YOUR SOUL", "基幹事業 // 魂の継承"), lang))}</p>
-      <h2>${esc(t(pair("Death is a failure of planning.", "別れを、過去のものに。"), lang))}</h2>
-      <p class="flagship-lead">${esc(
-        t(
-          pair(
-            "Your memory, your judgment, your voice — preserved without loss and held in Arasaka's most secure facility. Relic 2.0 makes the meeting possible. Arasaka makes it permanent.",
-            "ご記憶も、ご判断も、お声も。お客様のすべてを損なうことなく保全し、当社最高度の保管施設にてお預かりいたします。Relic 2.0が出会いを叶え、荒坂がそれを永遠といたします。"
-          ),
-          lang
-        )
-      )}</p>
-      <dl class="flagship-telemetry">
-        <div><dt>${lang === "ja" ? "神経網記録" : "Synaptic Capture"}</dt><dd>14T Pathways · 99.9994%</dd></div>
-        <div><dt>${lang === "ja" ? "保管基盤" : "Vault Architecture"}</dt><dd>${lang === "ja" ? "神輿（地上・低軌道）" : "Mikoshi (Earth & LEO)"}</dd></div>
-        <div><dt>${lang === "ja" ? "契約準拠" : "Custody Charter"}</dt><dd>${lang === "ja" ? "継続保全契約" : "Client Continuity Agreement"}</dd></div>
-      </dl>
-      <div class="flagship-actions">
-        ${link("relic", lang, current, pair("Inspect Relic 2.0", "Relic 2.0 詳細"), "button button-primary")}
-        ${link("engram-technology", lang, current, pair("Explore Continuity Architecture", "継承基盤を見る"), "text-link light-link")}
-      </div>
-      <p class="diegetic-smallprint">${esc(flagship.note[lang])}</p>
+      <p class="overline">${ja?"先端技術　/　魂の継承":"Technology &nbsp; / &nbsp; Secure Your Soul"}</p>
+      <h2>Relic 2.0</h2>
+      <p>${ja?"声の抑揚も、ふたりだけの思い出も。Relicは、神輿に保管された人格とご家族の対話をつなぐバイオチップです。":"A familiar voice. A memory only two people share. The Relic biochip connects families with a personality preserved in Mikoshi."}</p>
+      <div class="flagship-actions">${link("relic",lang,current,pair("Explore Relic","Relicの詳細"))}${link("client-intake",lang,current,pair("Record NC-0417","登録記録 NC-0417"))}</div>
     </div>
-    <a class="flagship-visual" href="${url("relic", lang, current)}" aria-label="${esc(t(flagship.name, lang))}">
-      ${image("relic-hero", lang, current, "flagship-photo", false, true)}
-      <span class="image-code" data-scramble aria-hidden="true">SYS-RELIC-2.0</span>
+    <a class="flagship-visual" href="${url("relic", lang, current)}" aria-label="Relic 2.0">
+      ${image("relic-hero",lang,current,"flagship-photo")}
     </a>
   </section>
 
-  <section class="section" id="platforms">
+  <section class="section division-gallery" id="divisions">
     <div class="shell">
-      ${heading(
-        lang,
-        pair("SOVEREIGN PLATFORMS & ARMAMENTS", "基幹技術基盤・制式防衛兵器"),
-        pair("Infrastructure and precision hardware.", "帝国を支える、基盤と精密装備。"),
-        pair(
-          "From subterranean engram vaults and tactical cyberdecks to smart and electromagnetic defense systems.",
-          "地下・軌道エングラム格納施設と戦術義体から、スマート・電磁兵器群まで一貫供給いたします。"
-        )
-      )}
-      <div class="bento-matrix">
-        <article class="bento-hero-card">
-          <a href="${url("mikoshi", lang, current)}" class="bento-media" aria-label="${esc(t(mikoshi.name, lang))}">
-            ${image(mikoshi.image, lang, current)}
-            <span class="image-code" data-scramble aria-hidden="true">${mikoshi.code}</span>
-            <span class="image-kanji" aria-hidden="true">${mikoshi.kanji}</span>
-          </a>
-          <div class="bento-body">
-            <p class="eyebrow">${esc(t(mikoshi.category, lang))}</p>
-            <h3>${link("mikoshi", lang, current, mikoshi.name, "product-title")}</h3>
-            <p>${esc(t(mikoshi.summary, lang))}</p>
-          </div>
-        </article>
-        <div class="bento-stack">
-          ${[shingen, yukimura]
-            .map(
-              p => `<article class="bento-side-card">
-                <a href="${url(p.id, lang, current)}" class="bento-side-media" aria-label="${esc(t(p.name, lang))}">
-                  ${image(p.image, lang, current)}
-                  <span class="image-code" data-scramble aria-hidden="true">${p.code}</span>
-                </a>
-                <div class="bento-side-body">
-                  <p class="eyebrow">${esc(t(p.category, lang))}</p>
-                  <h3>${link(p.id, lang, current, p.name, "product-title")}</h3>
-                  <p>${esc(t(p.headline, lang))}</p>
-                </div>
-              </article>`
-            )
-            .join("")}
-        </div>
-      </div>
-      <div class="product-grid">
-        ${lowerGrid.map(p => productCard(p, lang, current)).join("")}
-      </div>
-      <div class="section-footer-cta">
-        ${link("products", lang, current, pair("Explore Full Hardware Catalog & Compare Specs", "全8製品カタログ・仕様比較へ"), "text-link light-link")}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-elevated" id="divisions">
-    <div class="shell">
-      ${heading(
-        lang,
-        pair("CONGLOMERATE DIVISIONS", "複合企業体 中核部門"),
-        pair("Security. Capital. Continuity.", "警備。資本。継承。"),
-        pair(
-          "Three global directorates synchronized across Tokyo Bay, Night City Waterfront, Frankfurt, and Low Earth Orbit.",
-          "東京湾岸、ナイトシティ臨海区画、フランクフルト、低軌道を結ぶ三大事業部門。"
-        )
-      )}
-      <div class="business-list">
-        ${businesses
-          .map(
-            b => `<article class="business-row">
-              <div class="business-image">${image(b.image, lang, current)}</div>
-              <div class="business-copy">
-                <p class="eyebrow">${b.code} // ${esc(t(b.metric, lang))}</p>
-                <h3>${esc(t(b.name, lang))}</h3>
-                ${text("p", b.description, lang)}
-                ${link(b.id, lang, current, pair("Explore division", "部門詳細を見る"), "text-link light-link")}
-              </div>
-            </article>`
-          )
-          .join("")}
-      </div>
-      <div class="section-footer-cta">
-        ${link("organization", lang, current, pair("Organization & Authority Directory", "組織図と決裁権限体系"), "text-link light-link")}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="continuity-architecture">
-    <div class="shell">
-      ${heading(
-        lang,
-        pair("SECURE YOUR SOUL // ARCHITECTURE", "魂の継承 // 三層構成"),
-        pair("Capture. Containment. Interface.", "採取。格納。接続。"),
-        pair(
-          "Inspect each independent layer governing construct integrity and scheduled human dialogue.",
-          "人格構築体の保全と管理対話を支える三段階の独立技術体系をご確認いただけます。"
-        )
-      )}
-      ${engramPipelineModule(lang, current, true)}
+      ${heading(lang,pair("Arasaka Group","荒坂グループ"),pair("Our divisions","事業部門"),
+        pair("From our headquarters in Tokyo, we protect cities, manage capital and preserve human memory.","東京本社を拠点に、都市の安全を守り、資産を管理し、人の記憶を未来へとつなぎます。"))}
+      <nav class="division-rail" aria-label="${ja?"事業部門":"Business divisions"}">
+      ${businesses.map((b,i)=>`<a href="${url(b.id,lang,current)}">${image(b.image,lang,current)}
+        <span>0${i+1}</span><strong>${esc(t([pair("Security","警備・防衛"),pair("Banking","銀行・資本"),pair("Technology","先端技術")][i],lang))}${arrowUpRight}</strong>
+      </a>`).join("")}</nav>
     </div>
   </section>
 
   <section class="regional-feature">
-    ${image("kujira-carrier", lang, current, "regional-photo")}
+    ${image("waterfront", lang, current, "regional-photo")}
     <div class="regional-scrim"></div>
     <div class="shell">
-      <p class="eyebrow">${esc(t(pair("GLOBAL COMMAND // KUJIRA FLEET & NIGHT CITY ANNEX", "世界司令網 // 空母「鯨」およびナイトシティ"), lang))}</p>
-      <h2>${esc(t(pair("Regional transition complete.", "地域移行完了。"), lang))}</h2>
-      <p class="regional-copy">${esc(
-        t(
-          pair(
-            "Night City distribution operates at full Restoration Year 1 capacity while stealth supercarrier Kujira maintains Pacific maritime deterrence alongside Orbital Node-01.",
-            "ナイトシティ地域別館は再興元年の完全稼働体制へ移行いたしました。太平洋上では空母「鯨」と低軌道ノード01が不変の抑止力を維持しております。"
-          ),
-          lang
-        )
-      )}</p>
+      <p class="overline">${ja?"ナイトシティ　/　臨海地区":"Night City &nbsp; / &nbsp; Waterfront"}</p>
+      <h2>${ja?"地域移行の完了":"Regional transition complete."}</h2>
+      <p class="regional-copy">${ja?"新体制の下で、臨海別館の貨物搬入口は通常の稼働に戻りました。最初の便は夜明け前に出発しました。":"The waterfront annex has resumed freight service under new ownership. The first shipment left before dawn."}</p>
       <div class="hero-actions">
-        ${link("operations", lang, current, pair("Global Operations Map", "世界拠点統合地図"), "button button-primary")}
-        ${link("newsroom", lang, current, pair("Restoration Year 1 Dispatches", "再興元年 公式発表"), "button button-outline")}
+        ${link("night-city-operations",lang,current,pair("Night City","ナイトシティ拠点"),"button button-primary")}
+        ${link("territorial-access",lang,current,pair("Day 1 access report","第1日 入構報告書"),"text-link")}
       </div>
     </div>
   </section>
-
+  <section class="section" id="continuity-architecture">
+    <div class="shell">
+      ${heading(lang,pair("Research / Secure Your Soul","研究開発 / 魂の継承"),pair("A voice across generations","世代を超えて届く声"))}
+      ${engramPipelineModule(lang,current)}
+    </div>
+  </section>
   <section class="field-story section-washi">
     <figure>
-      ${image("continuity-room", lang, current, "field-photo")}
-      <figcaption>${esc(t(pair("FIG. 0417 // NIGHT CITY SUITE", "図 0417 // ナイトシティ相談室"), lang))}</figcaption>
+      ${image("westbound",lang,current,"field-photo")}
+      <figcaption>${ja?"NC-0417　/　西行きのホーム":"NC-0417 &nbsp; / &nbsp; Westbound platform"}</figcaption>
     </figure>
     <div class="field-copy">
-      <p class="eyebrow">${esc(t(fieldStories.home.eyebrow, lang))}</p>
-      ${text("h2", fieldStories.home.title, lang)}
-      ${text("p", fieldStories.home.copy, lang)}
+      <p class="eyebrow">${ja?"文書室　/　継承":"Records Office / Continuity"}</p>
+      <h2>${ja?"母との面会":"The appointment"}</h2>
+      <p>${ja?"娘は、次の面会も母の予定として扱われるのかと尋ねた。質問は日程管理の項目に記録された。":"The daughter asked whether the appointment would still belong to her mother. The question was entered under scheduling."}</p>
       <div class="record-reference">
-        <span>CI / 0417 / 01</span>
-        ${link("client-intake", lang, current, pair("Open Classified Docket NC-0417", "文書管理室記録 NC-0417 を開く"))}
-        ${link("archive", lang, current, pair("All 3 Case Chronologies", "全3件の極秘記録一覧"))}
+        ${link("client-intake",lang,current,pair("Open NC-0417","NC-0417 を開く"))}
+        ${link("archive",lang,current,pair("All records","文書一覧"))}
       </div>
     </div>
   </section>`;
@@ -638,10 +422,10 @@ function renderBusinesses(lang, current) {
     name: pair("Divisions", "事業部門"),
     eyebrow: pair("ARASAKA CORPORATION // CONGLOMERATE", "荒坂株式会社 // 複合事業体"),
     summary: pair(
-      "Defense guardianship, sovereign Eurodollar custody, and bio-neural continuity organized under single Tokyo command.",
-      "防衛・守護、主権級金融資本、生体神経継承の三大柱を、東京本社の単一指揮下に統合しております。"
+      "At the Night City waterfront, one division holds the title, another manages the gates and a third makes the equipment that leaves by sea.",
+      "ナイトシティの臨海地区では、銀行部門が権利証を保管し、警備部門が入構を管理しています。港から出荷される機器は先端技術部門が製造しています。"
     ),
-    imageId: "hero-monolith",
+    imageId: "tokyo-concourse",
     code: "03 DIVISIONS",
     kanji: "荒坂事業統括",
     primaryAction: { href: "#divisions-list", label: pair("Inspect Divisions", "各部門を見る"), anchor: true },
@@ -649,6 +433,7 @@ function renderBusinesses(lang, current) {
   })}
   <section class="section" id="divisions-list">
     <div class="shell">
+      <h2 class="sr-only">${lang==="ja"?"事業一覧":"Group businesses"}</h2>
       <div class="business-list">
         ${businesses
           .map(
@@ -712,7 +497,7 @@ function renderBusinessDetail(b, lang, current) {
     eyebrow: pair(`ARASAKA // ${b.code}`, `荒坂 // ${b.code}`),
     summary: b.summary,
     imageId: b.image,
-    code: b.code,
+    code: "",
     kanji: b.name.ja,
     primaryAction: { href: "#division-detail", label: pair("Division Capabilities", "部門機能を見る"), anchor: true },
     secondaryAction: { href: url(b.id === "banking" ? "organization" : "products", lang, current), label: b.id === "banking" ? label("organization") : label("products") },
@@ -742,15 +527,15 @@ function renderProducts(lang, current) {
       "From neural biochips and sovereign engram vaults to tactical cyberdecks, Mantis Blades, and smart/electromagnetic weaponry.",
       "神経バイオチップおよび神輿格納基盤から、戦術サイバーデッキ、マンティス・ブレード、スマート・電磁火器までを一括案内いたします。"
     ),
-    imageId: "masamune-dark",
+    imageId: "relic-window",
     code: "08 PLATFORMS",
     kanji: "荒坂精密製品群",
-    primaryAction: { href: "#catalog", label: pair("Browse Hardware Matrix", "製品カタログを見る"), anchor: true },
+    primaryAction: { href: "#catalog", label: pair("Explore products", "製品カタログを見る"), anchor: true },
     secondaryAction: { href: url("engram-technology", lang, current), label: pair("Secure Your Soul", "魂の継承") },
   })}
   <section class="section" id="catalog" data-catalog>
     <div class="shell">
-      <div class="catalog-toolbar">
+      <div class="catalog-toolbar" hidden>
         <div class="catalog-filters" role="group" aria-label="${lang === "ja" ? "部門別絞り込み" : "Filter platforms"}">
           <button type="button" class="filter-chip is-active" data-filter="all">${lang === "ja" ? "すべて (8)" : "All Systems (8)"}</button>
           <button type="button" class="filter-chip" data-filter="continuity">${lang === "ja" ? "生体神経・義体 (4)" : "Bio-Neural & Cyberware (4)"}</button>
@@ -759,7 +544,7 @@ function renderProducts(lang, current) {
         <p class="catalog-compare-hint">${esc(
           t(
             pair(
-              "Select up to two platforms to compare shared specifications.",
+              "Choose two products to compare.",
               "任意の2製品を選択して主要仕様を並列比較できます。"
             ),
             lang
@@ -767,10 +552,11 @@ function renderProducts(lang, current) {
         )}</p>
       </div>
 
+      <h2 class="sr-only">${lang==="ja"?"製品一覧":"Catalog"}</h2>
       <div class="product-grid catalog-grid">
         ${products
           .map(
-            p => `<article class="product-card product-${p.id}" data-domain="${p.domain}" data-compare-id="${p.id}">
+            p => `<article class="product-card product-${p.id}" data-domain="${p.domain}" data-division="${esc(t(businesses.find(b=>b.id===p.business).name,lang))}" data-compare-id="${p.id}">
               <a href="${url(p.id, lang, current)}" class="product-image" aria-label="${esc(t(p.name, lang))}">
                 ${image(p.image, lang, current)}
                 <span class="image-code" data-scramble aria-hidden="true">${p.code}</span>
@@ -782,7 +568,7 @@ function renderProducts(lang, current) {
                 ${text("p", p.summary, lang)}
                 <div class="product-meta">
                   <span>${p.code}</span>
-                  <button type="button" class="compare-toggle" data-compare-btn="${p.id}" aria-pressed="false">${
+                  <button type="button" hidden class="compare-toggle" data-compare-btn="${p.id}" aria-pressed="false">${
                     lang === "ja" ? "+ 比較追加" : "+ Compare"
                   }</button>
                 </div>
@@ -792,9 +578,20 @@ function renderProducts(lang, current) {
           .join("")}
       </div>
 
-      <div class="compare-tray" data-compare-tray hidden>
+      <dialog class="replacement" aria-labelledby="replace-title">
+        <h2 id="replace-title">${lang==="ja"?"どちらを入れ替えますか？":"Replace which product?"}</h2>
+        <form method="dialog">
+          <button value="0"></button><button value="1"></button>
+          <button value="cancel">${lang==="ja"?"キャンセル":"Cancel"}</button>
+        </form>
+      </dialog>
+      <div class="compare-dock" data-dock hidden>
+        <span role="status"></span><button class="button button-primary" data-compare-open type="button">${lang==="ja"?"比較を見る":"Compare"}</button>
+        <button type="button" data-reset class="icon-button" aria-label="${lang==="ja"?"解除":"Clear selection"}">${icon("x")}</button>
+      </div>
+      <div class="compare-tray" data-compare-tray tabindex="-1" hidden>
         <div class="compare-header">
-          <p class="eyebrow">${lang === "ja" ? "仕様並列比較マトリクス" : "SIDE-BY-SIDE SPECIFICATION MATRIX"}</p>
+          <p class="eyebrow">${lang === "ja" ? "製品比較" : "Product comparison"}</p>
           <button type="button" class="button button-outline" data-compare-clear>${lang === "ja" ? "比較を解除" : "Clear selection"}</button>
         </div>
         <div class="compare-table-wrap" data-compare-body></div>
@@ -825,50 +622,65 @@ function renderProducts(lang, current) {
 // Note: keep image paths properly relative inside inspection by passing current directly!
 function renderInspectionClean(p, lang, current) {
   const views = inspections[p.id];
-  if (!views) return "";
-  return `<section class="section section-elevated product-inspection" id="inspection" data-inspection>
+  if (!views?.length) throw new Error("Missing views for " + p.id);
+  const intro = p.id === "relic" ? pair("The voice you remember. A new conversation every time.","懐かしい声と、新しい会話を。") : p.headline;
+  return `<section class="product-inspection" id="inspection" data-inspection>
     <div class="shell">
+      <div class="product-intro">
+        <div>
+          <p class="eyebrow">${esc(t(p.category, lang))}
+            <span class="scramble-label"><span data-scramble aria-hidden="true">${esc(p.code)}</span><span class="sr-only">${esc(p.code)}</span></span>
+          </p>
+          ${text("h1",p.name,lang)}
+          ${text("p",intro,lang,"hero-summary")}
+        </div>
+        <div class="product-actions">
+          ${p.id === "relic" ? filmLink(lang,current) : ""}
+          <a class="text-link" href="#profile">${lang==="ja"?"製品概要":"Product profile"}${arrowDown}</a>
+        </div>
+      </div>
       <div class="inspection-head">
-        ${heading(lang, pair("HARDWARE INSPECTION BAY", "精密外観・構造検査室"), p.name)}
         <button type="button" class="schematic-toggle" data-schematic-toggle aria-pressed="false" hidden>
           ${icon("layers")}
-          <span>${lang === "ja" ? "構造呼出レイヤー" : "Schematic Callouts"}</span>
+          <span>${lang === "ja" ? "注釈" : "Annotations"}</span>
         </button>
-      </div>
       <div class="inspection-tabs" role="tablist" aria-label="${lang === "ja" ? "検査ビュー" : "Inspection views"}" hidden>
         ${views
           .map(
             (v, i) =>
               `<button type="button" role="tab" id="view-tab-${i}" aria-controls="view-${i}" aria-selected="${
                 i === 0
-              }" tabindex="${i === 0 ? 0 : -1}">0${i + 1} // ${esc(t(v.name, lang))}</button>`
+              }" tabindex="${i === 0 ? 0 : -1}">${esc(t(p.id==="relic" ? v.name : i===0 ? pair("Overview","概要") : v.asset.endsWith("-detail") ? pair("Detail","細部") : pair("Context","背景"), lang))}</button>`
           )
           .join("")}
+      </div>
       </div>
       <div class="inspection-views">
         ${views
           .map(
-            (v, i) => `<figure id="view-${i}" class="inspection-view">
+            (v, i) => {
+              const annotated = i === 0 || v.asset === "relic-window" || v.asset.endsWith("-detail");
+              return `<figure id="view-${i}" class="inspection-view">
               <div class="inspection-stage">
-                <div class="inspection-image">${image(v.asset, lang, current)}</div>
-                <div class="schematic-layer">
+                <div class="inspection-image">${image(v.asset, lang, current,"inspection-photo",i===0)}</div>
+                ${annotated ? `<div class="schematic-layer" hidden>
                   ${v.pins
                     .map(
                       (pin, pi) => `<button type="button" class="callout-pin${
                         pi === 0 ? " is-active" : ""
-                      }" data-pin="${i}-${pi}" style="left:${pin.x}%;top:${pin.y}%;" aria-label="${esc(
+                      }" aria-pressed="${pi===0}" data-pin="${i}-${pi}" style="left:${pin.x}%;top:${pin.y}%;" aria-label="${esc(
                         t(pin.label, lang)
                       )}">+0${pi + 1}</button>`
                     )
                     .join("")}
-                </div>
+                </div>` : ""}
               </div>
               <figcaption>
                 <div class="inspection-meta">
                   <strong>${esc(t(v.name, lang))}</strong>
                   <p>${esc(t(v.copy, lang))}</p>
                 </div>
-                <ul class="pin-readout-list">
+                ${annotated ? `<ul class="pin-readout-list" aria-live="polite">
                   ${v.pins
                     .map(
                       (pin, pi) => `<li class="pin-readout${pi === 0 ? " is-active" : ""}" data-pin-target="${i}-${pi}">
@@ -877,9 +689,9 @@ function renderInspectionClean(p, lang, current) {
                       </li>`
                     )
                     .join("")}
-                </ul>
+                </ul>` : ""}
               </figcaption>
-            </figure>`
+            </figure>`; }
           )
           .join("")}
       </div>
@@ -888,29 +700,19 @@ function renderInspectionClean(p, lang, current) {
 }
 
 function renderProductDetail(p, lang, current) {
-  return `${hero(lang, current, {
-    name: p.name,
-    eyebrow: p.category,
-    summary: p.headline,
-    imageId: p.image,
-    code: p.code,
-    kanji: p.kanji || "",
-    primaryAction: { href: "#inspection", label: pair("Hardware Inspection", "精密検査・仕様"), anchor: true },
-    secondaryAction: { href: url(p.business, lang, current), label: businesses.find(b => b.id === p.business).name },
-  })}
-  ${renderInspectionClean(p, lang, current)}
+  return `${renderInspectionClean(p, lang, current)}
   <section class="section" id="profile">
     <div class="shell">
       ${intro(lang, p.summary, p.overview)}
       <div class="product-detail-grid">
         <div>${capabilities(p.features, lang)}</div>
-        <aside class="specification">
+        <div class="specification">
           <p class="eyebrow">${esc(t(pair("TECHNICAL SPECIFICATION PLATE", "製品技術仕様台帳"), lang))}</p>
           <h2>${esc(p.code)}</h2>
           <dl>
             ${p.specs.map(([key, value]) => `<div>${text("dt", key, lang)}${text("dd", value, lang)}</div>`).join("")}
           </dl>
-        </aside>
+        </div>
       </div>
       ${text("p", p.note, lang, "technical-note")}
     </div>
@@ -923,7 +725,7 @@ function renderProductDetail(p, lang, current) {
   </section>
   <section class="section">
     <div class="shell">
-      ${heading(lang, pair("RELATED SYSTEMS", "関連システム・製品"), pair("Connected hardware across the empire.", "帝国を成す関連装備群。"))}
+      ${heading(lang, pair("Arasaka", "荒坂"), pair("Related products", "関連製品"))}
       <div class="product-grid">
         ${p.related.map(id => productCard(products.find(x => x.id === id), lang, current)).join("")}
       </div>
@@ -936,8 +738,8 @@ function renderResearch(lang, current) {
     [
       pair("Lossless Neural Representation", "無損失神経表現研究"),
       pair(
-        "Bio-neural synaptic sampling maps episodic memory and executive judgment into stable encrypted engrams across 14 trillion nodes.",
-        "14兆規模の神経網から記憶と意思決定様式を抽出し、安定した暗号化エングラムへと符号化する基礎研究です。"
+        "Researchers compare a recorded memory with a client's own account of the same event, including how the account changes with each telling.",
+        "記録された記憶とご本人の語る体験とを照らし合わせ、話すたびに変化する細部まで検証しています。"
       ),
     ],
     [
@@ -958,8 +760,8 @@ function renderResearch(lang, current) {
   return `${hero(lang, current, {
     name: pair("Bio-Neural Research", "生体神経研究"),
     eyebrow: pair("ARASAKA // CHIBA & ORBITAL LABS", "荒坂 // 千葉・低軌道研究所"),
-    summary: pair("Engineering the frontier where human memory becomes sovereign architecture.", "人の記憶を恒久基盤へと昇華させる、最先端技術開発。"),
-    imageId: "mikoshi-threshold",
+    summary: pair("Our teams in Chiba and low Earth orbit study how the sound of a voice and the memory of a place survive transfer to a new medium.", "千葉と低軌道の研究チームは、声の響きや場所の記憶を別の媒体に移しても保てるかを研究しています。"),
+    imageId: "photonics",
     code: "R&D // BIO-NEURAL",
     kanji: "生体神経研究",
     primaryAction: { href: url("engram-technology", lang, current), label: pair("Secure Your Soul Architecture", "魂の継承設計図を見る") },
@@ -969,7 +771,7 @@ function renderResearch(lang, current) {
     <div class="shell">
       ${intro(
         lang,
-        pair("From fundamental science to industrial mastery.", "基礎神経科学から、産業的具現へ。"),
+        pair("From wafer to consultation room.", "ウエハーから面会室まで。"),
         pair(
           "Arasaka laboratories link Tokyo bio-neural theorists, Chiba cleanroom wafer foundries, and zero-gravity clinics aboard Orbital Node-01.",
           "東京の理論神経学者、千葉のクリーンルーム、そして低軌道ノード01の無重力研究棟が単一の研究鎖を形成いたします。"
@@ -981,7 +783,7 @@ function renderResearch(lang, current) {
   <section class="section section-elevated">
     <div class="shell">
       ${heading(lang, pair("ARCHITECTURE OVERVIEW", "技術体系"), pair("Three layers. One continuity program.", "三つの階層。一つの継承計画。"))}
-      ${engramPipelineModule(lang, current, true)}
+      ${engramPipelineModule(lang, current)}
     </div>
   </section>`;
 }
@@ -991,13 +793,13 @@ function renderEngram(lang, current) {
     name: pair("Secure Your Soul", "魂の継承"),
     eyebrow: pair("ARASAKA // ENGRAM ARCHITECTURE", "荒坂 // 魂の継承基盤"),
     summary: pair(
-      "Death is a failure of planning. Explore the three-stage architecture preserving memory, judgment, and identity across generations.",
-      "別れを、過去のものに。ご記憶とご判断を世代を超えて護り抜く三段階の継承基盤をご案内いたします。"
+      "At enrollment, you choose who may come back for a conversation. We keep the original recording in Mikoshi.",
+      "登録時に、今後の面会を希望される方をご指定ください。記録の原本は神輿でお預かりします。"
     ),
-    imageId: "mikoshi-vault",
+    imageId: "westbound",
     code: "SECURE YOUR SOUL",
     kanji: "魂の継承",
-    primaryAction: { href: "#engram-flow", label: pair("Inspect Continuity Pipeline", "三段階構造図を見る"), anchor: true },
+    primaryAction: { href: "#engram-flow", label: pair("How it works", "継承の仕組み"), anchor: true },
     secondaryAction: { href: url("relic", lang, current), label: pair("Inspect Relic 2.0", "Relic 2.0 を見る") },
   })}
   <section class="section" id="engram-flow">
@@ -1007,11 +809,11 @@ function renderEngram(lang, current) {
         pair("SYSTEM ARCHITECTURE // 01–03", "三段階技術体系"),
         pair("Capture. Containment. Interface.", "採取。格納。接続。"),
         pair(
-          "Select each stage below to examine how Secure Your Soul maps, vaults, and presents a preserved personality construct.",
-          "各工程を選択し、人格構築体の記録、保管、対話接続の仕組みをご確認いただけます。"
+          "What belongs to a family, and what remains in our care?",
+          "ご家族にお渡しするものと、当社がお預かりするもの。"
         )
       )}
-      ${engramPipelineModule(lang, current, true)}
+      ${engramPipelineModule(lang, current)}
     </div>
   </section>
   <section class="section section-elevated" id="continuity-tiers">
@@ -1084,10 +886,10 @@ function renderCompany(lang, current) {
     name: pair("House of Arasaka", "荒坂株式会社"),
     eyebrow: pair("TOKYO HEADQUARTERS // EST. 1915", "東京本社 // 創業1915年"),
     summary: pair(
-      "A century-spanning Japanese conglomerate uniting sovereign defense, private banking, and the continuity of human legacy.",
-      "一世紀を超えて続く日本の巨大複合企業体。防衛、金融資本、そして人の継承を一つに統べます。"
+      "Founded in Tokyo in 1915. Today, the Group Secretariat coordinates our security, banking and technology divisions under Chairman Saburo Arasaka.",
+      "1915年、東京で創業。現在は荒坂三郎会長のもと、グループ秘書室が警備・銀行・先端技術の三部門を統括しています。"
     ),
-    imageId: "chairman-sanctum",
+    imageId: "hero-monolith",
     code: "EST. 1915",
     kanji: "荒坂三郎会長",
     primaryAction: { href: "#chairman-address", label: pair("Message from the Chairman", "会長挨拶を読む"), anchor: true },
@@ -1145,7 +947,7 @@ function renderOrganization(profile, lang, current) {
           "実務案件を選択し、命令の発令部門・法務審査・現場執行および関連記録の連鎖をご確認いただけます。"
         )
       )}
-      <div class="authority-tabs" role="tablist" aria-label="${lang === "ja" ? "権限シナリオ" : "Authority scenarios"}">
+      <div class="authority-tabs" hidden role="tablist" aria-label="${lang === "ja" ? "権限シナリオ" : "Authority scenarios"}">
         ${authorityScenarios
           .map(
             (sc, i) =>
@@ -1163,9 +965,7 @@ function renderOrganization(profile, lang, current) {
             const enforcer = institutionalEntities.find(e => e.id === sc.enforcer);
             const rec1 = records.find(r => r.id === sc.recordId);
             const rec2 = records.find(r => r.id === sc.secondaryRecordId);
-            return `<div class="authority-panel" id="auth-panel-${i}" role="tabpanel" aria-labelledby="auth-tab-${i}"${
-              i === 0 ? "" : " hidden"
-            }>
+            return `<div class="authority-panel" id="auth-panel-${i}" role="tabpanel" aria-labelledby="auth-tab-${i}">
               <h3 class="authority-question">${esc(t(sc.question, lang))}</h3>
               <div class="authority-chain">
                 <a class="chain-node" href="#${issuer.anchor}"><span>01 // ${lang === "ja" ? "発令・受理" : "ISSUES"}</span><strong>${esc(t(issuer.name, lang))}</strong></a>
@@ -1235,29 +1035,22 @@ function renderNewsroom(lang, current) {
       target: "organization",
     },
   ];
-  const financials = [
-    [pair("Total Assets & Custody", "総資産・受託信託残高"), "€$ 3.84 Trillion"],
-    [pair("Annual Defense Backlog", "年間防衛・警護受注残高"), "€$ 412 Billion"],
-    [pair("Secure Your Soul Enrollments", "魂の継承 累積契約実績"), "18,400+ Active Charters"],
-    [pair("Global Staff & Regiments", "世界総従業員・警備連隊規模"), "640,000+ Personnel"],
-  ];
-
   return `${hero(lang, current, {
-    name: pair("Imperial Dispatches & Investor Statement", "公式発表・再興元年業績概況"),
+    name: pair("Group News", "グループニュース"),
     eyebrow: pair("ARASAKA // GROUP COMMUNICATIONS", "荒坂株式会社 // 公式広報室"),
     summary: pair(
-      "Official proclamations, maritime and orbital deployments, and Restoration Year 1 capital balance disclosures.",
-      "再興元年における公式声明、艦隊・軌道配備報告、ならびに強固な財務基盤の概況をご報告いたします。"
+      "Announcements from Tokyo headquarters and the regional offices of Arasaka Corporation.",
+      "東京本社ならびに各地域拠点からのお知らせです。"
     ),
     imageId: "kujira-carrier",
-    code: "TYO: 9901",
+
     kanji: "再興元年公式広報",
     primaryAction: { href: "#dispatches", label: pair("Read Dispatches", "公式発表を読む"), anchor: true },
     secondaryAction: { href: url("company", lang, current), label: pair("Chairman's Address", "会長挨拶へ") },
   })}
   <section class="section" id="dispatches">
     <div class="shell">
-      ${heading(lang, pair("RESTORATION YEAR 1 // PUBLIC DISPATCHES", "再興元年 公式発表一覧"), pair("One institution. Unbroken command.", "一つの帝国。揺るぎなき統帥。"))}
+      ${heading(lang, pair("RESTORATION YEAR 1 // PUBLIC DISPATCHES", "再興元年 公式発表一覧"), pair("Group announcements", "グループからのお知らせ"))}
       <div class="dispatch-list">
         ${dispatches
           .map(
@@ -1277,24 +1070,18 @@ function renderNewsroom(lang, current) {
   </section>
   <section class="section section-elevated" id="investor-statement">
     <div class="shell">
-      ${heading(
-        lang,
-        pair("INVESTOR STATEMENT // TYO: 9901", "財務・資本概況 // 東京証券: 9901"),
-        pair("Sovereign capital strength.", "国家規模を凌駕する資本基盤。")
-      )}
-      <dl class="kpi-strip">
-        ${financials
-          .map(([k, v]) => `<div>${text("dt", k, lang)}<dd>${esc(v)}</dd></div>`)
-          .join("")}
-      </dl>
+      ${heading(lang, pair("Arasaka Bank / Night City","荒坂銀行 / ナイトシティ"),
+        pair("Notice of transfer","資産移管のお知らせ"),
+        pair("The bank has accepted title to the waterfront annex. Existing freight bookings carry over to the new operator. Personnel agreements are reviewed separately.","銀行は臨海別館の所有権を取得しました。貨物の予約は新しい運営会社が引き継ぎます。雇用契約は別途審査します。"))}
+      ${link("asset-succession",lang,current,pair("Transfer instruction","移管指示書"))}
     </div>
   </section>`;
 }
 
 function renderOperations(lang, current) {
   return `${hero(lang, current, {
-    name: pair("Global Operations", "世界拠点・統合司令網"),
-    eyebrow: pair("ARASAKA // COMMAND DIRECTORY", "荒坂 // 国際司令網"),
+    name: pair("Global Operations", "グローバル拠点"),
+    eyebrow: pair("Arasaka / Locations", "荒坂 // 国際司令網"),
     summary: pair(
       "Tokyo headquarters, Night City Waterfront, Osaka & Chiba manufacturing rings, Frankfurt Vaults, Kujira Pacific Fleet, and Orbital Node-01.",
       "東京本社、ナイトシティ、大阪・千葉工場圏、フランクフルト支店、空母「鯨」、低軌道ノード01を結ぶ統合ネットワーク。"
@@ -1302,7 +1089,7 @@ function renderOperations(lang, current) {
     imageId: "orbital-campus",
     code: "06 COMMAND NODES",
     kanji: "世界拠点統括",
-    primaryAction: { href: "#command-map", label: pair("Inspect Command Map", "世界司令地図を見る"), anchor: true },
+    primaryAction: { href: "#command-map", label: pair("Explore locations", "拠点を見る"), anchor: true },
     secondaryAction: { href: url("night-city-operations", lang, current), label: label("night-city-operations") },
   })}
   <section class="section" id="command-map" data-ops-map>
@@ -1315,7 +1102,7 @@ function renderOperations(lang, current) {
       <div class="ops-map-layout">
         <div class="ops-map-frame">
           ${operationsMapSvg(globalHubs, lang)}
-          <div class="ops-hub-buttons" role="tablist" aria-label="${lang === "ja" ? "拠点選択" : "Global command hubs"}">
+          <div class="ops-hub-buttons" role="tablist" hidden aria-label="${lang === "ja" ? "拠点選択" : "Global command hubs"}">
             ${globalHubs
               .map(
                 (h, i) =>
@@ -1332,15 +1119,14 @@ function renderOperations(lang, current) {
         <div class="ops-hub-cards">
           ${globalHubs
             .map(
-              (h, i) => `<article class="ops-hub-card" id="hub-card-${i}" role="tabpanel" aria-labelledby="hub-tab-${i}"${
-                i === 0 ? "" : " hidden"
-              }>
+              (h, i) => `<div class="ops-hub-card" id="hub-card-${i}" role="tabpanel" aria-labelledby="hub-tab-${i}">
+                ${image(["tokyo-central","photonics","kujira-carrier","waterfront","banking-vault","orbital-campus"][i],lang,current,"hub-view")}
                 <p class="eyebrow">${esc(h.coords)} // ${esc(t(h.status, lang))}</p>
                 <h3>${esc(t(h.name, lang))}</h3>
                 <p class="hub-role">${esc(t(h.role, lang))}</p>
                 <p>${esc(t(h.note, lang))}</p>
                 ${link(h.routeId, lang, current, label(h.routeId), "text-link light-link")}
-              </article>`
+              </div>`
             )
             .join("")}
         </div>
@@ -1349,7 +1135,7 @@ function renderOperations(lang, current) {
   </section>
   <section class="section section-elevated">
     <div class="shell">
-      ${heading(lang, pair("REGIONAL COMMAND PROFILES", "主要地域・軌道司令部"), pair("Direct access by theater.", "各管轄司令部へ。"))}
+      ${heading(lang, pair("REGIONAL COMMAND PROFILES", "主要地域・軌道司令部"), pair("Regional offices", "各管轄司令部へ。"))}
       <div class="region-grid">
         ${networkProfiles
           .filter(p => p.section === "operations")
@@ -1558,7 +1344,7 @@ function renderDossier(record, lang, current) {
           )
           .join("")}
       </div>
-      <aside class="dossier-margin">
+      <div class="dossier-margin">
         <p class="eyebrow">${esc(t(pair("RECORDS OFFICE ANNOTATION", "文書管理室 注記"), lang))}</p>
         ${text("p", record.annotation, lang, "annotation-quote")}
         <div class="withheld" tabindex="0">
@@ -1579,7 +1365,7 @@ function renderDossier(record, lang, current) {
           )}
         </div>
         ${link(record.publicPage, lang, current, label(record.publicPage), "text-link")}
-      </aside>
+      </div>
     </div>
     <nav class="shell record-navigation" aria-label="${lang === "ja" ? "記録の移動" : "Record navigation"}">
       ${
@@ -1779,7 +1565,7 @@ function renderPage(page, lang, current) {
 }
 
 function searchDialog(lang, current, searchFilename) {
-  const title = lang === "ja" ? "荒坂統合検索端末" : "Arasaka Net-Index Console";
+  const title = lang === "ja" ? "サイト内検索" : "Search Arasaka";
   const filters = [
     ["all", pair("All", "すべて")],
     ["products", pair("Platforms", "製品・兵器")],
@@ -1793,7 +1579,6 @@ function searchDialog(lang, current, searchFilename) {
   )}">
     <div class="search-heading">
       <div>
-        <p class="eyebrow">NET-INDEX // PUBLIC-00</p>
         <h2 id="search-title">${title}</h2>
       </div>
       <button class="icon-button" type="button" data-search-close aria-label="${
@@ -1802,11 +1587,11 @@ function searchDialog(lang, current, searchFilename) {
     </div>
     <label for="search-query">${
       lang === "ja"
-        ? "製品型式、拠点名、部門、文書番号 (例: TA / 1102 / 02、神輿 東京)"
-        : "Query systems, facilities, offices, or document codes (e.g. TA / 1102 / 02, Mikoshi Tokyo)"
+        ? "製品名・拠点名・文書番号"
+        : "Products, locations or document numbers"
     }</label>
     <input type="search" id="search-query" autocomplete="off" aria-controls="search-results" placeholder="${
-      lang === "ja" ? "キーワードまたは文書番号を入力..." : "Enter query or document reference..."
+      lang === "ja" ? "例：神輿 東京、TA / 1102 / 02" : "e.g. Mikoshi Tokyo, TA / 1102 / 02"
     }">
     <div class="search-filters" role="group" aria-label="${lang === "ja" ? "種別フィルタ" : "Category filter"}">
       ${filters
@@ -1846,7 +1631,7 @@ function structuredData(page, lang, current) {
         description: t(page.description, lang),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${origin}/assets/${assets[page.image].stem}-1600.jpg` },
+        primaryImageOfPage: { "@type": "ImageObject", url: origin + primaryImage(page.image) },
         about: {
           "@type": "CreativeWork",
           name: "Arasaka: Restoration Year 1",
@@ -1951,8 +1736,10 @@ for (const lang of languages) {
 function buildHtml(page, lang) {
   const current = route(page.route, lang);
   const canonical = origin + current;
-  const social = `${origin}/assets/social/${page.id}-${lang}.jpg`;
+  const social = `${origin}/assets/social/${page.id}-${lang}-v7.jpg`;
   const searchFilename = searchFiles[lang];
+  const poster = page.id === "home" ?
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width:600px)" href="${relative("/assets/"+assets["tokyo-central"].stem+"-mobile.webp", current)}">` : "";
 
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(
@@ -1970,13 +1757,10 @@ function buildHtml(page, lang) {
   )}"><meta name="twitter:description" content="${esc(t(page.description, lang))}"><meta name="twitter:image" content="${social}"><link rel="icon" href="${relative(
     "/assets/arasaka-mark-favicon.png",
     current
-  )}" type="image/png"><link rel="preload" href="${relative(
-    "/assets/fonts/chakra-petch-700.woff2",
+  )}" type="image/png">${poster}<link rel="preload" href="${relative(
+    page.id==="home" && lang==="en" ? "/assets/orbitron-900.ttf" : "/assets/fonts/chakra-petch-700.woff2",
     current
-  )}" as="font" type="font/woff2" crossorigin><link rel="preload" href="${relative(
-    "/assets/fonts/ibm-plex-mono-400.woff2",
-    current
-  )}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${relative(
+  )}" as="font" crossorigin><link rel="stylesheet" href="${relative(
     "/styles.css",
     current
   )}"><script src="${relative(
@@ -2018,11 +1802,11 @@ for (const page of pages) {
       title: t(page.title, lang),
       cardTitle: t(page.cardTitle, lang),
       cardEyebrow: t(page.cardEyebrow, lang),
-      image: `/assets/${assets[page.image].stem}-1600.jpg`,
-      social: `/assets/social/${page.id}-${lang}.jpg`,
+      image: primaryImage(page.image),
+      social: `/assets/social/${page.id}-${lang}-v7.jpg`,
       searchIndex: `/assets/${searchFiles[lang]}`,
       hash,
-      lastmod: old?.hash === hash ? old.lastmod : new Date().toISOString().slice(0, 10),
+      lastmod: old?.hash === hash ? old.lastmod : new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York"}).format(new Date()),
       alternates: Object.fromEntries(languages.map(locale => [locale, origin + route(page.route, locale)])),
     };
     await mkdir(dirname(resolve(root, entry.file)), { recursive: true });

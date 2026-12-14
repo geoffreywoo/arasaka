@@ -22,13 +22,14 @@ page.on("pageerror", error => failures.push(`JS: ${error.message}`));
 page.on("console", message => { if (message.type() === "error") failures.push(`Console: ${message.text()}`); });
 
 try {
-  for (const width of [360, 390, 768, 1440]) {
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
     for (const entry of pages) {
       const response = await page.goto(base + entry.route, { waitUntil: "load" });
       if (new URL(page.url()).pathname !== entry.route) failures.push(`${entry.route} ${width}: unexpected redirect to ${page.url()}`);
       if (response.status() !== 200) failures.push(`${entry.route} ${width}: HTTP ${response.status()}`);
       await page.evaluate(async () => {
+        await document.fonts.ready;
         const images = [...document.images];
         images.forEach(img => img.loading = "eager");
         await Promise.all(images.map(img => img.complete ? null : new Promise(resolve => { img.onload = resolve; img.onerror = resolve; })));
@@ -42,7 +43,7 @@ try {
         const framing = [...document.querySelectorAll('.archive-photo, .dossier-photo, .inspection-image')].filter(el=>el.checkVisibility()).map(el => {
           const box = el.getBoundingClientRect(), img = el.querySelector('img').getBoundingClientRect();
           const expected = el.classList.contains('inspection-image') ? 16/9 : el.classList.contains('archive-photo') ? 16/10 : innerWidth <= 600 ? 4/3 : 21/9;
-          return { ratio: box.width/box.height, expected, imageHeight: img.height, height: box.height };
+          return { ratio: box.width/box.height, expected, imageHeight: img.height, height: el.clientHeight };
         });
         return { scrollWidth: document.documentElement.scrollWidth, width: innerWidth, overflow, framing, brokenImages: [...document.images].filter(img => !img.complete || !img.naturalWidth).map(img => img.currentSrc), h1: document.querySelector("h1").innerText, language: document.documentElement.lang };
       });
@@ -65,22 +66,25 @@ try {
         const file = `${entry.id}-${entry.lang}-${width}.png`;
         await page.locator("summary").evaluate(el => el.blur());
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-        await page.waitForTimeout(450);
+        await page.waitForTimeout(100);
         await page.screenshot({ path: resolve(output, file), animations: "disabled" });
         screenshots.push(file);
       }
     }
     console.log(`Checked ${pages.length} pages at ${width}px`);
   }
-  for (const [width,height] of [[1440,736],[1265,736],[1024,650],[768,650]]) for (const locale of ["","/ja"]) {
+  for (const [width,height] of [[320,568],[360,640],[390,740],[1440,736],[1265,736],[1024,650],[768,650]]) for (const locale of ["","/ja"]) {
     await page.setViewportSize({width,height});
     await page.goto(base+locale+"/");
     const overlap = await page.evaluate(()=>{
       const copy=document.querySelector('.imperial-copy').getBoundingClientRect();
-      const rail=document.querySelector('.division-rail a:last-child').getBoundingClientRect();
-      return copy.top < rail.bottom && copy.left < rail.right;
+      const hero=document.querySelector('.imperial-hero').getBoundingClientRect();
+      const actions=document.querySelector('.hero-actions').getBoundingClientRect();
+      const link=document.querySelector('.scene-location').getBoundingClientRect();
+      const nav=document.querySelector('.scene-controls').getBoundingClientRect();
+      return copy.top < hero.top || actions.bottom > nav.top || link.right > nav.left;
     });
-    if (overlap) failures.push(`Short-window rail overlap: ${locale} ${width}x${height}`);
+    if (overlap) failures.push(`Hero controls overlap: ${locale} ${width}x${height}`);
   }
   const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   if (cookies.length) await noJS.addCookies(cookies);
@@ -88,6 +92,10 @@ try {
   for (const entry of pages) {
     await plain.goto(base + entry.route);
     if (!await plain.locator("h1").isVisible()) failures.push(`${entry.route}: content missing without JS`);
+    for (const selector of [".ops-hub-card",".authority-panel",".inspection-view",".pin-readout","[data-bulletin-row]"]) {
+      if (await plain.locator(selector).count() !== await plain.locator(selector+":visible").count()) failures.push(entry.route+": hidden no-JS "+selector);
+    }
+    if (await plain.locator("[data-filter]:visible,[data-compare-btn]:visible").count()) failures.push(entry.route+": inactive catalog controls");
     await plain.locator("summary").click();
     if (!await plain.locator(".mobile-menu nav a").first().isVisible()) failures.push(`${entry.route}: no-JS menu missing`);
     const alt = plain.locator(`.language-switch a[lang="${entry.lang === "en" ? "ja" : "en"}"]`);
@@ -111,6 +119,39 @@ try {
     if (await plain.locator('.inspection-view:visible').count() !== 3 || await plain.locator('[data-search-open]').isVisible()) failures.push("No-JS inspection/search fallback failed");
   }
   await noJS.close();
+  console.log("Checked all pages with JavaScript disabled");
+  for (const locale of ["", "/ja"]) for (const width of [390,1440]) {
+    await page.setViewportSize({width,height:844});
+    await page.goto(base + locale + "/");
+    if (await page.evaluate(()=>performance.getEntriesByType("resource").some(e=>e.name.includes(".mp4")))) failures.push("Unexpected video download");
+    console.log("Checking media and comparison",locale, width);
+    const step = page.locator('[data-step="1"]');
+    await step.click();
+    await page.locator("[data-scene]:not([hidden]) img").evaluate(el=>el.decode());
+    await step.press("ArrowRight");
+    const active = page.locator("[data-scene]:not([hidden])");
+    if (!await active.locator("img").evaluate(el=>el.decode().then(()=>el.currentSrc.includes("orbital")))) failures.push("Scene navigation");
+    const film = page.locator("[data-film]");
+    await film.press("Enter");
+    await page.waitForFunction(()=>document.querySelector("video").currentTime > .15,null,{timeout:6500});
+    if (!await page.locator("video").evaluate(v=>v.currentSrc.includes(innerWidth<innerHeight?"portrait":"wide") && v.videoWidth>0 && v.duration===15)) failures.push("Incorrect film version");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(()=>!document.querySelector("video").getAttribute("src") && document.activeElement.matches("[data-film]"));
+    await page.goto(base + locale + "/operations/night-city/");
+    await page.locator(".bulletin-controls [role=tab]").last().press("ArrowLeft");
+    const row = page.locator("[data-bulletin-row]:visible");
+    if (await row.count()!==1 || await row.getAttribute("data-bulletin-row")!=="1" || !await row.locator("a").evaluate(a=>a.href.endsWith("territorial-access/"))) failures.push("Bulletin tab "+locale+width);
+    await page.goto(base + locale + "/products/");
+    const buttons=page.locator("[data-compare-btn]");
+    await buttons.nth(0).click();
+    await buttons.nth(1).click();
+    await buttons.nth(2).click();
+    await page.locator('.replacement button[value="1"]').click();
+    await page.locator('[data-compare-open]').click();
+    await page.waitForFunction(()=>document.querySelector("[data-compare-tray]").getBoundingClientRect().top < 140);
+    if(!await page.locator(".compare-table").evaluate(table=>table.querySelectorAll("img").length===2 && table.scrollWidth<=table.clientWidth+2 && document.documentElement.scrollWidth===innerWidth)) failures.push("Comparison layout "+locale+width);
+    await page.locator("[data-compare-clear]").click();
+  }
   for (const locale of ["", "/ja"]) {
     await page.goto(base + locale + "/products/relic/");
     await page.locator('.record-reference a').click();
@@ -126,14 +167,14 @@ try {
     const input = page.locator('#search-query');
     await input.fill("TA / 1102 / 02");
     await page.locator('#search-results a').first().waitFor();
-    if (await page.locator('#search-results a').count() !== 1) failures.push("Exact document search failed");
+    if (!await page.locator('#search-results a').first().evaluate(a=>a.href.endsWith("/archive/territorial-access/")) || !await page.locator(".search-group").count()) failures.push("Exact document search failed");
     await page.screenshot({path:resolve(output,"search-"+(locale ? "ja" : "en")+".png")});
     await input.press("ArrowDown");
     await page.keyboard.press("Enter");
     await page.waitForURL(base + locale + "/archive/territorial-access/");
     if (!page.url().endsWith(locale + "/archive/territorial-access/")) failures.push("Search keyboard navigation failed");
     await page.locator('[data-search-open]').click();
-    await input.fill(locale ? "職員入口" : "NC-1102");
+    await input.fill(locale ? "ナイトシティ" : "NC-1102");
     await page.locator('#search-results a').first().waitFor();
     if (await page.locator('#search-results a').count() < 1) failures.push("Localized body search failed");
     await input.fill("<img src=x onerror=alert(1)>");
@@ -145,6 +186,10 @@ try {
     for (const id of ["relic","shingen","yukimura","mikoshi"]) {
       await page.goto(base + locale + "/products/" + id + "/");
       const tabs = page.locator('.inspection-tabs [role=tab]');
+      if (await page.locator(".callout-pin:visible").count()) failures.push("Invisible annotations interactive: "+id);
+      await page.locator("[data-schematic-toggle]").click();
+      if (!await page.locator(".callout-pin:visible").count()) failures.push("No annotations: "+id);
+      await page.locator("[data-schematic-toggle]").click();
       await tabs.first().focus();
       await page.keyboard.press("End");
       const count = await tabs.count();

@@ -5,7 +5,18 @@ export const origin = "https://www.arasaka.com";
 export const languages = ["en", "ja"];
 export const pair = (en, ja) => ({ en, ja });
 
+const scene = (key, en, ja, position = "center") => ({ stem: key + "-v7", alt: pair(en, ja), position });
+
 export const assets = {
+  "tokyo-central": scene("tokyo-central", "Commuters crossing the plaza under the red banners of Arasaka headquarters in Tokyo", "赤い垂れ幕が並ぶ荒坂東京本社前の広場を行き交う人々", "79% 44%"),
+  "westbound": scene("westbound", "Mother and daughter waiting on an elevated platform at daybreak", "夜明けの高架ホームで電車を待つ母と娘", "30% center"),
+  "appointment": scene("appointment", "A daughter facing an empty chair in a consultation room at dusk", "夕暮れの相談室で空席に向かい合う娘", "53% center"),
+  "private-bank": scene("private-bank", "A private banker presents a succession file to two generations of a family overlooking Tokyo Bay", "東京湾を望む応接室で親子に承継書類を手渡す銀行員"),
+  "photonics": scene("photonics", "A cleanroom engineer examines the patterned surface of a wafer", "クリーンルームでウエハーの表面を確認する技術者"),
+  "waterfront": scene("waterfront", "A crew waits beside the gates of the Night City freight terminal in the rain", "雨のナイトシティで貨物ターミナルの門の前に待つ作業員たち", "67% center"),
+  "badge": scene("badge", "A personnel badge on the receiving desk in the morning light", "朝の光が差し込む窓口に返却された社員証"),
+  "relic-window": scene("relic-window", "The faceted red glass of the Relic cartridge and the gold contacts in its fitted case", "専用ケースに収まるRelicの深紅の光学窓と金色の端子"),
+
   "hero-monolith": {
     stem: "hero-monolith-v6",
     alt: pair("Arasaka Tokyo headquarters monolith towers above rain-slicked plaza and maglev skybridges at night", "雨に濡れた広場と高架連絡橋の上にそびえる、夜の東京荒坂本社モノリス"),
@@ -125,10 +136,10 @@ export const businesses = [
     name: pair("Security & Defense", "警備・防衛"),
     shortName: pair("Security", "警備・防衛"),
     image: "security-ops",
-    metric: pair("€$ 412B Annual Defense & Protection Backlog", "年間防衛・警護受注残高 €$ 4,120億"),
+    metric: pair("Tokyo / Night City", "東京 / ナイトシティ"),
     summary: pair(
-      "Sovereign guardianship for heads of state, industrial megastructures, maritime corridors, and executive principals.",
-      "国家元首、産業拠点、海上航路、そして要人を護る絶対的守護体制。"
+      "We protect the people who run major institutions and the ports, plants and transport networks they rely on.",
+      "企業や公的機関の要人を警護し、その活動を支える港湾・工場・交通網の安全を守ります。"
     ),
     description: pair(
       "Arasaka Security unifies executive close-protection, precision smart and electromagnetic weapons manufacturing, autonomous perimeter robotics, and Pacific carrier deterrence under a single chain of command. From a personal bodyguard detail in Night City to the stealth supercarrier Kujira off Coronado Bay, protection is engineered without external dependency.",
@@ -169,11 +180,11 @@ export const businesses = [
     code: "02 / BANK-CAP",
     name: pair("Banking & Capital", "銀行・資本"),
     shortName: pair("Banking", "銀行・資本"),
-    image: "banking-vault",
-    metric: pair("€$ 3.8T Assets & Dynastic Trusts in Custody", "受託資産・永続信託残高 €$ 3.8兆"),
+    image: "private-bank",
+    metric: pair("Tokyo / Frankfurt", "東京 / フランクフルト"),
     summary: pair(
-      "Century-horizon private banking, sovereign Eurodollar clearing, and generational asset continuity.",
-      "一世紀先を見据えたプライベート・バンキング、ユーロダラー決済、世代を超える資産承継。"
+      "We hold deeds, settle transfers and administer family trusts across generations.",
+      "権利証のお預かりから決済、家族信託の管理まで、世代を超えた資産承継をお手伝いします。"
     ),
     description: pair(
       "Arasaka Bank operates beyond quarterly horizons. Our private chambers connect sovereign corporate liquidity, industrial M&A, armored vault custody, and perpetual Client Continuity Trusts designed to endure across lifetimes.",
@@ -218,11 +229,11 @@ export const businesses = [
     code: "03 / TECH-BIO",
     name: pair("Bio-Neural & Technology", "生体神経・先端技術"),
     shortName: pair("Technology", "先端技術"),
-    image: "mikoshi-vault",
-    metric: pair("99.9994% Neural Synaptic Fidelity", "神経シナプス再現精度 99.9994%"),
+    image: "photonics",
+    metric: pair("Chiba / Orbital Node 01", "千葉 / 低軌道ノード01"),
     summary: pair(
-      "At the threshold where human consciousness becomes sovereign infrastructure.",
-      "人の意識が、揺るぎなき恒久基盤へと昇華する領域。"
+      "Chiba makes the biochip. Mikoshi preserves the recording. Our engineers connect the two.",
+      "千葉で製造したバイオチップと、神輿に保管された記録。その二つをつなぐ技術を開発しています。"
     ),
     description: pair(
       "From the Secure Your Soul program and Relic 2.0 biochip to Mikoshi's orbital and subterranean containment chambers, Mantis Blades cyberware, and Mk.5 Shadow netrunning decks, Arasaka engineers technologies that defeat both biological decay and network intrusion.",
@@ -273,8 +284,8 @@ export const products = [
     era: pair("Restoration Year 1", "再興元年仕様"),
     headline: pair("Death is a failure of planning.", "別れを、過去のものに。"),
     summary: pair(
-      "Your memory, your judgment, your voice — preserved without loss on Arasaka's flagship neural biochip.",
-      "ご記憶も、ご判断も、お声も。お客様のすべてを損なうことなく保全する、荒坂の基幹神経バイオチップ。"
+      "A voice your family knows. A conversation only you could have.",
+      "聞き慣れた声で、ご家族にしか分からない話を。"
     ),
     overview: pair(
       "Through the Secure Your Soul program, Relic places a high-fidelity digital personality construct inside a titanium-shielded biochip cartridge engineered for direct neural interfacing. Held within Arasaka's premier vault environment and accessed on schedule, Relic ensures your family and enterprise never lose the voice that built them.",
@@ -835,7 +846,7 @@ export const pages = [
     "荒坂株式会社 | 秩序は、永続する。",
     "An independent design-fiction portrait of Arasaka Corporation after 2077: global security, banking, Secure Your Soul, and Relic technology.",
     "2077年以降の荒坂株式会社を描く独立デザインフィクション。世界規模の警備、銀行、魂の継承、Relic技術。",
-    "hero-monolith",
+    "tokyo-central",
     null,
     "Order Endures.",
     "秩序は、永続する。",
@@ -851,7 +862,7 @@ export const pages = [
     "事業部門 | 荒坂株式会社",
     "Explore Arasaka Security & Defense, Arasaka Bank & Capital, and Bio-Neural & Advanced Technology.",
     "荒坂の警備・防衛、銀行・資本、生体神経・先端技術の各中核部門をご案内いたします。",
-    "hero-monolith",
+    "tokyo-concourse",
     null,
     "Three Divisions. One Command.",
     "三つの柱。一つの指令。",
@@ -885,7 +896,7 @@ export const pages = [
     "プラットフォーム・兵器製品 | 荒坂カタログ",
     "Inspect Relic 2.0, Mikoshi, Mk.5 Shadow Cyberdeck, Mantis Blades, TKI-20 Shingen, HJKE-11 Yukimura, HJSH-18 Masamune, and JKE-X2 Kenshin.",
     "Relic 2.0、神輿、Mk.5シャドウ、マンティス・ブレード、TKI-20信玄、HJKE-11幸村、HJSH-18正宗、JKE-X2謙信をご案内いたします。",
-    "masamune-dark",
+    "relic-window",
     null,
     "Systems & Armaments Catalog",
     "先端基盤・制式兵器一覧",
@@ -919,7 +930,7 @@ export const pages = [
     "生体神経・人格継承研究 | 荒坂株式会社",
     "Arasaka research across lossless neural sampling, Mikoshi engram vaults, cybernetic integration, and counter-ICE computation.",
     "無損失神経符号化、神輿エングラム格納基盤、生体義体統合、対侵入防御計算に関する荒坂の先端研究。",
-    "mikoshi-threshold",
+    "photonics",
     null,
     "Bio-Neural Research",
     "生体神経・継承研究",
@@ -935,7 +946,7 @@ export const pages = [
     "魂の継承とエングラム基盤設計 | 荒坂株式会社",
     "Explore the three-stage continuity architecture linking Neural Capture, Mikoshi Sovereign Containment, and Relic 2.0 interfacing.",
     "神経記録採取、神輿格納基盤、Relic 2.0接続の三段階で構成される「魂の継承」技術体系。",
-    "mikoshi-vault",
+    "westbound",
     "research",
     "Secure Your Soul Architecture",
     "「魂の継承」基盤設計",
@@ -951,7 +962,7 @@ export const pages = [
     "企業情報・会長挨拶 | 荒坂株式会社",
     "Chairman Saburo Arasaka's Restoration Year 1 address, imperial corporate heritage since 1915, and unified conglomerate governance.",
     "荒坂三郎会長による再興元年挨拶、1915年創業の沿革、ならびに復興期グループの統治体制。",
-    "chairman-sanctum",
+    "hero-monolith",
     null,
     "Chairman's Address & Heritage",
     "会長挨拶・沿革",
@@ -979,16 +990,16 @@ export const pages = [
     "/company/newsroom/",
     "company",
     "newsroom",
-    "Imperial Dispatches & Investor Statement | Arasaka",
-    "公式発表・決算概況 | 荒坂株式会社",
-    "Restoration Year 1 announcements: Chairman's return, Night City annex completion, Kujira Pacific deployment, Orbital Campus, and €$ scale figures.",
-    "再興元年の公式発表：会長復帰宣言、ナイトシティ拠点移行完了、空母「鯨」太平洋展開、軌道施設稼働および業績概況。",
+    "Group News | Arasaka Corporation",
+    "グループニュース | 荒坂株式会社",
+    "Restoration Year 1 announcements: Chairman's return, Night City annex completion, Kujira Pacific deployment, and Orbital Campus.",
+    "再興元年の公式発表：会長復帰宣言、ナイトシティ拠点移行完了、空母「鯨」太平洋展開、軌道施設稼働。",
     "kujira-carrier",
     "company",
-    "Dispatches & Investor Brief",
+    "Group News",
     "公式発表・再興元年概況",
     "ARASAKA // RESTORATION YEAR 1 DISPATCHES",
-    "荒坂 // 公式広報・IR"
+    "荒坂 // 公式広報"
   ),
   page(
     "operations",
@@ -1118,13 +1129,13 @@ export const label = id =>
   ({
     home: pair("Home", "ホーム"),
     businesses: pair("Divisions", "事業部門"),
-    products: pair("Platforms", "製品・兵器"),
+    products: pair("Products", "製品"),
     research: pair("Research", "先端研究"),
     company: pair("Company", "企業情報"),
     operations: pair("Global Operations", "世界拠点"),
     "engram-technology": pair("Secure Your Soul", "魂の継承"),
-    newsroom: pair("Dispatches & IR", "公式発表・IR"),
-    archive: pair("Archive", "極秘アーカイブ"),
+    newsroom: pair("Newsroom", "公式発表"),
+    archive: pair("Archive", "文書室"),
     about: pair("About & Provenance", "出典・制作情報"),
   }[id] ||
   businesses.find(b => b.id === id)?.name ||

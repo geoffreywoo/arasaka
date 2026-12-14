@@ -1,5 +1,15 @@
 # Release Verification
 
+## The Westbound Platform / 2026-12-13
+
+**Approved for production.** The [authenticated preview](https://arasaka-8m35jvbus-geoffrey-woos-projects.vercel.app/) was reviewed and approved for release to [www.arasaka.com](https://www.arasaka.com/) via GitHub main.
+
+- Local: 432 Chromium viewport combinations across 72 routes, 72 no-script pages and 72 WebKit phone emulations. See [design QA](../design-qa.md).
+- Hosted preview: verified 72 HTML hashes, 269 assets including both MP4s and sitemap, and 129 permanent redirects. English and Japanese phone tests confirmed Relic loaded at first render, the portrait film advanced, and the exact record result pointed to the corresponding localized report.
+- Last presentation adjustment: start fetching the Relic image during HTML parsing, behind the priority Tokyo image. No film is requested before activation.
+
+Pre-release rollback target: [Vercel deployment dpl_DLp5kkT7mRgTWJa5C8YANznuZVS5](https://arasaka-3n3o3d6nt-geoffrey-woos-projects.vercel.app), GitHub commit `21512a6`. Confirmed READY on both arasaka.com and www.arasaka.com immediately before the release.
+
 ## Imperial Network / 2026-10-31
 
 User-selected option 3 is implemented in the existing static site: monumental architecture, the supplied identity, industrial display type, desktop/mobile division rail, and a white Relic flagship band. Six new logical routes bring the site to 26 pages per language / 52 canonical URLs. NC-0417 remains intact; NC-1102 adds three linked records at relative days 0, 1, and 7 without assigning a future year.

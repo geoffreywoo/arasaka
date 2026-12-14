@@ -172,7 +172,7 @@ export const dossiers = [
     code: "SD / 0417 / 04",
     revision: "04",
     day: 31,
-    image: "chairman-sanctum",
+    image: "banking-vault",
     publicPage: "company",
     name: pair("Executive Succession Directive", "経営継承指令書"),
     department: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
@@ -224,7 +224,7 @@ export const dossiers = [
     code: "CD / 0417 / 05",
     revision: "01",
     day: 44,
-    image: "counterintel-office",
+    image: "appointment",
     publicPage: "banking",
     name: pair("Case Disposition", "案件最終処理記録"),
     department: pair("Records Office / Tokyo", "文書管理室 / 東京"),
@@ -331,7 +331,7 @@ export const loyaltyRecords = [
     code: "CR / 1189 / 02",
     revision: "02",
     day: 4,
-    image: "counterintel-office",
+    image: "badge",
     publicPage: "night-city-operations",
     name: pair("Clearance Suspension Log", "認証資格停止記録"),
     department: pair("Regional Security / Night City", "地域保安部 / ナイトシティ"),
@@ -383,7 +383,7 @@ export const loyaltyRecords = [
     code: "PD / 1189 / 03",
     revision: "01",
     day: 11,
-    image: "chairman-sanctum",
+    image: "counterintel-office",
     publicPage: "newsroom",
     name: pair("Final Personnel Disposition", "人事最終処置記録"),
     department: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
@@ -473,7 +473,7 @@ export const fieldStories = {
     dossier: "case-disposition",
   },
   technology: {
-    image: "relic-macro",
+    image: "relic-window",
     eyebrow: pair("Precision Engineering", "極限精密工学"),
     title: pair("From synaptic architecture to physical form.", "神経構造から、物理的具現へ。"),
     copy: pair(
@@ -593,7 +593,7 @@ export const fieldStories = {
     dossier: "identity-assessment",
   },
   company: {
-    image: "chairman-sanctum",
+    image: "tokyo-concourse",
     eyebrow: pair("House Mandate / NC-0417", "本社委任指令 / NC-0417"),
     title: pair("The house endures beyond any interruption.", "荒坂は、いかなる中断も超えて存続する。"),
     copy: pair(
@@ -603,7 +603,7 @@ export const fieldStories = {
     dossier: "succession-directive",
   },
   newsroom: {
-    image: "chairman-sanctum",
+    image: "badge",
     eyebrow: pair("Restoration Year 1 / NC-1189", "再興元年 / 人事統制"),
     title: pair("One voice from Tokyo.", "東京から発せられる、唯一の声。"),
     copy: pair(

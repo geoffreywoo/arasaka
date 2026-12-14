@@ -1,6 +1,28 @@
-# Imperial Network Design QA
+# Cinematic refresh / 2026-12-13
 
-final result: passed
+## Visual review
+
+The first screen pairs daylight Tokyo with the supplied crest. Phone layouts show the Relic photo before the feature text. Night City has two intentional crops: a skyline in the scene selector and a gate with workers in the transfer notice. The film opens on the same railway platform referenced by the family and ends at an empty chair.
+
+- [Desktop](docs/screenshots/desktop.jpg), [mobile EN](docs/screenshots/mobile.jpg), [mobile JA](docs/screenshots/mobile-ja.jpg), [archive](docs/screenshots/archive.jpg).
+- Reviewed the hero, in-page film, location controls, compact product inspection, case references, Japanese research sequence, day-by-day regional log and operations selector. On a short WebKit viewport, tightened action spacing and kept the location on one line to avoid the crest and navigation.
+- Removed the live clocks. Comparison now asks which selection to replace. Exact search hits form a separate group. No autoplay, sound, automatic language redirect or dependence on a loading screen.
+
+## Local evidence
+
+- Chromium: 72 routes at 320, 360, 390, 768, 1024 and 1440 CSS pixels (432 combinations); no horizontal overflow, broken images or uncaught JS errors. Photo checks measure the image against the content box inside the border. Seven short-window checks per language.
+- With scripting disabled: checked all 72 pages, menu, language links, publication of tab contents, and archive trails. With scripting enabled: search and keyboard navigation, focus restoration, annotations, location changes, comparison, day selection, reduced motion, film orientation and delayed video requests.
+- WebKit: iPhone 13 emulation on all 72 routes, including playback in English and Japanese. This is not a physical device or screen reader test.
+- Mobile axe scan: 72 routes, no flagged violations in the tested initial states. This is not a conformance certification.
+- Mobile Lighthouse on a compressed local static server: EN and JA home 95 performance, 100 accessibility, 100 best practices, 100 SEO. LCP 2.9 s in both languages. Before changing the Relic image to eager loading, the compressed runs scored 96 and the uncompressed Python server scored 89 on both. These are individual lab samples, not field metrics or production results.
+
+Run `scripts/verify-browser.mjs` against an HTTP server with `SITE_URL` set and a Chrome build with H.264. The current run is under ignored `test-results/v7/`. The design comparison below documents a previous release only.
+
+---
+
+## Historical Imperial Network Design QA
+
+Historical results, October 2026.
 
 ## Target And Evidence
 

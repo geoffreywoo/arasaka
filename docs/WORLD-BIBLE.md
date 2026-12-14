@@ -10,6 +10,8 @@ A public corporate portal published by Arasaka Corporation following Chairman Sa
 
 **Referenced setting:** Arasaka Corporation (`荒坂株式会社`); Chairman Saburo Arasaka (`荒坂三郎会長`); Tokyo HQ; Night City Waterfront / Arasaka Tower; Orbital Research Campus (LEO Node-01); *Kujira* Pacific Carrier Group; **Secure Your Soul** (`魂の継承`), **Relic 2.0**, **Mikoshi** (`神輿`); **TKI-20 Shingen** (`信玄`), **HJKE-11 Yukimura** (`幸村`), **HJSH-18 Masamune** (`正宗`), **JKE-X2 Kenshin** (`謙信`), **Arasaka Mk.5 Shadow Cyberdeck**, and **Arasaka Mantis Blades**; plus legacy register entries (**Minami 10**, **Neo Guardian**, **Shin DaiOni**).
 
+**The Westbound Platform (project fiction):** The memory of waiting for a westbound train links the intake record to the daughter's note. The film returns to the appointment without the mother in the opposite chair. It does not establish whether the mother received the note. Scheduled conversation, physical possession of a cartridge and legal authority over the preserved personality remain separate.
+
 **House Era & Scale Convention:** Dates follow the post-restoration corporate calendar (**Restoration Year 1 / 再興元年**) without asserting an external canonical calendar year. In-universe financial and operational figures use Eurodollars (`€$`) strictly as narrative corporate framing.
 
 ## Recurring Offices (Authoritative Roles)

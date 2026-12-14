@@ -66,7 +66,7 @@ export const networkRecords = [
     code: "TA / 1102 / 02",
     revision: "01",
     day: 1,
-    image: "night-city-tower",
+    image: "waterfront",
     publicPage: "night-city-operations",
     name: pair("Territorial Access Report", "施設境界アクセス報告書"),
     department: pair("Regional Security / Night City", "地域保安部 / ナイトシティ"),
@@ -118,7 +118,7 @@ export const networkRecords = [
     code: "IR / 1102 / 03",
     revision: "03",
     day: 7,
-    image: "tokyo-concourse",
+    image: "night-city-tower",
     publicPage: "organization",
     name: pair("Institutional Review", "組織統括審査記録"),
     department: pair("Group Secretariat / Tokyo", "グループ秘書室 / 東京"),
@@ -324,7 +324,7 @@ export const networkProfiles = [
     route: "/operations/night-city/",
     section: "operations",
     parent: "operations",
-    image: "night-city-tower",
+    image: "waterfront",
     name: pair("Night City", "ナイトシティ拠点"),
     code: "NIGHT CITY // 35.3733°N 120.8499°W",
     summary: pair(
@@ -508,29 +508,29 @@ export const inspections = {
       asset: "relic-hero",
       name: pair("Overview", "外観全体"),
       copy: pair(
-        "Relic 2.0 encased inside its fitted brushed-titanium custody chassis. Preserved personality constructs synchronize exclusively with verified Mikoshi vaults.",
-        "専用チタン製ケースに収められたRelic 2.0。保存された人格構築体は、認証済み神輿格納基盤とのみ暗号同期いたします。"
+        "The red window is visible even with the cartridge seated in its titanium case. The family receives the case at the start of each appointment.",
+        "チタン製ケースに収めたままでも、赤い光学窓が見えます。面会のたびに、ご家族にこのケースをお渡しします。"
       ),
       pins: [
-        { x: 74, y: 42, label: pair("Cryo-Optic Core", "低温光導波コア"), readout: pair("Bio-polymer containment lumen housing 14T synaptic weights.", "14兆規模の神経重み付けを保持する生体ポリマー光格納室。") },
-        { x: 64, y: 58, label: pair("24k Neural Port", "24金神経端子"), readout: pair("1,024-pin direct cortical transfer bus with hardware parity lock.", "ハードウェア整合ロック付き1,024接点直結神経バス。") },
+        { x: 74, y: 42, label: pair("Optical window", "光学窓"), readout: pair("A red pane sits between two brushed metal shoulders.", "赤い窓の両端を、ヘアライン仕上げの金属で覆っています。") },
+        { x: 64, y: 58, label: pair("Contacts", "接点"), readout: pair("The row of gold contacts faces the open edge of the case.", "ケースの手前側に金色の接点が並びます。") },
       ],
     },
     {
-      asset: "relic-macro",
-      name: pair("Macro Bus", "接点・精密構造"),
+      asset: "relic-window",
+      name: pair("Detail", "細部"),
       copy: pair(
-        "Extreme macro inspection of the sapphire waveguide prism, recessed micro-fasteners, and 1,024-pin 24k gold neural bus.",
-        "サファイア光導波プリズム、埋め込みマイクロ締結具、および24金神経接点アレイの極限接写。"
+        "Light passes through the red optical window. The exposed contacts at the edge connect the cartridge to the consultation interface.",
+        "深紅の光学窓を通る光。端部の金色の接点を介し、カートリッジが面会用の端末につながります。"
       ),
       pins: [
-        { x: 50, y: 48, label: pair("Gold Pin Matrix", "金接点マトリクス"), readout: pair("Sub-micron zero-resistance neural contact array.", "サブミクロン精度の無抵抗神経接続ピン配列。") },
-        { x: 71, y: 36, label: pair("Sapphire Waveguide", "サファイア導波窓"), readout: pair("Optical verification prism for archive integrity handshakes.", "保管整合性ハンドシェイク専用の光学検証プリズム。") },
+        { x: 29, y: 80, label: pair("Interface", "接続部"), readout: pair("The contacts sit in a recess below the edge of the housing.", "端子は筐体の縁より一段低い位置にあります。") },
+        { x: 60, y: 37, label: pair("Glass", "ガラス面"), readout: pair("The bevel catches the light along one edge of the window.", "光を受けて、窓の縁の面取りが浮かび上がります。") },
       ],
     },
     {
       asset: "relic-custody",
-      name: pair("Chain of Custody", "保管移送"),
+      name: pair("Custody", "移送"),
       copy: pair(
         "Every transport outside Mikoshi custody vaults travels under gloved dual-officer custody and sealed granite counter verification.",
         "神輿保管庫外への輸送は、必ず二名の専門管理官による手袋着用下での封印手続を経て執行されます。"

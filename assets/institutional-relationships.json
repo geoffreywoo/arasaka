@@ -51,8 +51,8 @@
       "type": "products",
       "route": "/products/",
       "name": {
-        "en": "Platforms",
-        "ja": "製品・兵器"
+        "en": "Products",
+        "ja": "製品"
       }
     },
     {
@@ -168,8 +168,8 @@
       "type": "company",
       "route": "/company/newsroom/",
       "name": {
-        "en": "Dispatches & IR",
-        "ja": "公式発表・IR"
+        "en": "Newsroom",
+        "ja": "公式発表"
       }
     },
     {
@@ -214,7 +214,7 @@
       "route": "/archive/",
       "name": {
         "en": "Archive",
-        "ja": "極秘アーカイブ"
+        "ja": "文書室"
       }
     },
     {

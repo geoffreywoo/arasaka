@@ -86,5 +86,73 @@
   "counterintel-office": {
     "width": 1376,
     "height": 768
+  },
+  "tokyo-central": {
+    "width": 1881,
+    "height": 836,
+    "widths": [
+      480,
+      960,
+      1881
+    ]
+  },
+  "westbound": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      960,
+      1672
+    ]
+  },
+  "appointment": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      960,
+      1672
+    ]
+  },
+  "private-bank": {
+    "width": 834,
+    "height": 469,
+    "widths": [
+      480,
+      834
+    ]
+  },
+  "photonics": {
+    "width": 831,
+    "height": 469,
+    "widths": [
+      480,
+      831
+    ]
+  },
+  "waterfront": {
+    "width": 1881,
+    "height": 836,
+    "widths": [
+      480,
+      960,
+      1881
+    ]
+  },
+  "badge": {
+    "width": 496,
+    "height": 455,
+    "widths": [
+      480,
+      496
+    ]
+  },
+  "relic-window": {
+    "width": 660,
+    "height": 418,
+    "widths": [
+      480,
+      660
+    ]
   }
 }
